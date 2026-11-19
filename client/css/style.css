@@ -3802,3 +3802,72 @@ textarea.field-input { resize: none; }
     }
 }
 
+/* ===========================
+   Hero mascot: sailor boy (js/hero-mascot.js)
+   =========================== */
+/* A layer over the whole hero: in front of the background and particles, behind
+   the title and the search box (.hero > .container sits above at z-index 1). It
+   clips him, so the jump in from past the right edge never widens the page.
+   hero-mascot.js sets the box's top / left / size so he stands on the top edge
+   of the search box, near its right end. */
+.hero-mascot {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    overflow: hidden;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.3s var(--ease-out);
+}
+
+.hero-mascot.is-in {
+    opacity: 1;
+}
+
+.hero-mascot-box {
+    position: absolute;
+    top: 0;
+    left: 0;
+}
+
+/* Phones: the subtitle stops short of him (hero-mascot.js sets the exact room;
+   this first guess keeps the text from re-wrapping once the script runs) */
+@media (max-width: 575.98px) {
+    #hero .hero-subtitle {
+        padding-right: 32vw;
+    }
+}
+
+.hero-mascot-stage,
+.hero-mascot-hop {
+    position: relative;
+    height: 100%;
+}
+
+.hero-mascot-poster,
+.hero-mascot-canvas {
+    display: block;
+    height: 100%;
+    width: auto;
+}
+
+/* The canvas takes over from the still picture once it has a frame */
+.hero-mascot-canvas {
+    position: absolute;
+    inset: 0 auto auto 0;
+}
+
+.hero-mascot.has-video .hero-mascot-poster {
+    visibility: hidden;
+}
+
+/* Source videos: decoded off screen, only the canvas is seen */
+.hero-mascot-src {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    opacity: 0;
+    pointer-events: none;
+}
+
+
