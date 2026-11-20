@@ -56,6 +56,7 @@
   var EDGE = [0.41, 0.32, 0.28, 0.28, 0.29, 0.04, 0.02, 0.02, 0.09, 0.30,
               0.33, 0.39, 0.43, 0.43, 0.43, 0.41, 0.43, 0.39, 0.36, 0.36];
   var GAP = 12;            // between the title / subtitle text and him
+  var boxH = 0;            // his height on screen (CSS px), set by place()
 
   function pos(el) {
     var x = 0, y = 0;
@@ -154,6 +155,7 @@
     box.style.left = left + 'px';
     box.style.width = w + 'px';
     box.style.height = h + 'px';
+    boxH = h;
   }
 
   place();
@@ -193,14 +195,21 @@
   }
   hop.appendChild(canvas);
 
-  // --- WebGL: one textured quad; colour from the top half, alpha from the bottom ---
+  // --- WebGL: one textured quad; colour from the top half, alpha from the bottom.
+  // The canvas is drawn at the size it is shown (device pixels). Where that is
+  // smaller than the video, each pixel averages the 4x4 samples it covers, so
+  // his edges stay smooth instead of turning jagged as in a plain downscale ---
   var VERT =
     'attribute vec2 p;varying vec2 uv;' +
     'void main(){uv=vec2((p.x+1.)*.5,(1.-p.y)*.5);gl_Position=vec4(p,0.,1.);}';
   var FRAG =
-    'precision mediump float;varying vec2 uv;uniform sampler2D t;' +
-    'void main(){vec3 c=texture2D(t,vec2(uv.x,uv.y*.5)).rgb;' +
-    'float a=texture2D(t,vec2(uv.x,.5+uv.y*.5)).r;gl_FragColor=vec4(c,a);}';
+    '#ifdef GL_FRAGMENT_PRECISION_HIGH\nprecision highp float;\n#else\nprecision mediump float;\n#endif\n' +
+    'varying vec2 uv;uniform sampler2D t;uniform vec2 s;uniform vec2 m;' +
+    'void main(){vec4 o=vec4(0.);' +
+    'for(int i=0;i<4;i++)for(int j=0;j<4;j++){' +
+    'vec2 q=clamp(uv+(vec2(float(i),float(j))/3.-.5)*s,m,1.-m);' +
+    'o+=vec4(texture2D(t,vec2(q.x,q.y*.5)).rgb,texture2D(t,vec2(q.x,.5+q.y*.5)).r);}' +
+    'o/=16.;gl_FragColor=vec4(min(o.rgb,vec3(o.a)),o.a);}';
 
   function shader(type, src) {
     var s = gl.createShader(type);
@@ -212,6 +221,12 @@
   gl.attachShader(prog, shader(gl.VERTEX_SHADER, VERT));
   gl.attachShader(prog, shader(gl.FRAGMENT_SHADER, FRAG));
   gl.linkProgram(prog);
+  if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) {
+    // The shader does not run here: the still picture stays
+    hop.removeChild(canvas);
+    wrap.classList.add('is-in');
+    return;
+  }
   gl.useProgram(prog);
   var buf = gl.createBuffer();
   gl.bindBuffer(gl.ARRAY_BUFFER, buf);
@@ -219,6 +234,8 @@
   var loc = gl.getAttribLocation(prog, 'p');
   gl.enableVertexAttribArray(loc);
   gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
+  var spreadLoc = gl.getUniformLocation(prog, 's');  // how far the 4x4 samples reach
+  var marginLoc = gl.getUniformLocation(prog, 'm');  // half a texel: stay inside each half
   var tex = gl.createTexture();
   gl.bindTexture(gl.TEXTURE_2D, tex);
   gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
@@ -253,12 +270,19 @@
 
   function draw() {
     if (current.readyState < 2) return;
-    var w = current.videoWidth, h = current.videoHeight / 2;
+    var vw = current.videoWidth, vh = current.videoHeight / 2;
+    // As many pixels as he takes on screen, never more than the video has
+    var h = Math.max(1, Math.min(vh, Math.round(boxH * (window.devicePixelRatio || 1))));
+    var w = Math.max(1, Math.round(h * vw / vh));
     if (canvas.width !== w || canvas.height !== h) {
       canvas.width = w;
       canvas.height = h;
       gl.viewport(0, 0, w, h);
     }
+    // One canvas pixel covers vw/w video pixels; bilinear sampling already
+    // spans one of them, the 4x4 samples spread over the rest
+    gl.uniform2f(spreadLoc, Math.max(0, vw / w - 1) / vw, Math.max(0, vh / h - 1) / vh);
+    gl.uniform2f(marginLoc, 0.5 / vw, 0.5 / vh);
     gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, gl.RGB, gl.UNSIGNED_BYTE, current);
     gl.clear(gl.COLOR_BUFFER_BIT);
     gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
@@ -297,7 +321,9 @@
   }
 
   if (introVideo) {
-    // The intro ends on the pose the loop starts from: switch with no gap
+    // The intro stops on the frame right before the loop's first one, while he
+    // stands still, so the switch can't be seen (the loop also closes on that
+    // pose: its last frames blend into its first)
     introVideo.addEventListener('ended', function () {
       current = loopVideo;
       try { loopVideo.currentTime = 0; } catch (e) { /* not loaded yet */ }
