@@ -19,5 +19,20 @@ Piše Đorđe (frontend); Relja odlučuje kako i kada.
 - Tab **Novogradnja** na stranici Nekretnine šalje `transactionType=sale&newBuild=true`
   — treba filter po `newBuild=true` (npr. ključ `new_build`).
 - **Izdvojene nekretnine** na početnoj: prazne dok se ne popuni `FEATURED_PROPERTY_IDS`.
-- **Brojevi agencije** na sajtu su još placeholder (+381 11 123 4567, +381 64 123 4567)
-  i `AGENCY_PHONE` u `page-property.js` — čekamo prave brojeve od klijenta.
+
+## Ispravke klijenta (decembar 2026)
+
+- **Kontakt agencije** je na sajtu promenjen: +381 69 182 2652 i +381 60 551 1106,
+  pro.vizijanekretnine@gmail.com (footer, Kontakt, `AGENCY_PHONE` u `page-property.js`).
+  Ako poruke sa formi (Resend) treba da stižu na novi Gmail, to je primalac u
+  backend konfiguraciji.
+- **Slike, licence i biografije agenata** (Nada Atanasković, Marija Ranisavljević) su na
+  frontendu: `client/js/agent-profiles.js` + `client/images/agents/`. Agent se prepoznaje
+  po imenu iz feeda. Za njih frontend ima prednost nad `photo` / `shortBio` iz API-ja,
+  pa na backendu ne treba ništa za njih.
+- **Provizija na oglasu**: blok cene pokazuje „+3% posrednička provizija“ za svaki oglas,
+  i za izdavanje. Po cenovniku klijenta zakup je 50% (do 1 god.) – 100% (preko 1 god.)
+  prve mesečne zakupnine. To je deo rasporeda cene, nije menjano.
+- **Nova strana** `uslovi-poslovanja.html` (Opšti uslovi poslovanja + cenovnik), link u
+  footeru svih strana. Statična je; ako postoji sitemap ili mapiranje lepih URL-ova
+  (canonical je `https://provizija.rs/uslovi-poslovanja`), treba je dodati.

@@ -380,16 +380,19 @@ window.PV = window.PV || {};
 
   function buildAgent(agent, propertyId) {
     if (!agent) return '';
+    agent = PV.render.withProfile(agent);
 
     var profileLink = PV.render.agentHref(agent);
 
     var html =
       '<div class="agent-contact-card">' +
         '<div class="agent-contact-card-head">' +
-          PV.render.agentAvatar(agent, 'agent-contact-avatar') +
+          PV.render.agentAvatar(agent, 'agent-contact-avatar', true) +
           '<div>' +
             '<div class="agent-contact-card-name">' + esc(agent.fullName) + '</div>' +
-            (agent.shortBio ? '<div class="agent-contact-card-role">' + esc(agent.shortBio) + '</div>' : '') +
+            (agent.license
+              ? '<div class="agent-contact-card-role">' + esc(t('agent.licensed')) + '</div>'
+              : agent.shortBio ? '<div class="agent-contact-card-role">' + esc(agent.shortBio) + '</div>' : '') +
             '<div style="font-size:12px;color:var(--text-light);margin-top:3px;"><a href="' + esc(profileLink) + '" style="color:var(--accent);text-decoration:none;font-weight:600;">' + t('detail.agent.profile') + '</a></div>' +
           '</div>' +
         '</div>' +
@@ -437,7 +440,7 @@ window.PV = window.PV || {};
 
   // Agency mobile from the Kontakt page — used when a listing has no agent phone.
   // PLACEHOLDER until the agency's real number is put on the site.
-  var AGENCY_PHONE = '+381641234567';
+  var AGENCY_PHONE = '+381691822652';
 
   function shareText(p) {
     var price = PV.render.priceParts(p.price, p.transactionType);

@@ -23,7 +23,9 @@ window.PV = window.PV || {};
       '<div class="container">' +
         '<div class="page-hero-tag">' + t('agent.tag') + '</div>' +
         '<h1 class="page-hero-title">' + esc(agent.fullName) + '</h1>' +
-        (agent.shortBio ? '<p class="page-hero-subtitle">' + esc(agent.shortBio) + '</p>' : '') +
+        (agent.license
+          ? '<p class="page-hero-subtitle">' + esc(t('agent.licensedWithNo', { n: agent.license })) + '</p>'
+          : agent.shortBio ? '<p class="page-hero-subtitle">' + esc(agent.shortBio) + '</p>' : '') +
         '<nav class="breadcrumb-nav" aria-label="' + esc(t('common.breadcrumb')) + '">' +
           '<a href="index.html">' + t('common.home') + '</a><span class="separator">/</span>' +
           '<a href="agenti.html">' + t('nav.agents') + '</a><span class="separator">/</span>' +
@@ -42,7 +44,10 @@ window.PV = window.PV || {};
           PV.render.agentAvatar(agent, 'agent-detail-img') +
           '<div class="agent-detail-info">' +
             '<div class="agent-detail-name">' + esc(agent.fullName) + '</div>' +
-            (agent.stats && agent.stats.label ? '<div class="agent-detail-role">' + esc(agent.stats.label) + '</div>' : '') +
+            (agent.license
+              ? '<div class="agent-detail-role">' + esc(t('agent.licensed')) + '</div>' +
+                '<div class="agent-detail-license">' + esc(t('agent.licenseNo', { n: agent.license })) + '</div>'
+              : agent.stats && agent.stats.label ? '<div class="agent-detail-role">' + esc(agent.stats.label) + '</div>' : '') +
             '<div class="agent-contact-btns">';
 
     if (agent.phone) {
@@ -122,12 +127,15 @@ window.PV = window.PV || {};
     html += '<div class="col-lg-8">';
     html += buildForm(agent);
 
-    // Bio
-    if (agent.shortBio) {
+    // Bio: our agents' paragraphs (Serbian in every language), else the API's short bio
+    var bio = agent.bio && agent.bio.length ? agent.bio : agent.shortBio ? [agent.shortBio] : [];
+    if (bio.length) {
       html += '<div class="mb-5">';
       html += '<div class="section-tag">' + t('agent.aboutTag') + '</div>';
       html += '<h2 class="section-title" style="font-size:30px;text-align:left;">' + t('agent.aboutTitle') + '</h2>';
-      html += '<p style="color:var(--text-light);font-size:17px;line-height:1.8;">' + esc(agent.shortBio) + '</p>';
+      html += '<div class="agent-bio"' + (agent.bio ? ' lang="sr"' : '') + '>' + bio.map(function (para) {
+        return '<p>' + esc(para) + '</p>';
+      }).join('') + '</div>';
       html += '</div>';
     }
 
@@ -179,7 +187,7 @@ window.PV = window.PV || {};
 
     try {
       var res = await PV.api.get('/api/agents/' + encodeURIComponent(slug));
-      var agent = res.data.agent;
+      var agent = PV.render.withProfile(res.data.agent);
       var properties = res.data.properties || [];
 
       // Update page title

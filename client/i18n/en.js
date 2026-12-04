@@ -14,6 +14,7 @@ PV.i18n.add('en', {
       about: 'About Us | ProVizija Nekretnine',
       contact: 'Contact | ProVizija Nekretnine',
       advertise: 'List Your Property | ProVizija Nekretnine',
+      terms: 'Terms of Business | ProVizija Nekretnine',
     },
   },
   nav: {
@@ -25,9 +26,9 @@ PV.i18n.add('en', {
     contact: 'Contact Us',
   },
   footer: {
-    textLong: 'We guide you through every step toward your new home. With more than 15 years of experience in the real estate market, we offer professional service and access to outstanding properties.',
-    textShort: 'We guide you through every step toward your new home, with more than 15 years of experience in the real estate market.',
-    textSell: 'We guide you through every step of selling or renting out your property, with more than 15 years of experience.',
+    textLong: 'We guide you through every step toward your new home. With more than 10 years of experience in the real estate market, we offer professional service and access to the latest listings.',
+    textShort: 'We guide you through every step toward your new home, with more than 10 years of experience in the real estate market.',
+    textSell: 'We guide you through every step of selling or renting out your property, with more than 10 years of experience.',
     explore: 'Explore',
     apartments: 'Apartments',
     houses: 'Houses',
@@ -40,6 +41,7 @@ PV.i18n.add('en', {
     advertise: 'List Your Property',
     contactTitle: 'Contact',
     rights: 'All rights reserved.',
+    terms: 'Terms of Business',
   },
 
   enum: {
@@ -158,6 +160,9 @@ PV.i18n.add('en', {
     email: 'Email {name}',
     whatsapp: 'WhatsApp – {name}',
     viber: 'Viber – {name}',
+    licensed: 'Licensed real estate agent',
+    licenseNo: 'Licence no. {n}',
+    licensedWithNo: 'Licensed real estate agent – licence no. {n}',
     tag: 'Agent profile',
     inquiryTitle: 'Send an inquiry – {name}',
     formLabel: 'Contact form for the agent',
@@ -226,7 +231,7 @@ PV.i18n.add('en', {
     heroAria: 'Property search',
     heroTag: 'Property catalog',
     heroTitle: 'Find Your<br>Ideal Property',
-    heroSubtitle: 'More than 1,000 properties in Novi Sad and across Serbia.',
+    heroSubtitle: 'Current listings in Novi Sad and across Serbia.',
     dealType: 'Listing type',
     tab: { sale: 'For Sale', rent: 'For Rent', new: 'New Builds' },
     filtersAria: 'Search filters',
@@ -519,6 +524,15 @@ PV.i18n.add('en', {
     replyTime: 'We will get back to you within 24 hours',
   },
 
+  // Terms of business page: the terms themselves are Serbian only
+  terms: {
+    tag: 'Legal information',
+    title: 'Terms of Business',
+    subtitle: 'Provisions, rights and obligations of the agency and the client, and the price list of our services.',
+    breadcrumb: 'Terms of Business',
+    toc: 'Contents',
+    onlySerbian: 'The terms of business are available in Serbian only.',
+  },
   errors: {
     generic: 'Something went wrong. Please try again.',
     NOT_FOUND: 'The requested content was not found.',

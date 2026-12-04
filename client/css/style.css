@@ -1783,12 +1783,38 @@ p, li,
     padding-top: 2rem;
     border-top: 1px solid rgba(255, 255, 255, 0.1);
     margin-top: 2rem;
+    /* Copyright and the terms link: one line on wide screens, stacked on phones */
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 0.25rem 2rem;
+    text-align: center;
 }
 
 .footer-bottom p {
     color: rgba(255, 255, 255, 0.6);
     margin: 0;
 }
+
+.footer-legal-link {
+    display: inline-block;
+    padding: 0.5rem 0;
+    color: rgba(255, 255, 255, 0.6);
+    text-decoration: underline;
+    text-decoration-color: rgba(255, 255, 255, 0.25);
+    text-underline-offset: 3px;
+    transition: color 0.2s var(--ease-out), text-decoration-color 0.2s var(--ease-out);
+}
+
+.footer-legal-link:hover,
+.footer-legal-link:focus-visible {
+    color: var(--accent);
+    text-decoration-color: currentColor;
+}
+
+/* The Gmail address is long: it may wrap in a narrow column instead of overflowing */
+.footer-email { overflow-wrap: anywhere; }
 
 /* ===========================
    Responsive Design
@@ -3871,3 +3897,424 @@ textarea.field-input { resize: none; }
 }
 
 
+
+/* ===========================
+   TERMS OF BUSINESS (uslovi-poslovanja.html)
+   =========================== */
+/* --terms-top: height of the fixed header, measured by page-terms.js */
+.terms-page {
+    padding: 72px 0 96px;
+}
+
+/* Contents menu: on the left, stays in view while reading */
+.terms-nav {
+    position: sticky;
+    top: calc(var(--terms-top, 86px) + 24px);
+    max-height: calc(100vh - var(--terms-top, 86px) - 48px);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+}
+
+.terms-nav-title {
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin: 0 0 12px;
+    padding-left: 14px;
+}
+
+.terms-nav-list {
+    position: relative;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.terms-nav-link {
+    position: relative;
+    display: flex;
+    align-items: baseline;
+    gap: 12px;
+    padding: 10px 14px;
+    border-radius: 10px;
+    color: var(--text-light);
+    font-size: 0.95rem;
+    line-height: 1.4;
+    text-decoration: none;
+    transition: color 0.2s var(--ease-out), background-color 0.2s var(--ease-out);
+}
+
+/* Gold bar on the left of the section being read */
+.terms-nav-link::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 10px;
+    bottom: 10px;
+    width: 3px;
+    border-radius: 3px;
+    background: var(--accent);
+    opacity: 0;
+    transition: opacity 0.2s var(--ease-out);
+}
+
+.terms-nav-num {
+    flex: none;
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: var(--gold-deep);
+    font-variant-numeric: tabular-nums;
+}
+
+.terms-nav-link:hover {
+    color: var(--primary);
+    background: var(--bg-light);
+}
+
+.terms-nav-link.is-active {
+    color: var(--primary);
+    font-weight: 600;
+    background: rgba(201, 162, 39, 0.1);
+}
+
+.terms-nav-link.is-active::before { opacity: 1; }
+
+.terms-nav-link:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+}
+
+/* English / Russian visitors: the terms are Serbian only */
+.terms-lang-note {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    max-width: 760px;
+    margin: 0 0 32px;
+    padding: 14px 18px;
+    border-radius: 12px;
+    background: var(--bg-light);
+    color: var(--primary);
+    font-weight: 500;
+}
+
+.terms-lang-note .bi { color: var(--accent); font-size: 1.1rem; }
+
+html[lang="sr"] .terms-lang-note { display: none; }
+
+.terms-content { max-width: 760px; }
+
+.terms-block {
+    padding-bottom: 48px;
+    margin-bottom: 48px;
+    border-bottom: 1px solid var(--hairline);
+    scroll-margin-top: calc(var(--terms-top, 86px) + 24px);
+}
+
+.terms-block:last-child {
+    padding-bottom: 0;
+    margin-bottom: 0;
+    border-bottom: 0;
+}
+
+.terms-heading {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    font-family: 'Playfair Display', serif;
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--primary);
+    margin: 0 0 20px;
+}
+
+/* Focus lands here after a jump from the menu; no ring on a heading */
+.terms-heading:focus { outline: none; }
+
+.terms-num {
+    font-family: var(--font-body);
+    font-size: 0.85rem;
+    font-weight: 700;
+    letter-spacing: 2px;
+    color: var(--accent);
+    font-variant-numeric: tabular-nums;
+}
+
+.terms-subheading {
+    font-family: var(--font-body);
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: var(--primary);
+    margin: 28px 0 12px;
+}
+
+.terms-content p,
+.terms-list li {
+    font-size: 1.05rem;
+    line-height: 1.75;
+    color: #3a3f4b;
+}
+
+.terms-content p { margin-bottom: 14px; }
+
+.terms-content a {
+    color: var(--accent-dark);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+.terms-list {
+    list-style: none;
+    padding: 0;
+    margin: 0 0 8px;
+}
+
+.terms-list li {
+    position: relative;
+    padding-left: 26px;
+    margin-bottom: 10px;
+}
+
+.terms-list li::before {
+    content: '';
+    position: absolute;
+    left: 4px;
+    top: 0.72em;
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--accent);
+}
+
+/* Price list */
+.terms-table-wrap {
+    border-radius: 14px;
+    overflow: hidden;
+    box-shadow: 0 0 0 1px var(--hairline), 0 8px 24px rgba(15, 23, 42, 0.06);
+}
+
+.terms-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.98rem;
+}
+
+.terms-table thead th {
+    background: var(--primary);
+    color: var(--white);
+    font-size: 0.8rem;
+    font-weight: 600;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    padding: 14px 18px;
+    text-align: left;
+}
+
+.terms-table tbody th,
+.terms-table td {
+    padding: 16px 18px;
+    border-top: 1px solid var(--hairline);
+    vertical-align: top;
+    text-align: left;
+    line-height: 1.55;
+    color: #3a3f4b;
+}
+
+.terms-table tbody th {
+    font-weight: 700;
+    color: var(--primary);
+}
+
+.terms-table tbody tr:nth-child(even) { background: #FAFBFC; }
+
+.terms-table-note {
+    display: block;
+    margin-top: 6px;
+    font-size: 0.85rem;
+    font-style: italic;
+    color: var(--text-light);
+}
+
+/* Tablets and phones: the menu becomes a strip of chips under the header */
+@media (max-width: 991.98px) {
+    .terms-page { padding: 0 0 72px; }
+
+    /* The column sticks (it spans the whole row), not the menu inside it */
+    .terms-nav-col {
+        position: sticky;
+        top: var(--terms-top, 86px);
+        z-index: 5;
+    }
+
+    .terms-nav {
+        position: static;
+        max-height: none;
+        overflow: visible;
+        margin: 0 calc(var(--bs-gutter-x) * -0.5) 32px;
+        padding: 12px 0;
+        background: rgba(255, 255, 255, 0.96);
+        -webkit-backdrop-filter: blur(12px);
+        backdrop-filter: blur(12px);
+        box-shadow: 0 1px 0 var(--hairline), 0 6px 16px rgba(15, 23, 42, 0.06);
+    }
+
+    .terms-nav-title { display: none; }
+
+    .terms-nav-list {
+        flex-direction: row;
+        gap: 8px;
+        overflow-x: auto;
+        padding: 0 calc(var(--bs-gutter-x) * 0.5);
+        scroll-padding-inline: calc(var(--bs-gutter-x) * 0.5);
+        scroll-snap-type: x proximity;
+        scrollbar-width: none;
+    }
+
+    .terms-nav-list::-webkit-scrollbar { display: none; }
+
+    .terms-nav-link {
+        align-items: center;
+        min-height: 44px;
+        padding: 0 16px;
+        border-radius: 999px;
+        background: var(--white);
+        box-shadow: inset 0 0 0 1px var(--hairline);
+        white-space: nowrap;
+        font-size: 0.9rem;
+        scroll-snap-align: start;
+    }
+
+    .terms-nav-link::before { display: none; }
+
+    .terms-nav-link.is-active {
+        color: var(--white);
+        background: var(--primary);
+        box-shadow: none;
+    }
+
+    .terms-nav-link.is-active .terms-nav-num { color: var(--gold-soft); }
+
+    /* Header + strip of chips + a little air */
+    .terms-block { scroll-margin-top: calc(var(--terms-top, 86px) + 92px); }
+
+    .terms-heading { font-size: 1.6rem; }
+}
+
+/* Phones: the price list turns into one card per row */
+@media (max-width: 767.98px) {
+    .terms-table-wrap {
+        border-radius: 0;
+        overflow: visible;
+        box-shadow: none;
+    }
+
+    .terms-table thead {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip: rect(0 0 0 0);
+        white-space: nowrap;
+    }
+
+    .terms-table,
+    .terms-table tbody,
+    .terms-table tr,
+    .terms-table tbody th,
+    .terms-table td { display: block; }
+
+    .terms-table tr {
+        margin-bottom: 14px;
+        border-radius: 14px;
+        overflow: hidden;
+        box-shadow: 0 0 0 1px var(--hairline), 0 6px 18px rgba(15, 23, 42, 0.06);
+    }
+
+    .terms-table tbody tr:nth-child(even) { background: transparent; }
+
+    .terms-table tbody th {
+        background: var(--primary);
+        color: var(--white);
+        border-top: 0;
+    }
+
+    .terms-table td {
+        display: grid;
+        grid-template-columns: 8.5rem 1fr;
+        gap: 2px 12px;
+        padding: 12px 18px;
+    }
+
+    /* the note under the 33.000 EUR rule stays in the value column */
+    .terms-table-note { grid-column: 2; }
+
+    .terms-table td::before {
+        content: attr(data-label);
+        font-size: 0.85rem;
+        font-weight: 600;
+        color: var(--text-light);
+    }
+
+    .terms-table tbody tr td:nth-child(2) { border-top: 0; }
+}
+
+/* FAQ answers with more than one paragraph, and links inside answers */
+.faq-section .accordion-body p:last-child { margin-bottom: 0; }
+.faq-section .accordion-body a {
+    color: var(--accent-dark);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+/* --- Our agents (agent-profiles.js): the wide photo boxes show a band of the
+   portrait; this one keeps the hair and the chin in view on every screen --- */
+.team-photo img,
+.agent-detail-img { object-position: 50% 12%; }
+
+/* Card: "Licencirani agent za nekretnine" right above "Licenca br. …" */
+.team-role + .team-bio { margin-top: -0.75rem; }
+
+.agent-detail-license {
+    margin: -10px 0 16px;
+    font-size: 14px;
+    color: var(--text-light);
+    font-variant-numeric: tabular-nums;
+}
+
+.agent-bio p {
+    color: var(--text-light);
+    font-size: 17px;
+    line-height: 1.8;
+}
+
+.agent-bio p:last-child { margin-bottom: 0; }
+
+/* --- O nama: the story --- */
+/* The motto, set apart from the story */
+.about-motto {
+    margin: 8px 0 28px;
+    padding: 4px 0 4px 24px;
+    border-left: 3px solid var(--accent);
+}
+
+.about-content .about-motto p {
+    margin: 0;
+    font-family: 'Playfair Display', serif;
+    font-size: 1.6rem;
+    font-style: italic;
+    line-height: 1.4;
+    color: var(--primary);
+}
+
+/* Large screens: the photo stays in view next to the longer story */
+@media (min-width: 992px) {
+    .about-story-row .about-img-wrap {
+        position: sticky;
+        top: 120px;
+    }
+}

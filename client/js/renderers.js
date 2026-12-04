@@ -253,9 +253,11 @@ window.PV = window.PV || {};
     }).join('').toUpperCase();
   }
 
-  function agentAvatar(agent, className) {
-    if (agent.photo) {
-      return '<img src="' + esc(agent.photo) + '" alt="' + esc(agent.fullName) + '" class="' + className + '" loading="lazy">';
+  // small: a round thumbnail, which uses the face crop (agent.avatar) when there is one
+  function agentAvatar(agent, className, small) {
+    var src = (small && agent.avatar) || agent.photo;
+    if (src) {
+      return '<img src="' + esc(src) + '" alt="' + esc(agent.fullName) + '" class="' + className + '" loading="lazy">';
     }
     return '<div class="' + className + ' avatar-initials" role="img" aria-label="' + esc(agent.fullName) + '"><span aria-hidden="true">' + esc(initials(agent.fullName)) + '</span></div>';
   }
@@ -401,7 +403,22 @@ window.PV = window.PV || {};
 
   // --- Agent card (matches .team-card in agenti.html) ---
 
+  // Our agents' photo, licence and bio (agent-profiles.js) on top of the API data
+  function withProfile(agent) {
+    return PV.agentProfiles ? PV.agentProfiles.withProfile(agent) : agent;
+  }
+
+  // "Licencirani agent za nekretnine" + "Licenca br. 2805", or the API's short bio
+  function agentTitle(agent) {
+    if (agent.license) {
+      return '<p class="team-role">' + esc(t('agent.licensed')) + '</p>' +
+        '<p class="team-bio">' + esc(t('agent.licenseNo', { n: agent.license })) + '</p>';
+    }
+    return agent.shortBio ? '<p class="team-bio">' + esc(agent.shortBio) + '</p>' : '';
+  }
+
   function agentCard(agent) {
+    agent = withProfile(agent);
     var href = esc(agentHref(agent));
 
     var contactLinks =
@@ -425,7 +442,7 @@ window.PV = window.PV || {};
         '<div class="team-photo">' + agentAvatar(agent, 'team-photo-img') + '</div>' +
         '<div class="team-info">' +
           '<h3 class="team-name"><a class="stretched-link" href="' + href + '">' + esc(agent.fullName) + '</a></h3>' +
-          (agent.shortBio ? '<p class="team-bio">' + esc(agent.shortBio) + '</p>' : '') +
+          agentTitle(agent) +
           '<div class="team-contact">' + contactLinks + '</div>' +
         '</div>' +
       '</article>'
@@ -604,6 +621,7 @@ window.PV = window.PV || {};
     propertyCard: propertyCard,
     agentCard: agentCard,
     agentAvatar: agentAvatar,
+    withProfile: withProfile,
     agentMessengers: agentMessengers,
     intlPhone: intlPhone,
     whatsappHref: whatsappHref,

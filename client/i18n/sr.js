@@ -123,6 +123,10 @@ PV.i18n.add('sr', {
     email: 'Email {name}',
     whatsapp: 'WhatsApp – {name}',
     viber: 'Viber – {name}',
+    // Under the agent's name (agent-profiles.js)
+    licensed: 'Licencirani agent za nekretnine',
+    licenseNo: 'Licenca br. {n}',
+    licensedWithNo: 'Licencirani agent za nekretnine – licenca br. {n}',
     // Agent profile page (page-agent.js)
     tag: 'Profil agenta',
     inquiryTitle: 'Pošaljite upit – {name}',
