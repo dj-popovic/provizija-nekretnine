@@ -1,5 +1,5 @@
 // ===========================
-// page-properties.js — Property listing page
+// page-properties.js - Property listing page
 // ===========================
 window.PV = window.PV || {};
 
@@ -237,7 +237,7 @@ window.PV = window.PV || {};
   }
 
   // The panel exactly as it is on screen (typed values included, ranges in order),
-  // even before "Pretraži" — the filter-options counts follow it
+  // even before "Pretraži" - the filter-options counts follow it
   function panelParams() {
     var f = Object.assign({}, filters);
     readInputsInto(f);
@@ -278,7 +278,7 @@ window.PV = window.PV || {};
     ui.roomsMax.setValue(filters.roomsMax !== undefined ? String(filters.roomsMax) : '');
     ui.sort.setValue(filters.sort);
 
-    // Numeric inputs — the area pair holds ares for plots / farmland
+    // Numeric inputs - the area pair holds ares for plots / farmland
     var land = isLandMode();
     setInput(priceMinEl, filters.priceMin);
     setInput(priceMaxEl, filters.priceMax);
@@ -339,8 +339,8 @@ window.PV = window.PV || {};
     if (sqmMinEl) { sqmMinEl.step = land ? '1' : '5'; sqmMinEl.setAttribute('aria-label', t(land ? 'list.areaLandFrom' : 'list.areaFrom')); }
     if (sqmMaxEl) { sqmMaxEl.step = land ? '1' : '5'; sqmMaxEl.setAttribute('aria-label', t(land ? 'list.areaLandTo' : 'list.areaTo')); }
     var noRooms = !groupVisible('rooms');
-    ui.roomsMin.setDisabled(noRooms, '—');
-    ui.roomsMax.setDisabled(noRooms, '—');
+    ui.roomsMin.setDisabled(noRooms, '-');
+    ui.roomsMax.setDisabled(noRooms, '-');
   }
 
   // City and district dropdowns from the last filter-options answer.
@@ -451,7 +451,7 @@ window.PV = window.PV || {};
       chipHtml('floor', 'notTopFloor', t('list.notTopFloor'), '', filters.notTopFloor, false);
   }
 
-  // How many extra filters are set — the gold badge on "Više filtera"
+  // How many extra filters are set - the gold badge on "Više filtera"
   function moreCount() {
     var n = 0;
     if (filters.bathroomsMin !== undefined) n++;

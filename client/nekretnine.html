@@ -10,12 +10,14 @@
     <link rel="icon" href="favicon.ico" sizes="48x48">
     <link rel="icon" href="images/favicon-192.png" type="image/png" sizes="192x192">
     <link rel="apple-touch-icon" href="images/apple-touch-icon.png">
-    <title data-i18n="meta.title.properties">Nekretnine | ProVizija – Stanovi, Kuće i Poslovni Prostori na Prodaju i Iznajmljivanje</title>
-    <meta name="description" content="Pretražite aktuelnu ponudu nekretnina u Novom Sadu i Srbiji. Stanovi, kuće, poslovni prostori i zemljišta. Koristite napredne filtere za preciznu pretragu po lokaciji, tipu i ceni.">
-    <meta name="keywords" content="nekretnine, stanovi na prodaju, kuće Novi Sad, iznajmljivanje, poslovni prostor, zemljište, ProVizija">
-    <meta property="og:title" content="Nekretnine | ProVizija">
+    <title data-i18n="meta.title.properties">Nekretnine u Novom Sadu: prodaja i izdavanje | ProVizija</title>
+    <meta name="description" content="Pretražite aktuelnu ponudu stanova, kuća, poslovnih prostora i zemljišta na prodaju i za izdavanje u Novom Sadu i Srbiji, po lokaciji, tipu i ceni.">
+    <meta name="keywords" content="nekretnine Novi Sad, stanovi na prodaju Novi Sad, stanovi za izdavanje, kuće Novi Sad, poslovni prostor, zemljište, ProVizija">
+    <meta property="og:title" content="Nekretnine u Novom Sadu: prodaja i izdavanje | ProVizija">
     <meta property="og:description" content="Aktuelna ponuda nekretnina u Novom Sadu i Srbiji. Pronađite nekretninu koja odgovara vašim planovima i budžetu.">
     <meta property="og:type" content="website">
+    <meta property="og:site_name" content="ProVizija Nekretnine">
+    <meta property="og:locale" content="sr_RS">
     <meta property="og:url" content="https://provizija.rs/nekretnine">
     <link rel="canonical" href="https://provizija.rs/nekretnine">
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -71,7 +73,7 @@
         </div>
     </section>
 
-    <!-- SUBNAV – Prodaja / Izdavanje / Novogradnja -->
+    <!-- SUBNAV - Prodaja / Izdavanje / Novogradnja -->
     <nav class="properties-subnav" aria-label="Tip oglasa" data-i18n-attr="aria-label:list.dealType">
         <div class="container">
             <ul class="nav" role="tablist">
@@ -128,38 +130,38 @@
                         </div>
                     </div>
 
-                    <!-- Broj soba od–do -->
+                    <!-- Broj soba od-do -->
                     <div class="col-12 col-md-6 col-lg-4">
                         <div class="filter-group">
                             <span class="filter-label" data-i18n="list.rooms">Broj soba</span>
                             <div class="range-selects">
                                 <div id="roomsMinSelect"></div>
-                                <span class="separator" aria-hidden="true">–</span>
+                                <span class="separator" aria-hidden="true">-</span>
                                 <div id="roomsMaxSelect"></div>
                             </div>
                         </div>
                     </div>
 
-                    <!-- Cena od–do -->
+                    <!-- Cena od-do -->
                     <div class="col-12 col-md-6">
                         <div class="filter-group">
                             <span class="filter-label" data-i18n="list.price">Cena (€)</span>
                             <div class="price-inputs">
                                 <input type="number" placeholder="Od" aria-label="Cena od" data-i18n-attr="placeholder:list.from; aria-label:list.priceFrom" id="priceMin" min="0" step="1000" inputmode="numeric">
-                                <span class="separator">–</span>
+                                <span class="separator">-</span>
                                 <input type="number" placeholder="Do" aria-label="Cena do" data-i18n-attr="placeholder:list.to; aria-label:list.priceTo" id="priceMax" min="0" step="1000" inputmode="numeric">
                                 <span class="currency">€</span>
                             </div>
                         </div>
                     </div>
 
-                    <!-- Kvadratura od–do; for Zemljište it becomes Površina in ares -->
+                    <!-- Kvadratura od-do; for Zemljište it becomes Površina in ares -->
                     <div class="col-12 col-md-6">
                         <div class="filter-group">
                             <span class="filter-label" id="areaLabel" data-i18n="list.area">Kvadratura (m²)</span>
                             <div class="price-inputs">
                                 <input type="number" placeholder="Od" aria-label="Kvadratura od" data-i18n-attr="placeholder:list.from; aria-label:list.areaFrom" id="sqmMin" min="0" step="5" inputmode="numeric">
-                                <span class="separator">–</span>
+                                <span class="separator">-</span>
                                 <input type="number" placeholder="Do" aria-label="Kvadratura do" data-i18n-attr="placeholder:list.to; aria-label:list.areaTo" id="sqmMax" min="0" step="5" inputmode="numeric">
                                 <span class="currency" id="areaUnit" data-i18n="list.unitM2">m²</span>
                             </div>
@@ -186,7 +188,7 @@
                                         <span class="filter-label" data-i18n="list.floor">Sprat</span>
                                         <div class="range-selects">
                                             <div id="floorMinSelect"></div>
-                                            <span class="separator" aria-hidden="true">–</span>
+                                            <span class="separator" aria-hidden="true">-</span>
                                             <div id="floorMaxSelect"></div>
                                         </div>
                                         <div class="filter-chips filter-chips--sub" id="floorChips"></div>
@@ -197,7 +199,7 @@
                                         <span class="filter-label" data-i18n="list.year">Godina izgradnje</span>
                                         <div class="price-inputs">
                                             <input type="number" placeholder="Od" aria-label="Godina izgradnje od" data-i18n-attr="placeholder:list.from; aria-label:list.yearFrom" id="yearMin" min="1800" max="2100" step="1" inputmode="numeric">
-                                            <span class="separator">–</span>
+                                            <span class="separator">-</span>
                                             <input type="number" placeholder="Do" aria-label="Godina izgradnje do" data-i18n-attr="placeholder:list.to; aria-label:list.yearTo" id="yearMax" min="1800" max="2100" step="1" inputmode="numeric">
                                         </div>
                                     </div>
@@ -207,7 +209,7 @@
                                         <span class="filter-label" data-i18n="list.plotArea">Površina placa (ari)</span>
                                         <div class="price-inputs">
                                             <input type="number" placeholder="Od" aria-label="Površina placa od (ari)" data-i18n-attr="placeholder:list.from; aria-label:list.plotAreaFrom" id="plotMin" min="0" step="1" inputmode="decimal">
-                                            <span class="separator">–</span>
+                                            <span class="separator">-</span>
                                             <input type="number" placeholder="Do" aria-label="Površina placa do (ari)" data-i18n-attr="placeholder:list.to; aria-label:list.plotAreaTo" id="plotMax" min="0" step="1" inputmode="decimal">
                                             <span class="currency" data-i18n="list.unitAres">ar</span>
                                         </div>

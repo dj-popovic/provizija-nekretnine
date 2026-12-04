@@ -806,7 +806,7 @@ p, li,
     background: var(--accent);
 }
 
-/* Tab content – fixed height to prevent jump */
+/* Tab content - fixed height to prevent jump */
 .tab-content > .tab-pane {
     display: none;
 }
@@ -845,7 +845,7 @@ p, li,
     outline: none;
 }
 
-/* Price from–to: two inputs sharing one label */
+/* Price from-to: two inputs sharing one label */
 .price-range {
     display: flex;
     align-items: center;
@@ -1258,7 +1258,7 @@ p, li,
 }
 
 /* Gold price with a glow: a metallic gradient fills the glyphs (darker at the bottom so the
-   strokes hold up on white) and drop-shadow adds the glow — text-shadow would show through
+   strokes hold up on white) and drop-shadow adds the glow - text-shadow would show through
    the transparent, gradient-filled text. Shared with the detail page price. */
 .property-price,
 .detail-price-tag {
@@ -2116,7 +2116,7 @@ p, li,
     display: block;
 }
 
-/* Chip buttons — one weight for every state, so selecting a chip doesn't shift the row */
+/* Chip buttons - one weight for every state, so selecting a chip doesn't shift the row */
 .filter-chips { display: flex; flex-wrap: wrap; gap: 8px; }
 .filter-chip {
     padding: 8px 16px;
@@ -2196,7 +2196,7 @@ p, li,
 .filter-results-count { margin-left: auto; font-size: 14px; color: var(--text-light); font-weight: 500; }
 .filter-results-count #resultsCount { color: var(--primary); font-weight: 700; font-size: 18px; font-variant-numeric: tabular-nums; }
 
-/* Rooms od–do: two dropdowns sharing one label */
+/* Rooms od-do: two dropdowns sharing one label */
 .range-selects { display: flex; align-items: center; gap: 12px; }
 .range-selects .pv-dd { flex: 1; }
 .range-selects .separator { color: var(--text-light); font-size: 14px; }
@@ -2346,7 +2346,7 @@ p, li,
 }
 
 /* ===========================
-   DROPDOWNS — PV.ui.select / PV.ui.locationPicker (js/dropdown.js)
+   DROPDOWNS - PV.ui.select / PV.ui.locationPicker (js/dropdown.js)
    One look for every filter dropdown; on phones the panel is a bottom sheet.
    =========================== */
 .pv-dd { position: relative; min-width: 0; }
@@ -2974,7 +2974,7 @@ p, li,
 .detail-chips .detail-feature { font-size: 15px; }
 .detail-chips .detail-feature i { font-size: 19px; }
 
-/* Sale / rent chip — same height as the feature chips */
+/* Sale / rent chip - same height as the feature chips */
 .detail-chip--deal { margin-left: auto; padding: 7px 12px; background: rgba(201,162,39,.12); }
 .detail-chip--deal.is-rent { background: rgba(15,23,42,.08); }
 .detail-chip--deal .property-badge { position: static; display: inline-block; font-size: 12px; padding: .45rem .95rem; }
@@ -3230,7 +3230,7 @@ textarea.field-input { resize: none; }
    RESPONSIVE
    =========================== */
 /* ===========================
-   RESPONSIVE – tablet (≤991px)
+   RESPONSIVE - tablet (≤991px)
    =========================== */
 @media (max-width: 991px) {
     .page-hero-title { font-size: 40px; }
@@ -3241,7 +3241,7 @@ textarea.field-input { resize: none; }
     .oglasite-benefits-wrap { margin-top: 32px; }
     .filter-section { position: static; }
 
-    /* Agent detail – sidebar on top on tablet */
+    /* Agent detail - sidebar on top on tablet */
     .agent-detail-sidebar-col { order: -1; }
 
     /* Search container slightly smaller padding */
@@ -3250,7 +3250,7 @@ textarea.field-input { resize: none; }
 }
 
 /* ===========================
-   RESPONSIVE – mobile (≤767px)
+   RESPONSIVE - mobile (≤767px)
    =========================== */
 @media (max-width: 767px) {
 
@@ -3278,7 +3278,7 @@ textarea.field-input { resize: none; }
     .property-price-amount { font-size: 1.45rem; }
     .property-stat { font-size: 0.85rem; gap: 0.35rem; }
 
-    /* --- Team cards (agent kartice) – manje, slika fiksirana --- */
+    /* --- Team cards (agent kartice) - manje, slika fiksirana --- */
     .team-card { margin-bottom: 0; }
     .team-photo {
         height: 200px;
@@ -3298,7 +3298,7 @@ textarea.field-input { resize: none; }
     .team-stat { padding: 6px 10px; font-size: 0.75rem; }
     .team-contact a { width: 44px; height: 44px; }
 
-    /* --- Step cards – fix number/icon overlap --- */
+    /* --- Step cards - fix number/icon overlap --- */
     .step-card {
         padding: 1.5rem 1.25rem 1.25rem;
         margin-top: 12px;
@@ -3329,7 +3329,7 @@ textarea.field-input { resize: none; }
     /* --- Stats --- */
     .stat-number { font-size: 2.4rem !important; }
 
-    /* --- Agent detail – info card on top on mobile --- */
+    /* --- Agent detail - info card on top on mobile --- */
     .agent-detail-sidebar-col { order: -1; }
     .agent-detail-card { margin-bottom: 24px; }
 
@@ -4271,8 +4271,9 @@ html[lang="sr"] .terms-lang-note { display: none; }
     text-underline-offset: 3px;
 }
 
-/* --- Our agents (agent-profiles.js): the wide photo boxes show a band of the
-   portrait; this one keeps the hair and the chin in view on every screen --- */
+/* --- Our agents (agent-profiles.js): both portraits are cropped with the same
+   space above the hair and the same head size; the photo boxes show the top band
+   of the portrait, hair to chin, on every screen --- */
 .team-photo img,
 .agent-detail-img { object-position: 50% 12%; }
 
@@ -4311,10 +4312,3 @@ html[lang="sr"] .terms-lang-note { display: none; }
     color: var(--primary);
 }
 
-/* Large screens: the photo stays in view next to the longer story */
-@media (min-width: 992px) {
-    .about-story-row .about-img-wrap {
-        position: sticky;
-        top: 120px;
-    }
-}

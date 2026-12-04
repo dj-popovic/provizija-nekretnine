@@ -1,4 +1,4 @@
-// Русский — same keys as sr.js, plus the data-i18n keys of the static HTML
+// Русский - same keys as sr.js, plus the data-i18n keys of the static HTML
 PV.i18n.add('ru', {
   lang: {
     choose: 'Язык',
@@ -6,7 +6,7 @@ PV.i18n.add('ru', {
   // <title> of each page (short; the Serbian SEO titles stay in the HTML)
   meta: {
     title: {
-      home: 'ProVizija Nekretnine – агентство недвижимости в Нови-Саде',
+      home: 'ProVizija Nekretnine | агентство недвижимости в Нови-Саде',
       properties: 'Недвижимость | ProVizija Nekretnine',
       property: 'Объект | ProVizija Nekretnine',
       agents: 'Наши агенты | ProVizija Nekretnine',
@@ -26,7 +26,7 @@ PV.i18n.add('ru', {
     contact: 'Свяжитесь с нами',
   },
   footer: {
-    textLong: 'Мы сопровождаем вас на каждом шаге к новому дому. Более 10 лет на рынке недвижимости — это профессиональный сервис и доступ к актуальным предложениям.',
+    textLong: 'Мы сопровождаем вас на каждом шаге к новому дому. Более 10 лет на рынке недвижимости: профессиональный сервис и доступ к актуальным предложениям.',
     textShort: 'Мы сопровождаем вас на каждом шаге к новому дому. Более 10 лет опыта на рынке недвижимости.',
     textSell: 'Мы сопровождаем вас на каждом шаге продажи или сдачи в аренду вашей недвижимости. Более 10 лет опыта.',
     explore: 'Каталог',
@@ -157,21 +157,22 @@ PV.i18n.add('ru', {
     next: 'Следующее фото',
   },
   agent: {
-    viewProfile: 'Профиль – {name}',
+    viewProfile: 'Профиль: {name}',
     call: 'Позвонить: {name}',
     email: 'Написать: {name}',
-    whatsapp: 'WhatsApp – {name}',
-    viber: 'Viber – {name}',
+    whatsapp: 'WhatsApp: {name}',
+    viber: 'Viber: {name}',
     licensed: 'Лицензированный агент по недвижимости',
     licenseNo: 'Лицензия № {n}',
-    licensedWithNo: 'Лицензированный агент по недвижимости – лицензия № {n}',
+    licensedWithNo: 'Лицензированный агент по недвижимости, лицензия № {n}',
+    photoAlt: '{name}, лицензированный агент по недвижимости',
     tag: 'Профиль агента',
-    inquiryTitle: 'Отправить запрос – {name}',
+    inquiryTitle: 'Отправить запрос: {name}',
     formLabel: 'Форма связи с агентом',
     aboutTag: 'Об агенте',
     aboutTitle: 'Кратко о себе',
     portfolioTag: 'Портфолио',
-    portfolioTitle: 'Объекты – {name}',
+    portfolioTitle: 'Объекты: {name}',
     activeListings: 'Активные объявления',
     notFound: {
       title: 'Агент не найден',
@@ -226,7 +227,7 @@ PV.i18n.add('ru', {
     wholeCity: 'Весь город',
     cities: 'Города',
     searchHood: 'Поиск района',
-    hoodOf: 'Район – {city}',
+    hoodOf: 'Район: {city}',
   },
 
   list: {
@@ -448,7 +449,7 @@ PV.i18n.add('ru', {
     messagePh: 'Опишите ваш запрос...',
     consent: 'Я принимаю <a href="#" style="color:var(--accent);">политику конфиденциальности</a> и даю согласие на обработку моих данных для ответа на запрос.',
     send: 'Отправить сообщение',
-    mapTitle: 'Карта – Vase Stajića 36, Novi Sad',
+    mapTitle: 'Карта: Vase Stajića 36, Novi Sad',
   },
 
   advertise: {

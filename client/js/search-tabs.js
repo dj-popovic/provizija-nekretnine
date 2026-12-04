@@ -1,5 +1,5 @@
 // ===========================
-// search-tabs.js — Home hero search tab switcher (vanilla JS, no Bootstrap tabs)
+// search-tabs.js - Home hero search tab switcher (vanilla JS, no Bootstrap tabs)
 // Moved out of an inline <script> in index.html so the Content-Security-Policy
 // can forbid inline scripts.
 // ===========================

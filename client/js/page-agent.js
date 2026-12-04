@@ -1,5 +1,5 @@
 // ===========================
-// page-agent.js — Agent detail page
+// page-agent.js - Agent detail page
 // ===========================
 window.PV = window.PV || {};
 
@@ -190,8 +190,10 @@ window.PV = window.PV || {};
       var agent = PV.render.withProfile(res.data.agent);
       var properties = res.data.properties || [];
 
-      // Update page title
+      // Update page title and search description
       document.title = agent.fullName + ' | ProVizija Nekretnine';
+      var role = agent.license ? t('agent.licensedWithNo', { n: agent.license }) : agent.shortBio;
+      PV.render.setDescription(agent.fullName + (role ? ', ' + role.charAt(0).toLowerCase() + role.slice(1) : '') + '. ProVizija Nekretnine, Novi Sad.');
 
       // Render hero
       heroWrap.innerHTML = buildHero(agent);

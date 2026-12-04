@@ -1,5 +1,5 @@
 // ===========================
-// PV.render — Shared HTML generators & value maps
+// PV.render - Shared HTML generators & value maps
 // ===========================
 window.PV = window.PV || {};
 
@@ -92,7 +92,7 @@ window.PV = window.PV || {};
         video_surveillance: 'bi-webcam',
       },
     },
-    // Feature chips (kvadratići) — keys arrive from the API already in display order
+    // Feature chips (kvadratići) - keys arrive from the API already in display order
     feature: {
       toUi: i18n.labels('enum.feature'),
       icon: {
@@ -124,7 +124,7 @@ window.PV = window.PV || {};
     },
   };
 
-  // --- Serbian plural forms: 1 soba, 2–4 sobe, 5+ soba (11–14 take the last form) ---
+  // --- Serbian plural forms: 1 soba, 2-4 sobe, 5+ soba (11-14 take the last form) ---
   // Kept for page scripts that still pass Serbian words; new code uses
   // PV.i18n.plural(n, key) with the dictionary forms.
 
@@ -236,7 +236,7 @@ window.PV = window.PV || {};
 
   // --- Escape HTML to prevent XSS ---
 
-  // Escapes quotes too — esc() output is used inside HTML attributes
+  // Escapes quotes too - esc() output is used inside HTML attributes
   // (src="…", alt="…", aria-label="…"), not only in element text.
   var ESC_MAP = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' };
 
@@ -256,8 +256,9 @@ window.PV = window.PV || {};
   // small: a round thumbnail, which uses the face crop (agent.avatar) when there is one
   function agentAvatar(agent, className, small) {
     var src = (small && agent.avatar) || agent.photo;
+    var alt = agent.license ? t('agent.photoAlt', { name: agent.fullName }) : agent.fullName;
     if (src) {
-      return '<img src="' + esc(src) + '" alt="' + esc(agent.fullName) + '" class="' + className + '" loading="lazy">';
+      return '<img src="' + esc(src) + '" alt="' + esc(alt) + '" class="' + className + '" loading="lazy">';
     }
     return '<div class="' + className + ' avatar-initials" role="img" aria-label="' + esc(agent.fullName) + '"><span aria-hidden="true">' + esc(initials(agent.fullName)) + '</span></div>';
   }
@@ -267,7 +268,7 @@ window.PV = window.PV || {};
   function stat(icon, label, value) {
     var shown = value
       ? esc(value)
-      : '<span aria-hidden="true">—</span><span class="visually-hidden">' + t('card.notListed') + '</span>';
+      : '<span aria-hidden="true">-</span><span class="visually-hidden">' + t('card.notListed') + '</span>';
     return (
       '<li class="property-stat' + (value ? '' : ' is-empty') + '" title="' + label + '">' +
         '<i class="bi ' + icon + '" aria-hidden="true"></i>' +
@@ -408,6 +409,12 @@ window.PV = window.PV || {};
     return PV.agentProfiles ? PV.agentProfiles.withProfile(agent) : agent;
   }
 
+  // The page's search description, once the page knows what it shows
+  function setDescription(text) {
+    var meta = document.querySelector('meta[name="description"]');
+    if (meta && text) meta.setAttribute('content', text);
+  }
+
   // "Licencirani agent za nekretnine" + "Licenca br. 2805", or the API's short bio
   function agentTitle(agent) {
     if (agent.license) {
@@ -462,7 +469,7 @@ window.PV = window.PV || {};
       html += '<li class="page-item"><a class="page-link" href="#" data-page="' + (pg.page - 1) + '" aria-label="' + t('pagination.prev') + '"><i class="bi bi-chevron-left" aria-hidden="true"></i></a></li>';
     }
 
-    // Page numbers — show max 5 centered around current
+    // Page numbers - show max 5 centered around current
     var start = Math.max(1, pg.page - 2);
     var end = Math.min(pg.totalPages, start + 4);
     start = Math.max(1, end - 4);
@@ -502,7 +509,7 @@ window.PV = window.PV || {};
     );
   }
 
-  // msg: a text, or the caught error — an API error carries a translated
+  // msg: a text, or the caught error - an API error carries a translated
   // message; any other error (a bug) shows the generic text, never its own
   function errorState(msg) {
     if (msg && typeof msg === 'object') msg = msg instanceof PV.ApiError ? msg.message : null;
@@ -622,6 +629,7 @@ window.PV = window.PV || {};
     agentCard: agentCard,
     agentAvatar: agentAvatar,
     withProfile: withProfile,
+    setDescription: setDescription,
     agentMessengers: agentMessengers,
     intlPhone: intlPhone,
     whatsappHref: whatsappHref,

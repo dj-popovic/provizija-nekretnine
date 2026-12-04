@@ -1,5 +1,5 @@
 // ===========================
-// hero-particles.js — gold dust falling through the home hero
+// hero-particles.js - gold dust falling through the home hero
 // ===========================
 // One canvas, clipped to the hero. Runs only while the hero is on screen and the
 // tab is visible; off entirely for prefers-reduced-motion.

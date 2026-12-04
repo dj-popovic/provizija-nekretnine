@@ -135,7 +135,7 @@ document.addEventListener('click', function(e) {
 });
 
 // ===========================
-// Opening hours badge (kontakt.html) — computed in Novi Sad time, hidden until known
+// Opening hours badge (kontakt.html) - computed in Novi Sad time, hidden until known
 // ===========================
 (function () {
     const badge = document.getElementById('openStatus');
@@ -150,7 +150,7 @@ document.addEventListener('click', function(e) {
     }).formatToParts(new Date());
     const part = (type) => parts.find(p => p.type === type).value;
 
-    // Same hours as listed on the page: Mon–Fri 09–20, Sat 10–16, Sunday by appointment
+    // Same hours as listed on the page: Mon-Fri 09-20, Sat 10-16, Sunday by appointment
     const hours = { Mon: [9, 20], Tue: [9, 20], Wed: [9, 20], Thu: [9, 20], Fri: [9, 20], Sat: [10, 16] };
     const today = hours[part('weekday')];
     const minutes = Number(part('hour')) * 60 + Number(part('minute'));

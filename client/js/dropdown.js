@@ -1,5 +1,5 @@
 // ===========================
-// PV.ui — Custom dropdowns for the filters
+// PV.ui - Custom dropdowns for the filters
 //
 // PV.ui.select(container, opts)          one or several choices, optional search and counts
 // PV.ui.locationPicker(container, opts)  city → districts in one two-step panel (home hero)
@@ -57,7 +57,7 @@ window.PV = window.PV || {};
   }
 
   // ---------------------------------------------------------------------------
-  // Shell — trigger, panel, open / close, outside click, keyboard navigation
+  // Shell - trigger, panel, open / close, outside click, keyboard navigation
   // ---------------------------------------------------------------------------
 
   function createShell(container, opts) {
@@ -407,7 +407,7 @@ window.PV = window.PV || {};
   }
 
   // ---------------------------------------------------------------------------
-  // Location picker — step 1: cities, step 2: that city's districts
+  // Location picker - step 1: cities, step 2: that city's districts
   //
   // opts: label, placeholder, onChange({ city, hoods })
   // cities: [{ name, count, hoods: [{ name, count }] }] from /api/filter-options

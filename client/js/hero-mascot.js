@@ -1,5 +1,5 @@
 // ===========================
-// hero-mascot.js — the sailor boy in the home hero
+// hero-mascot.js - the sailor boy in the home hero
 // ===========================
 // Jumps in from the right edge onto the top edge of the search box, opens
 // the spyglass and then keeps looking left and right through it (loop). The jump

@@ -1,4 +1,4 @@
-// English — same keys as sr.js, plus the data-i18n keys of the static HTML
+// English - same keys as sr.js, plus the data-i18n keys of the static HTML
 PV.i18n.add('en', {
   lang: {
     choose: 'Language',
@@ -6,7 +6,7 @@ PV.i18n.add('en', {
   // <title> of each page (short; the Serbian SEO titles stay in the HTML)
   meta: {
     title: {
-      home: 'ProVizija Nekretnine – Real Estate Agency in Novi Sad',
+      home: 'ProVizija Nekretnine | Real Estate Agency in Novi Sad',
       properties: 'Properties | ProVizija Nekretnine',
       property: 'Property | ProVizija Nekretnine',
       agents: 'Our Agents | ProVizija Nekretnine',
@@ -155,21 +155,22 @@ PV.i18n.add('en', {
     next: 'Next photo',
   },
   agent: {
-    viewProfile: 'View profile – {name}',
+    viewProfile: 'View profile: {name}',
     call: 'Call {name}',
     email: 'Email {name}',
-    whatsapp: 'WhatsApp – {name}',
-    viber: 'Viber – {name}',
+    whatsapp: 'WhatsApp: {name}',
+    viber: 'Viber: {name}',
     licensed: 'Licensed real estate agent',
     licenseNo: 'Licence no. {n}',
-    licensedWithNo: 'Licensed real estate agent – licence no. {n}',
+    licensedWithNo: 'Licensed real estate agent, licence no. {n}',
+    photoAlt: '{name}, licensed real estate agent',
     tag: 'Agent profile',
-    inquiryTitle: 'Send an inquiry – {name}',
+    inquiryTitle: 'Send an inquiry: {name}',
     formLabel: 'Contact form for the agent',
     aboutTag: 'About the agent',
     aboutTitle: 'Short bio',
     portfolioTag: 'Portfolio',
-    portfolioTitle: 'Properties – {name}',
+    portfolioTitle: 'Properties: {name}',
     activeListings: 'Active listings',
     notFound: {
       title: 'Agent not found',
@@ -224,7 +225,7 @@ PV.i18n.add('en', {
     wholeCity: 'Entire city',
     cities: 'Cities',
     searchHood: 'Search district',
-    hoodOf: 'District – {city}',
+    hoodOf: 'District: {city}',
   },
 
   list: {
@@ -446,7 +447,7 @@ PV.i18n.add('en', {
     messagePh: 'Describe your request...',
     consent: 'I agree to the <a href="#" style="color:var(--accent);">privacy policy</a> and to the processing of my data in order to answer my inquiry.',
     send: 'Send Message',
-    mapTitle: 'Map – Vase Stajića 36, Novi Sad',
+    mapTitle: 'Map: Vase Stajića 36, Novi Sad',
   },
 
   advertise: {

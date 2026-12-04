@@ -1,5 +1,5 @@
 // ===========================
-// scroll-top.js — "back to top" button, bottom-right on every page
+// scroll-top.js - "back to top" button, bottom-right on every page
 // ===========================
 (function () {
   'use strict';

@@ -1,5 +1,5 @@
 // ===========================
-// reveal.js — sections ease in as they scroll into view
+// reveal.js - sections ease in as they scroll into view
 // ===========================
 // Subtle: opacity + a 14px rise, strong ease-out, 60ms stagger inside a batch.
 // What is already on screen when the page opens is left alone (nothing waits to

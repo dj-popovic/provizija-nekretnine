@@ -1,5 +1,5 @@
 // ===========================
-// agent-profiles.js — photos, licences and bios of our agents
+// agent-profiles.js - photos, licences and bios of our agents
 // ===========================
 // The feed gives each agent's name, phone and e-mail; the photo, licence number
 // and bio come from here (the agency sent them to us). An agent is matched by

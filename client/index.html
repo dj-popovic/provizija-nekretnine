@@ -10,12 +10,14 @@
     <link rel="icon" href="favicon.ico" sizes="48x48">
     <link rel="icon" href="images/favicon-192.png" type="image/png" sizes="192x192">
     <link rel="apple-touch-icon" href="images/apple-touch-icon.png">
-    <title data-i18n="meta.title.home">ProVizija Nekretnine – Agencija za Nekretnine Novi Sad | Kupovina, Prodaja, Iznajmljivanje</title>
-    <meta name="description" content="ProVizija – agencija za nekretnine u Novom Sadu. Licencirani agenti sa više od 10 godina iskustva, pravna podrška i pomoć oko kredita. Pronađite stan, kuću ili poslovni prostor.">
-    <meta name="keywords" content="agencija za nekretnine, Novi Sad, stanovi, kuće, kupovina, prodaja, iznajmljivanje, ProVizija">
-    <meta property="og:title" content="ProVizija Nekretnine – Novi Sad">
+    <title data-i18n="meta.title.home">ProVizija Nekretnine | Agencija za nekretnine u Novom Sadu</title>
+    <meta name="description" content="Agencija za nekretnine u Novom Sadu. Licencirani agenti sa više od 10 godina iskustva, pravna podrška i pomoć oko kredita, od prvog razgovora do ključeva.">
+    <meta name="keywords" content="agencija za nekretnine Novi Sad, nekretnine Novi Sad, stanovi Novi Sad, kuće, poslovni prostor, zemljište, prodaja, izdavanje, ProVizija">
+    <meta property="og:title" content="ProVizija Nekretnine | Agencija za nekretnine u Novom Sadu">
     <meta property="og:description" content="Istražite našu ponudu i pronađite nekretninu koja odgovara vašim planovima i budžetu.">
     <meta property="og:type" content="website">
+    <meta property="og:site_name" content="ProVizija Nekretnine">
+    <meta property="og:locale" content="sr_RS">
     <meta property="og:url" content="https://provizija.rs/">
     <link rel="canonical" href="https://provizija.rs/">
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -24,6 +26,27 @@
     <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700;800&family=DM+Sans:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
     <link rel="stylesheet" href="css/style.css">
+    <!-- Local Business structured data -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "RealEstateAgent",
+      "name": "ProVizija Nekretnine",
+      "url": "https://provizija.rs",
+      "telephone": ["+381-69-182-2652", "+381-60-551-1106"],
+      "email": "pro.vizijanekretnine@gmail.com",
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "Vase Stajića 36",
+        "addressLocality": "Novi Sad",
+        "postalCode": "21000",
+        "addressCountry": "RS"
+      },
+      "openingHours": ["Mo-Fr 09:00-20:00", "Sa 10:00-16:00"],
+      "areaServed": "Novi Sad",
+      "description": "Agencija za nekretnine u Novom Sadu: kupoprodaja i izdavanje stanova, kuća, poslovnih prostora i zemljišta, uz pravnu podršku i pomoć oko kredita."
+    }
+    </script>
 </head>
 <body>
 
@@ -93,7 +116,7 @@
                                         <label for="kup-cena-od" class="form-label" data-i18n="list.price">Cena (€)</label>
                                         <div class="price-range">
                                             <input type="number" class="form-control" id="kup-cena-od" name="priceMin" placeholder="Od" min="0" step="1000" inputmode="numeric" aria-label="Cena od (€)" data-i18n-attr="placeholder:list.from; aria-label:home.priceFrom">
-                                            <span class="price-range-sep" aria-hidden="true">–</span>
+                                            <span class="price-range-sep" aria-hidden="true">-</span>
                                             <input type="number" class="form-control" id="kup-cena-do" name="priceMax" placeholder="Do" min="0" step="1000" inputmode="numeric" aria-label="Cena do (€)" data-i18n-attr="placeholder:list.to; aria-label:home.priceTo">
                                         </div>
                                     </div>
@@ -120,7 +143,7 @@
                                         <label for="izd-cena-od" class="form-label" data-i18n="home.priceRent">Cena (€/mes.)</label>
                                         <div class="price-range">
                                             <input type="number" class="form-control" id="izd-cena-od" name="priceMin" placeholder="Od" min="0" step="50" inputmode="numeric" aria-label="Cena od (€ mesečno)" data-i18n-attr="placeholder:list.from; aria-label:home.priceFromRent">
-                                            <span class="price-range-sep" aria-hidden="true">–</span>
+                                            <span class="price-range-sep" aria-hidden="true">-</span>
                                             <input type="number" class="form-control" id="izd-cena-do" name="priceMax" placeholder="Do" min="0" step="50" inputmode="numeric" aria-label="Cena do (€ mesečno)" data-i18n-attr="placeholder:list.to; aria-label:home.priceToRent">
                                         </div>
                                     </div>
@@ -256,7 +279,7 @@
                     <div class="cta-features">
                         <div class="cta-feature"><i class="bi bi-check-circle" aria-hidden="true"></i> Besplatna procena</div>
                         <div class="cta-feature"><i class="bi bi-check-circle" aria-hidden="true"></i> Bez skrivenih troškova</div>
-                        <div class="cta-feature"><i class="bi bi-check-circle" aria-hidden="true"></i> Stručna podrška 24/7</div>
+                        <div class="cta-feature"><i class="bi bi-check-circle" aria-hidden="true"></i> Pravna podrška</div>
                     </div>
                 </div>
             </div>

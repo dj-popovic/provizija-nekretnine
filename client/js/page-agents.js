@@ -1,5 +1,5 @@
 // ===========================
-// page-agents.js — Agent listing page
+// page-agents.js - Agent listing page
 // ===========================
 window.PV = window.PV || {};
 

@@ -1,4 +1,4 @@
-// Srpski (latinica) — reference dictionary and fallback for missing en/ru keys.
+// Srpski (latinica) - reference dictionary and fallback for missing en/ru keys.
 // Static page text stays in the HTML itself; this file holds what JS needs.
 // The "enum" groups define which keys exist (PV.i18n.labels).
 PV.i18n.add('sr', {
@@ -118,23 +118,24 @@ PV.i18n.add('sr', {
     next: 'Sledeća slika',
   },
   agent: {
-    viewProfile: 'Pogledaj profil – {name}',
+    viewProfile: 'Pogledaj profil: {name}',
     call: 'Pozovi {name}',
     email: 'Email {name}',
-    whatsapp: 'WhatsApp – {name}',
-    viber: 'Viber – {name}',
+    whatsapp: 'WhatsApp: {name}',
+    viber: 'Viber: {name}',
     // Under the agent's name (agent-profiles.js)
     licensed: 'Licencirani agent za nekretnine',
     licenseNo: 'Licenca br. {n}',
-    licensedWithNo: 'Licencirani agent za nekretnine – licenca br. {n}',
+    licensedWithNo: 'Licencirani agent za nekretnine, licenca br. {n}',
+    photoAlt: '{name}, licencirani agent za nekretnine',
     // Agent profile page (page-agent.js)
     tag: 'Profil agenta',
-    inquiryTitle: 'Pošaljite upit – {name}',
+    inquiryTitle: 'Pošaljite upit: {name}',
     formLabel: 'Kontakt forma za agenta',
     aboutTag: 'O agentu',
     aboutTitle: 'Kratki opis',
     portfolioTag: 'Portfolio',
-    portfolioTitle: 'Nekretnine – {name}',
+    portfolioTitle: 'Nekretnine: {name}',
     activeListings: 'Aktivni oglasi',
     notFound: {
       title: 'Agent nije pronađen',
@@ -176,7 +177,7 @@ PV.i18n.add('sr', {
     wholeCity: 'Ceo grad',
     cities: 'Gradovi',
     searchHood: 'Pretraži deo grada',
-    hoodOf: 'Deo grada – {city}',
+    hoodOf: 'Deo grada: {city}',
   },
 
   // Listing page (page-properties.js); its static text is in nekretnine.html

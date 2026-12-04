@@ -1,5 +1,5 @@
 // ===========================
-// page-home.js — Home page API integration
+// page-home.js - Home page API integration
 // ===========================
 window.PV = window.PV || {};
 
@@ -41,7 +41,7 @@ window.PV = window.PV || {};
             return '<div class="col-lg-4 col-md-6">' + PV.render.agentCard(agent) + '</div>';
           }).join('');
         } else {
-          // No agents — hide the entire team section
+          // No agents - hide the entire team section
           var teamSection = teamGrid.closest('section') || teamGrid.closest('.team-section');
           if (teamSection) {
             teamSection.style.display = 'none';
@@ -155,7 +155,7 @@ window.PV = window.PV || {};
         state.location.hoods.forEach(function (h) { params.append('hood', h); });
       }
 
-      // Price range — the listing page reads priceMin / priceMax from the URL
+      // Price range - the listing page reads priceMin / priceMax from the URL
       var priceMin = readPrice(form, 'priceMin');
       var priceMax = readPrice(form, 'priceMax');
       if (priceMin && priceMax && priceMin > priceMax) {

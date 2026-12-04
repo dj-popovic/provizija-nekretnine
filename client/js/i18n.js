@@ -1,5 +1,5 @@
 // ===========================
-// PV.i18n — language choice, dictionaries, translation helpers
+// PV.i18n - language choice, dictionaries, translation helpers
 // ===========================
 // Loaded synchronously in <head>, before the dictionaries (i18n/*.js) and
 // before the page scripts, so every later script can call PV.i18n.t().

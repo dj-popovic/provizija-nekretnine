@@ -1,5 +1,5 @@
 // ===========================
-// page-property.js — Property detail page
+// page-property.js - Property detail page
 // ===========================
 window.PV = window.PV || {};
 
@@ -214,7 +214,7 @@ window.PV = window.PV || {};
   }
 
   // --- Build feature chips (kvadratići) ---
-  // Only "extras" here — area, rooms, bathrooms and floor are already in the spec panel.
+  // Only "extras" here - area, rooms, bathrooms and floor are already in the spec panel.
   // Always one row: if it doesn't fit, the row scrolls (see setupFeatureStrip).
 
   function buildFeatures(p) {
@@ -226,7 +226,7 @@ window.PV = window.PV || {};
       return featureChip(maps.feature.icon[key] || 'bi-check-circle', ui(maps.feature, key));
     }).join('');
 
-    // Sale / rent chip — pinned at the right end; feature chips scroll "behind" it
+    // Sale / rent chip - pinned at the right end; feature chips scroll "behind" it
     var isRent = p.transactionType === 'rent';
     var deal = dealText
       ? '<div class="detail-chip detail-chip--deal' + (isRent ? ' is-rent' : '') + '">' +
@@ -438,13 +438,12 @@ window.PV = window.PV || {};
   // --- Share: native share sheet (or copy link), WhatsApp, Viber ---
 
 
-  // Agency mobile from the Kontakt page — used when a listing has no agent phone.
-  // PLACEHOLDER until the agency's real number is put on the site.
+  // Agency mobile from the Kontakt page, used when a listing has no agent phone
   var AGENCY_PHONE = '+381691822652';
 
   function shareText(p) {
     var price = PV.render.priceParts(p.price, p.transactionType);
-    return titleOf(p) + (price ? ' – ' + price.amount + ' ' + price.unit : '');
+    return titleOf(p) + (price ? ' - ' + price.amount + ' ' + price.unit : '');
   }
 
   // Top bar: "Podeli" (share / copy the link) + contact the agency: call, WhatsApp, Viber
@@ -543,7 +542,7 @@ window.PV = window.PV || {};
     html += buildSpecs(p);
     html += '</div>';
 
-    // Row 2: Title, location, price, features — same left edge as the gallery
+    // Row 2: Title, location, price, features - same left edge as the gallery
     html += '<div class="row mb-4"><div class="col-12">';
     html += '<div class="detail-summary">';
 
@@ -799,8 +798,9 @@ window.PV = window.PV || {};
       var res = await PV.api.get('/api/properties/' + encodeURIComponent(slugId));
       var p = res.data;
 
-      // Update page title
+      // Update page title and search description
       document.title = titleOf(p) + ' | ProVizija Nekretnine';
+      PV.render.setDescription(shareText(p) + '. ProVizija Nekretnine, Novi Sad.');
 
       // Render content
       contentWrap.innerHTML = buildPage(p);

@@ -1,5 +1,5 @@
 // ===========================
-// page-terms.js — contents menu of the terms of business page
+// page-terms.js - contents menu of the terms of business page
 // ===========================
 // Highlights the section being read, jumps smoothly to a section from the menu
 // (and from links inside the text), and on phones keeps the current chip of the

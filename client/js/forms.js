@@ -1,5 +1,5 @@
 // ===========================
-// forms.js — All POST form handlers
+// forms.js - All POST form handlers
 // ===========================
 window.PV = window.PV || {};
 
@@ -37,7 +37,7 @@ window.PV = window.PV || {};
     alerts.forEach(function (a) { a.remove(); });
   }
 
-  // The API's field messages are English ("Email is not valid.") — show our own text by kind
+  // The API's field messages are English ("Email is not valid.") - show our own text by kind
   function fieldMessage(apiMessage) {
     var msg = String(apiMessage || '');
     if (/required/i.test(msg)) return t('form.fieldError.required');
@@ -147,7 +147,7 @@ window.PV = window.PV || {};
           lang: PV.i18n.lang,
         });
 
-        // Success — replace form with success message
+        // Success - replace form with success message
         card.innerHTML = successHtml('form.success.contactTitle', 'form.success.contactText');
 
       } catch (err) {
@@ -177,7 +177,7 @@ window.PV = window.PV || {};
     });
     body.lang = PV.i18n.lang;
 
-    // Client-side validation — all four fields are required; the agent needs to know what the visitor wants
+    // Client-side validation - all four fields are required; the agent needs to know what the visitor wants
     var missing = ['fullName', 'phone', 'email', 'message'].filter(function (name) { return !body[name]; });
     if (missing.length) {
       missing.forEach(function (name) {
