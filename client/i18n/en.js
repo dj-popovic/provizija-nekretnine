@@ -180,6 +180,40 @@ PV.i18n.add('en', {
   },
   agents: {
     empty: 'There are no agents at the moment.',
+    // Static page copy (agenti.html)
+    hero: {
+      aria: 'Our agents',
+      tag: 'Our team',
+      title: 'Meet Our Agents',
+      subtitle: 'Good knowledge of the market, open communication and responsibility towards every client are the foundation of our work.',
+    },
+    list: {
+      aria: 'List of agents',
+      tag: 'ProVizija team',
+      title: 'Your Agents',
+      text: 'Licensed agents with years of experience',
+    },
+    why: {
+      aria: 'Why work with our team',
+      tag: 'Why ProVizija?',
+      title: 'Dedication. Responsibility. Transparency.',
+      c1Title: 'Licensed agents',
+      c1Text: 'Knowledge, experience and professional standards in brokerage.',
+      c2Title: 'Market monitoring',
+      c2Text: 'Tracking market trends, realistic valuations and spotting investment opportunities.',
+      c3Title: 'Legal support',
+      c3Text: 'Document checks and legal support throughout the purchase process.',
+      c4Title: 'Transparent business',
+      c4Text: 'Clear information, terms of cooperation agreed in advance and open communication.',
+      c5Title: 'Quick response',
+      c5Text: 'We reply within 2 hours and arrange a viewing within 24 hours. The property market doesn\'t wait, and neither do we.',
+      c6Title: 'International clients',
+      c6Text: 'We speak Serbian, English and German. We help foreign buyers understand the legal framework and buy property in Serbia safely.',
+    },
+    cta: {
+      title: 'Find Your Agent',
+      text: 'Contact us and we will connect you with the agent who is right for your needs and location.',
+    },
   },
   pagination: {
     label: 'Pages',
@@ -195,6 +229,14 @@ PV.i18n.add('en', {
     backToTop: 'Back to top',
     home: 'Home',
     breadcrumb: 'Breadcrumb',
+    ctaAria: 'Call to action',
+  },
+
+  // Stats strip (index, o-nama) and the "years" badge on O nama
+  stats: {
+    recommend: 'Would recommend us',
+    years: 'Years of experience',
+    satisfied: 'Satisfied clients',
   },
 
   home: {
@@ -212,6 +254,108 @@ PV.i18n.add('en', {
     priceToRent: 'Price to (€ per month)',
     viewAll: 'View all properties',
     noFeatured: 'There are no featured properties at the moment.',
+    // Static page copy (index.html)
+    hero: {
+      aria: 'Introduction',
+      title: 'Find the Perfect<br>Home or Investment',
+      subtitle: 'Explore our listings and find a property that fits your plans and budget.',
+    },
+    featured: {
+      aria: 'Featured properties',
+      tag: 'Listings',
+      title: 'Featured Properties',
+      text: 'Properties we are currently highlighting from our listings',
+    },
+    statsAria: 'Agency statistics',
+    how: {
+      aria: 'How we work',
+      tag: 'Process',
+      title: 'How We Work',
+      text: 'From the first conversation to the keys in your hands',
+      s1Title: 'Consultation',
+      s1Text: 'We talk about your needs, budget and wishes. Free valuation of your property.',
+      s2Title: 'Selection',
+      s2Text: 'We pick out properties that match your wishes, criteria and budget.',
+      s3Title: 'Paperwork',
+      s3Text: 'We take care of all the legal aspects, contracts and document checks.',
+      s4Title: 'Handing Over the Keys',
+      s4Text: 'We coordinate the entire purchase process, with legal support and cooperation with banks, all the way to the handover of the property.',
+    },
+    team: {
+      aria: 'Our team',
+      tag: 'Team',
+      title: 'Meet Our Team',
+      text: 'Licensed agents with years of experience',
+    },
+    faq: {
+      aria: 'Frequently asked questions',
+      tag: 'FAQ',
+      title: 'Frequently Asked Questions',
+      text: 'Answers to the questions our clients ask most often',
+      q1: 'How much is the agency commission?',
+      a1: 'The agency commission for the sale of a property is 3% of the agreed purchase price and is paid by the client who engages us. For rentals, the commission is as a rule equal to one month\'s rent.',
+      a1b: 'We explain all terms of cooperation in advance, and the commission is paid in accordance with the brokerage agreement. See also our <a href="uslovi-poslovanja.html#cenovnik">price list</a> (in Serbian).',
+      q2: 'Do you help with mortgages?',
+      a2: 'Yes, we work with all major banks and can help you find the most favourable loan option. Our advisers will explain all the terms and help you prepare the necessary documents.',
+      q3: 'What does your service include?',
+      a3: 'Our services cover finding and advertising properties, organising viewings, checking documents with legal support, negotiating on your behalf, help with arranging a mortgage, and coordinating every step up to signing the contract and handing over the property.',
+      q4: 'How quickly can I sell my property?',
+      a4: 'The average time to sell is 2–3 months, but it depends on the type of property, its location and price. Well-positioned properties at a market price can sell within a few weeks.',
+      q5: 'What costs does a buyer have when buying a property?',
+      a5: 'Besides the purchase price, the buyer should take into account the agency commission, notary fees, the cost of registering ownership in the land registry, and the applicable taxes. If the property is bought with a mortgage, there may also be additional bank fees. Depending on the type of property and the buyer\'s status, certain tax exemptions may apply, i.e. the right to a VAT refund.',
+      q6: 'Do you work with foreign clients?',
+      a6: 'Absolutely! We have experience with international clients and provide our services in English. We help with every aspect of the purchase, including the legal requirements for foreign nationals.',
+    },
+    cta: {
+      title: 'Ready to Find the Perfect Property?',
+      text: 'Our team of experts is here to help you at every step. Book a free consultation today.',
+      f1: 'Free valuation',
+      f2: 'No hidden costs',
+      f3: 'Legal support',
+    },
+  },
+
+  // Static page copy (o-nama.html)
+  about: {
+    hero: {
+      aria: 'About us introduction',
+      tag: 'Who we are',
+      title: 'Meet Pro-vizija',
+      subtitle: 'A new agency. Experienced agents.',
+    },
+    story: {
+      aria: 'Our story',
+      imgAlt: 'Meeting room in the ProVizija Nekretnine office in Novi Sad',
+      tag: 'Our story',
+      title: 'Your trusted<br>real estate partner',
+      p1: 'The idea of founding Pro-vizija came from the wish to create a real estate agency built on trust, professionalism and a genuine understanding of our clients\' needs.',
+      p2: 'Interestingly, our name came about quite spontaneously. While we were searching for a name that would be different, authentic and in our own language, our attention was caught by an advertisement for a product called “Vizija” (Serbian for “vision”).',
+      p3: 'Vision was exactly the word that best described our idea of doing business. We believe that understanding the client\'s vision is the starting point of every successful deal. When we understand what a client wants and what they are aiming for, it is easier to find the right solution.',
+      p4: 'To the word “Vizija” we added the prefix “Pro”, a symbol of the professionalism and quality we strive for.',
+      p5: 'Putting the two words together gave us the name Pro-vizija, and also a playful pun on a word everyone in our business knows well: provizija, which is Serbian for “commission”.',
+      p6: 'With a touch of humour, we also arrived at the message that best sums up what we do:',
+      motto: 'At Pro-vizija, your vision comes first.',
+      p7: 'What started as a witty play on words has grown into our business philosophy. Today Pro-vizija brings together experience, knowledge and a shared belief that every deal should be centred on the client and their vision.',
+    },
+    values: {
+      v1Title: 'Transparency',
+      v1Text: 'No hidden costs or surprises',
+      v2Title: 'Client first',
+      v2Text: 'Your needs are our priority',
+      v3Title: 'Expertise',
+      v3Text: 'In-depth knowledge of the market',
+      v4Title: 'Speed',
+      v4Text: 'Efficient, without unnecessary waiting',
+    },
+    statsAria: 'Our results',
+    partners: {
+      aria: 'Our partners',
+      title: 'Our partners and associates',
+    },
+    cta: {
+      title: 'Let\'s Work Together',
+      text: 'Contact us today and see why our clients are proud to be part of the ProVizija family.',
+    },
   },
 
   dd: {
@@ -448,6 +592,31 @@ PV.i18n.add('en', {
     consent: 'I agree to the <a href="#" style="color:var(--accent);">privacy policy</a> and to the processing of my data in order to answer my inquiry.',
     send: 'Send Message',
     mapTitle: 'Map: Vase Stajića 36, Novi Sad',
+    // Static page copy
+    hero: {
+      aria: 'Contact page',
+      tag: 'We are here for you',
+      title: 'Get in Touch<br>with Us',
+      subtitle: 'Our team is here to answer all your questions. Get in touch and we will reply within 2 hours.',
+    },
+    sectionAria: 'Contact form and details',
+    formTitle: 'Send us a message',
+    formText: 'Fill in the form and we will get back to you as soon as possible.',
+    info: {
+      address: 'Our address',
+      openMap: 'Open in maps',
+      phone: 'Phone',
+      whatsapp: 'Available on WhatsApp',
+      email: 'Email',
+      hours: 'Opening hours',
+      weekdays: 'Mon – Fri: 09:00 – 20:00',
+      saturday: 'Saturday: 10:00 – 16:00',
+      sunday: 'Sundays by appointment',
+    },
+    location: {
+      tag: 'How to find us',
+      title: 'Our Location',
+    },
   },
 
   advertise: {
@@ -523,6 +692,30 @@ PV.i18n.add('en', {
     consent: 'I agree to the <a href="#" style="color:var(--accent);">privacy policy</a> and to the processing of my data.',
     send: 'Submit Listing for Review',
     replyTime: 'We will get back to you within 24 hours',
+    // Static page copy
+    hero: {
+      aria: 'List your property',
+      tag: 'Sell or rent out',
+      title: 'List Your<br>Property',
+      subtitle: 'Free valuation, professional photography and targeted marketing. Sell faster and at a better price.',
+    },
+    sectionAria: 'Property listing form',
+    why: {
+      title: 'Why sell<br>with ProVizija?',
+      text: 'Leave everything to us, from the valuation to signing the contract.',
+      b1Title: 'Free valuation',
+      b1Text: 'An expert market valuation of your property at no cost.',
+      b2Title: 'Professional photography',
+      b2Text: 'Our photographer shows your property in the best light for attractive listings.',
+      b3Title: 'Strong marketing',
+      b3Text: 'Your listing on all leading platforms and in our buyer database.',
+      b4Title: 'Legal protection',
+      b4Text: 'A complete document check and support during signing.',
+      b5Title: 'Personal agent',
+      b5Text: 'One agent looks after your property from start to finish.',
+      b6Title: 'Better price',
+      b6Text: 'We negotiate on your behalf to get you the best possible price.',
+    },
   },
 
   // Terms of business page: the terms themselves are Serbian only

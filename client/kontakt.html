@@ -18,8 +18,8 @@
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="ProVizija Nekretnine">
     <meta property="og:locale" content="sr_RS">
-    <meta property="og:url" content="https://provizija.rs/kontakt">
-    <link rel="canonical" href="https://provizija.rs/kontakt">
+    <meta property="og:url" content="https://pro-vizija.rs/kontakt">
+    <link rel="canonical" href="https://pro-vizija.rs/kontakt">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
@@ -32,7 +32,7 @@
       "@context": "https://schema.org",
       "@type": "RealEstateAgent",
       "name": "ProVizija Nekretnine",
-      "url": "https://provizija.rs",
+      "url": "https://pro-vizija.rs",
       "telephone": ["+381-69-182-2652", "+381-60-551-1106"],
       "email": "pro.vizijanekretnine@gmail.com",
       "address": {
@@ -83,11 +83,11 @@
     </nav>
 
     <!-- HERO -->
-    <section class="page-hero" aria-label="Kontakt stranica">
+    <section class="page-hero" aria-label="Kontakt stranica" data-i18n-attr="aria-label:contact.hero.aria">
         <div class="container">
-            <div class="page-hero-tag">Dostupni smo za vas</div>
-            <h1 class="page-hero-title">Stupite u Kontakt<br>sa Nama</h1>
-            <p class="page-hero-subtitle">Naš tim je tu da odgovori na sva vaša pitanja. Javite se i odgovorićemo vam u roku od 2 sata.</p>
+            <div class="page-hero-tag" data-i18n="contact.hero.tag">Dostupni smo za vas</div>
+            <h1 class="page-hero-title" data-i18n-html="contact.hero.title">Stupite u Kontakt<br>sa Nama</h1>
+            <p class="page-hero-subtitle" data-i18n="contact.hero.subtitle">Naš tim je tu da odgovori na sva vaša pitanja. Javite se i odgovorićemo vam u roku od 2 sata.</p>
             <nav class="breadcrumb-nav" aria-label="Breadcrumb" data-i18n-attr="aria-label:common.breadcrumb">
                 <a href="index.html" data-i18n="common.home">Početna</a><span class="separator">/</span><span class="current" data-i18n="contact.breadcrumb">Kontakt</span>
             </nav>
@@ -95,7 +95,7 @@
     </section>
 
     <!-- MAIN CONTACT SECTION -->
-    <section class="kontakt-section" aria-label="Kontakt forma i informacije">
+    <section class="kontakt-section" aria-label="Kontakt forma i informacije" data-i18n-attr="aria-label:contact.sectionAria">
         <div class="container">
 
             <!-- ROW: Form LEFT + Info cards RIGHT (same height alignment) -->
@@ -104,8 +104,8 @@
                 <!-- Contact Form -->
                 <div class="col-lg-7">
                     <div class="kontakt-form-card">
-                        <h2>Pošaljite nam poruku</h2>
-                        <p>Ispunite formular i javićemo vam se u najkraćem mogućem roku.</p>
+                        <h2 data-i18n="contact.formTitle">Pošaljite nam poruku</h2>
+                        <p data-i18n="contact.formText">Ispunite formular i javićemo vam se u najkraćem mogućem roku.</p>
                         <form id="contactForm" class="needs-validation" novalidate aria-label="Kontakt forma" data-i18n-attr="aria-label:contact.formLabel">
                             <div class="row g-0">
                                 <div class="col-md-6 pe-md-2">
@@ -175,26 +175,26 @@
                         <div class="info-card">
                             <div class="info-card-icon"><i class="bi bi-geo-alt" aria-hidden="true"></i></div>
                             <div class="info-card-body">
-                                <h3>Naša adresa</h3>
+                                <h3 data-i18n="contact.info.address">Naša adresa</h3>
                                 <p>Vase Stajića 36, 21000 Novi Sad</p>
-                                <a href="https://maps.google.com/?q=Vase+Staji%C4%87a+36,+21000+Novi+Sad" target="_blank" rel="noopener noreferrer" class="info-card-link"><i class="bi bi-map" aria-hidden="true"></i> Otvori na mapi</a>
+                                <a href="https://maps.google.com/?q=Vase+Staji%C4%87a+36,+21000+Novi+Sad" target="_blank" rel="noopener noreferrer" class="info-card-link"><i class="bi bi-map" aria-hidden="true"></i> <span data-i18n="contact.info.openMap">Otvori na mapi</span></a>
                             </div>
                         </div>
 
                         <div class="info-card">
                             <div class="info-card-icon"><i class="bi bi-telephone" aria-hidden="true"></i></div>
                             <div class="info-card-body">
-                                <h3>Telefon</h3>
+                                <h3 data-i18n="contact.info.phone">Telefon</h3>
                                 <a href="tel:+381691822652">+381 69 182 2652</a>
                                 <a href="tel:+381605511106">+381 60 551 1106</a>
-                                <a href="https://wa.me/381691822652" target="_blank" rel="noopener noreferrer" class="info-card-link info-card-link--whatsapp"><i class="bi bi-whatsapp" aria-hidden="true"></i> WhatsApp dostupan</a>
+                                <a href="https://wa.me/381691822652" target="_blank" rel="noopener noreferrer" class="info-card-link info-card-link--whatsapp"><i class="bi bi-whatsapp" aria-hidden="true"></i> <span data-i18n="contact.info.whatsapp">WhatsApp dostupan</span></a>
                             </div>
                         </div>
 
                         <div class="info-card">
                             <div class="info-card-icon"><i class="bi bi-envelope" aria-hidden="true"></i></div>
                             <div class="info-card-body">
-                                <h3>Email</h3>
+                                <h3 data-i18n="contact.info.email">Email</h3>
                                 <a href="mailto:pro.vizijanekretnine@gmail.com" class="info-card-email">pro.vizijanekretnine@gmail.com</a>
                             </div>
                         </div>
@@ -202,10 +202,10 @@
                         <div class="info-card">
                             <div class="info-card-icon"><i class="bi bi-clock" aria-hidden="true"></i></div>
                             <div class="info-card-body">
-                                <h3>Radno vreme</h3>
-                                <p>Pon - Pet: 09:00 - 20:00</p>
-                                <p>Subota: 10:00 - 16:00</p>
-                                <p>Nedeljom po dogovoru</p>
+                                <h3 data-i18n="contact.info.hours">Radno vreme</h3>
+                                <p data-i18n="contact.info.weekdays">Pon - Pet: 09:00 - 20:00</p>
+                                <p data-i18n="contact.info.saturday">Subota: 10:00 - 16:00</p>
+                                <p data-i18n="contact.info.sunday">Nedeljom po dogovoru</p>
                                 <!-- Filled in by script.js from the hours above -->
                                 <span class="open-status" id="openStatus" hidden>
                                     <span class="open-status-dot" aria-hidden="true"></span>
@@ -221,8 +221,8 @@
             <!-- MAP -->
             <div class="row mt-5">
                 <div class="col-12">
-                    <div class="section-tag text-center">Kako do nas</div>
-                    <h2 class="section-title text-center" style="margin-bottom:28px;">Naša Lokacija</h2>
+                    <div class="section-tag text-center" data-i18n="contact.location.tag">Kako do nas</div>
+                    <h2 class="section-title text-center" style="margin-bottom:28px;" data-i18n="contact.location.title">Naša Lokacija</h2>
                     <div class="map-container">
                         <iframe title="Mapa: Vase Stajića 36, Novi Sad" data-i18n-attr="title:contact.mapTitle" src="https://maps.google.com/maps?q=Vase+Staji%C4%87a+36,+21000+Novi+Sad&amp;output=embed" 
                         width="600" 

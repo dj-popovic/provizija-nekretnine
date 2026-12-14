@@ -19,7 +19,7 @@ All commits are **local on `main`, not pushed** (Relja pushes when he decides). 
 | 3g | O nama — functional part = breadcrumb only; the rest is marketing → S | done | see git log |
 | 5 | Backend cleanup (legacy fields) | done (detail `propertyType` label kept on purpose, see 5) | see git log |
 | 6 | Meta: `<title>` per page per language (descriptions / og tags go with S) | done | see git log |
-| S | **Static marketing copy** on all pages | **waits for the client's final texts** | |
+| S | **Static marketing copy** on all pages | done 2026-12-14 (client's texts from Đorđe's commits 059a6af / e72dd5b). Meta description / og tags stay Serbian (crawlers only see Serbian). Uslovi poslovanja body + TOC stay Serbian (`lang="sr"`) | see git log |
 | 7a | Translations file + API `translations` + frontend + all 43 listings translated here (Opus 5.5) | done | see git log |
 | 7b | API translator after each sync + form free text → Serbian + real-API smoke test | **at production** (Relja's key) | |
 | 8 | Final QA + Relja's browser check (desktop + phone) | todo, last | |
