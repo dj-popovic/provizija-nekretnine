@@ -20,7 +20,8 @@ services:
       - key: RESEND_API_KEY
         sync: false
       # Non-secret defaults.
+      # Resend domain pro-vizija.rs is verified (DNS on Cloudflare); no mailbox needed
       - key: EMAIL_FROM
-        value: onboarding@resend.dev
+        value: ProVizija Nekretnine <noreply@pro-vizija.rs>
       - key: AGENCY_EMAIL
-        value: opacicrelja@gmail.com
+        value: pro.vizijanekretnine@gmail.com
