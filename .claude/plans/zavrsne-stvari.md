@@ -1,0 +1,29 @@
+# Završne stvari pre produkcije (dogovoreno 2026-12-14)
+
+Radimo redom, jedan po jedan zadatak, provera posle svakog. Posle #6 staje se i ide detaljno testiranje.
+
+| Red | Zadatak | Status | Napomena |
+|-----|---------|--------|----------|
+| 1 | Ukloniti unsplash/randomuser iz CSP-a (`server/src/app/app.ts`) | **done** 2026-12-14 | `img-src` je sada samo self, data: i *.relper.com |
+| 2 | Novi statični tekstovi klijenta: `data-i18n` ključevi + EN/RU | **done** 2026-12-14, čeka Reljinu proveru u browseru | ~150 novih ključeva (grupe `home.*`, `about.*`, `agents.*`, `contact.*`, `advertise.*`, `stats.*`, `common.ctaAria`); srpski prikaz nepromenjen (dump diff 0); i18n-check "All good." | Tekstovi su u commitima 059a6af / e72dd5b. Faza "S" iz `i18n-plan.md`; posle `node tools/i18n-check.js --update`. Relja posle javlja šta je još ostalo neprevedeno |
+| 3 | Prevod novih oglasa (EN/RU) | **done** 2026-12-14 | 121 oglas preveden (Opus agenti, 10 paketa po 12 + 1 ručno). `/api/status`: 157 prevedeno, 0 fali, 0 zastarelih. 410 i 162 upisani ručno (lažni alarmi provere: "0STAVA" sa nulom, "centar grada" ≠ kvart Centar) |
+| 4 | Mejl agencije: forme da stižu na pro.vizijanekretnine@gmail.com (`AGENCY_EMAIL`) | todo, prvo dogovor | Zajedno sa #5 |
+| 5 | Resend: pravi domen za slanje mejlova | u toku: DNS zapisi uneti na Cloudflare, čeka se Verify | Domen `pro-vizija.rs`, Reljin Resend nalog ostaje i za produkciju, region EU. Pošiljalac `ProVizija Nekretnine <noreply@pro-vizija.rs>` (sandučić ne treba). Posle Verified: `EMAIL_FROM` + `AGENCY_EMAIL=pro.vizijanekretnine@gmail.com` u `.env` i `render.yaml`, test 4 forme. Danas upiti agentima ne stižu (sandbox šalje samo vlasniku naloga) |
+| 6 | Link preview (WhatsApp/Viber/Facebook): naslov, slika i cena oglasa | **done lokalno** 2026-12-14, test na Renderu posle push-a | `server/src/modules/link-preview/` + 10 testova; docs/architecture.md 10.3 | Server ubacuje Open Graph meta za `nekretnina-detalj.html?id=...` (i agent-detalj). Test samo na javnom URL-u (Render), localhost se nikad ne prikazuje |
+| — | **Detaljno testiranje (Relja)** | | |
+| 7 | Hosting za produkciju (+ `TRUST_PROXY`, disk za snapshot) | poslednje | Bitno, uraditi pažljivo; prvo dogovor kako. Uz to: canonical/og:url su u obliku `/agenti` (bez .html), server to ne služi — lepi URL-ovi ili canonical sa .html. Root + www domena sada vode na Netlify (coming soon) |
+
+## Domen (14.12)
+- Pravi domen je **`pro-vizija.rs`** (sa crticom). Registrar Loopia, DNS na **Cloudflare-u** (pristup ima samo Relja). HTML je imao `provizija.rs` — zamenjeno svuda (canonical, og:url, JSON-LD na 7 strana + docs).
+- Resend zapisi su na Cloudflare-u; CNAME `rsend` / `send` moraju biti "DNS only" (ne Proxied) — prebačeno. Cloudflare-ova poruka "Proxying is required…" se ignoriše za ove zapise.
+- Pošiljalac: `ProVizija Nekretnine <noreply@pro-vizija.rs>`.
+
+## Nije na listi (odlučeno)
+- Novogradnja filter: radi (40 oglasa).
+- Izdvojene nekretnine: čeka ID-jeve od klijenta.
+- Uslovi poslovanja: ostaju samo u footeru.
+
+## XML feed greška (14.12)
+`getaddrinfo ENOTFOUND globator.relper.com`: DNS nije radio na Reljinom računaru
+(posle buđenja iz sleep-a). Nije do koda ni do RELPER-a. Posle restarta sync prolazi
+(167 oglasa u feedu, 157 prikazano, 10 odbačeno).
