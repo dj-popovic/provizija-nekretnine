@@ -346,6 +346,9 @@ This gives:
 - better SEO structure,
 - lower ambiguity.
 
+### 10.3 Link previews (property page)
+Messengers (WhatsApp, Viber, Facebook, Telegram) do not run JavaScript; they read the Open Graph tags in the raw HTML. So `GET /nekretnina-detalj.html?id=<slug-id>[&lang=en|ru]` is served by a small route (`modules/link-preview/`) instead of the static handler: it reads the page file, looks the property up by ID in the runtime dataset (same rule as the API) and adds `og:title`, `og:description` (price · area · location), `og:image` (first photo, hotlinked from RELPER), `og:url` and `twitter:card`, and sets `<title>` + meta description. `lang=en|ru` uses the translated title. An unknown or missing ID serves the file unchanged. Static pages keep their own fixed og tags in the HTML.
+
 ---
 
 ## 11. Filtering, Sorting, and Pagination

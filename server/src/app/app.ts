@@ -13,6 +13,7 @@ import { propertiesRoutes } from "../modules/properties/routes.js";
 import { agentsRoutes } from "../modules/agents/routes.js";
 import { homeRoutes } from "../modules/home/routes.js";
 import { formsRoutes } from "../modules/forms/routes.js";
+import { linkPreviewRoutes } from "../modules/link-preview/routes.js";
 
 // ---------------------------------------------------------------------------
 // Content-Security-Policy
@@ -34,9 +35,8 @@ const CSP_DIRECTIVES = {
   // Inline style="" attributes are used throughout the generated HTML
   styleSrc: ["'self'", "'unsafe-inline'", CDN_BOOTSTRAP, CDN_BOOTSTRAP_ICONS, "https://fonts.googleapis.com"],
   fontSrc: ["'self'", CDN_BOOTSTRAP_ICONS, "https://fonts.gstatic.com"],
-  // Property photos come from RELPER; unsplash / randomuser are placeholders
-  // on o-nama.html (to be replaced before production)
-  imgSrc: ["'self'", "data:", "https://*.relper.com", "https://images.unsplash.com", "https://randomuser.me"],
+  // Property photos come from RELPER; everything else is served locally
+  imgSrc: ["'self'", "data:", "https://*.relper.com"],
   // CDN path only so DevTools can fetch Bootstrap's .map files (no effect for visitors)
   connectSrc: ["'self'", CDN_BOOTSTRAP],
   frameSrc: ["https://maps.google.com", "https://www.google.com"], // kontakt.html map
@@ -87,10 +87,15 @@ export function buildApp(): FastifyInstance {
 
   // Serve frontend static files from client/
   const __dirname = path.dirname(fileURLToPath(import.meta.url));
+  const clientRoot = path.resolve(__dirname, "..", "..", "..", "client");
   void app.register(fastifyStatic, {
-    root: path.resolve(__dirname, "..", "..", "..", "client"),
+    root: clientRoot,
     prefix: "/",
   });
+
+  // Property page with that property's link-preview tags (WhatsApp, Viber, …).
+  // An exact route wins over the static wildcard for this one file.
+  void app.register(linkPreviewRoutes, { clientRoot });
 
   // API routes
   void app.register(healthRoutes);
