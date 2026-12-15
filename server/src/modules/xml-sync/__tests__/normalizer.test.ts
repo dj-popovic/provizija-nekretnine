@@ -290,6 +290,17 @@ describe("normalizeProperty", () => {
     expect(p!.equipment).toContain("Veš mašina"); // raw list stays complete
   });
 
+  it("maps the values first seen in the feed on 2026-12-15", () => {
+    const p = normalizeProperty(
+      makeRawListing({
+        otherFeatures: ["Lođa", "Može zamena", "Na magistralnom putu", "Makadam", "Ima svoj izvor"],
+        equipment: ["Telefon"],
+      }),
+    );
+    expect(p!.featureKeys).toEqual(["loggia", "exchange_possible", "main_road", "gravel_road", "own_water_source"]);
+    expect(p!.equipmentKeys).toEqual(["phone"]);
+  });
+
   // -----------------------------------------------------------------------
   // Feature keys (kvadratići)
   // -----------------------------------------------------------------------
@@ -416,6 +427,10 @@ describe("normalizeProperty", () => {
       ["ŠIFRA NEKRETNINE: 100043, BANOŠTOR, GRAĐEVINSKA PARCELA", "100043", "BANOŠTOR, GRAĐEVINSKA PARCELA"],
       ["ŠIFRA OGLASA: 100021, NOVI SAD, NOVA DETELINARA", "100021", "NOVI SAD, NOVA DETELINARA"],
       ["ŠIFRA NEKRETNINE: 592 , IZDAJEMO LUX DVOIPOSOBAN STAN", "592", "IZDAJEMO LUX DVOIPOSOBAN STAN"],
+      // Seen 2026-12-15: no colon (204, 557) and a typo in the word (154)
+      ["ŠIFRA NEKRETNINE 100204, ČETVOROSOBAN DUPLEX- 75m2- BANATIĆ", "100204", "ČETVOROSOBAN DUPLEX- 75m2- BANATIĆ"],
+      ["ŠIFRA NERETNINE: 100154 , KUĆA- FRUŠKA GORA", "100154", "KUĆA- FRUŠKA GORA"],
+      ["šifra 100777 - NOVI SAD, STAN", "100777", "NOVI SAD, STAN"],
     ];
     for (const [name, code, title] of cases) {
       const p = normalizeProperty(makeRawListing({ property_name: name }));
@@ -434,6 +449,24 @@ describe("normalizeProperty", () => {
     const p = normalizeProperty(makeRawListing({ property_name: "ŠIFRA NEKRETNINE: 100025," }));
     expect(p!.code).toBe("100025");
     expect(p!.title).toBe("Stan, Beograd, Vračar");
+  });
+
+  it("does not treat a title that only mentions 'šifra' later as a code", () => {
+    const p = normalizeProperty(makeRawListing({ property_name: "NOVI SAD, STAN, ŠIFRA 123" }));
+    expect(p!.code).toBeNull();
+    expect(p!.title).toBe("NOVI SAD, STAN, ŠIFRA 123");
+  });
+
+  it("turns long dashes (– —) into a plain hyphen in the title and description", () => {
+    const p = normalizeProperty(
+      makeRawListing({
+        property_name: "ŠIFRA NEKRETNINE: 100013 – NOVI SAD – KUĆA — 120 m2",
+        property_description: "Prodaja – Popovica\nCena 2–3 dana — hitno",
+      }),
+    );
+    expect(p!.code).toBe("100013");
+    expect(p!.title).toBe("NOVI SAD - KUĆA - 120 m2");
+    expect(p!.description).toBe("Prodaja - Popovica\nCena 2-3 dana - hitno");
   });
 
   it("builds the slug from the cleaned title", () => {
@@ -455,10 +488,12 @@ describe("normalizeProperty", () => {
 
   it("maps heating values to keys and passes unknown ones through", () => {
     const p = normalizeProperty(
-      makeRawListing({ heating: ["Centralno", "Podno", "TA", "EG", "Toplotne pumpe", "Kamin"] }),
+      makeRawListing({ heating: ["Centralno", "Podno", "TA", "EG", "Toplotne pumpe", "Električno", "Kombinovano", "Kamin"] }),
     );
-    expect(p!.heatingKeys).toEqual(["central", "underfloor", "storage_heater", "individual_central", "heat_pump", "Kamin"]);
-    expect(p!.heating).toEqual(["Centralno", "Podno", "TA", "EG", "Toplotne pumpe", "Kamin"]);
+    expect(p!.heatingKeys).toEqual([
+      "central", "underfloor", "storage_heater", "individual_central", "heat_pump", "electric", "combined", "Kamin",
+    ]);
+    expect(p!.heating).toEqual(["Centralno", "Podno", "TA", "EG", "Toplotne pumpe", "Električno", "Kombinovano", "Kamin"]);
   });
 
   // -----------------------------------------------------------------------

@@ -424,6 +424,11 @@ A simple composition layer is enough:
 - optionally support simple HTML formatting,
 - keep implementation small and maintainable.
 
+Headers (2026-12-15):
+- **From** = the visitor's name with our verified sending address: `"Petar Petrović (sa sajta)" <noreply@pro-vizija.rs>` (address from `EMAIL_FROM`; `buildFrom()` in `shared/email.ts`). Mail can't be sent "from" the visitor's own address, since the providers' SPF/DMARC checks would reject or spam it.
+- **Reply-To** = the visitor's e-mail, so "Reply" answers the visitor directly.
+- The property inquiry e-mail links to the listing with a full, clickable URL on the site the visitor used: `https://<host>/nekretnina-detalj.html?id=<slug>-<id>`.
+
 ### 13.4 Delivery model
 For the MVP, email sending will happen directly in the request-response flow.
 

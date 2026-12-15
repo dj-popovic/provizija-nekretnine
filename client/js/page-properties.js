@@ -89,15 +89,20 @@ window.PV = window.PV || {};
   // --- "Više filtera" chip groups (#16) ---
   // Amenities and infrastructure both set the `feature` param (all of them must be present).
   var AMENITY_KEYS = [
-    'elevator', 'terrace', 'parking', 'garage_space', 'basement', 'storage', 'salon',
+    'elevator', 'terrace', 'loggia', 'parking', 'garage_space', 'basement', 'storage', 'salon',
     'duplex', 'penthouse', 'villa', 'luxury', 'pool', 'pet_friendly', 'move_in_ready', 'mortgage_eligible',
+    'exchange_possible',
   ];
-  var INFRA_KEYS = ['paved_road', 'city_water', 'city_sewage', 'building_permit', 'location_permit', 'occupancy_permit'];
+  // main_road ("Na magistralnom putu") is a chip on the listing only, not a filter (Relja, 2026-12-15)
+  var INFRA_KEYS = [
+    'paved_road', 'gravel_road', 'city_water', 'own_water_source', 'city_sewage',
+    'building_permit', 'location_permit', 'occupancy_permit',
+  ];
 
   var CHIP_GROUPS = {
     heating: {
       state: 'heating', counts: 'heating', labels: PV.maps.heating.toUi, extraFromCounts: true,
-      keys: ['central', 'individual_central', 'gas', 'heat_pump', 'underfloor', 'solid_fuel', 'norwegian_radiators', 'storage_heater'],
+      keys: ['central', 'individual_central', 'gas', 'heat_pump', 'underfloor', 'solid_fuel', 'norwegian_radiators', 'storage_heater', 'electric', 'combined'],
     },
     furnished: {
       state: 'furnished', counts: 'furnished', labels: PV.maps.furnished.toUi,
@@ -121,7 +126,7 @@ window.PV = window.PV || {};
     },
     equipment: {
       state: 'equipment', counts: 'equipment', labels: PV.maps.equipment.toUi, icons: PV.maps.equipment.icon,
-      keys: ['air_conditioning', 'internet', 'cable_tv', 'intercom', 'video_intercom', 'video_surveillance'],
+      keys: ['air_conditioning', 'internet', 'cable_tv', 'phone', 'intercom', 'video_intercom', 'video_surveillance'],
     },
   };
 
@@ -320,11 +325,16 @@ window.PV = window.PV || {};
   function syncLandSelect(isActive, core, counts) {
     var count = function (k) { return optionsLoaded ? counts[k] || 0 : undefined; };
     var total = LAND_TYPES.reduce(function (sum, k) { return sum + (counts[k] || 0); }, 0);
+    var single = filters.propertyTypes.length === 1;
+    // Only the kinds of land the tab has (counts lists every type of the tab, even at 0);
+    // a kind picked from a link stays listed
+    var kinds = LAND_TYPES.filter(function (k) {
+      return !optionsLoaded || k in counts || (single && filters.propertyTypes[0] === k);
+    });
     ui.land.setOptions([{ value: 'all', label: t('list.landAll'), short: t('list.chip.land'), count: optionsLoaded ? total : undefined }]
-      .concat(LAND_TYPES.map(function (k) {
+      .concat(kinds.map(function (k) {
         return { value: k, label: PV.maps.propertyType.toUi[k], count: count(k) };
       })));
-    var single = filters.propertyTypes.length === 1;
     ui.land.setValue(isActive ? (single ? filters.propertyTypes[0] : 'all') : '');
     var inFeed = LAND_TYPES.some(function (k) { return k in counts; });
     landSelectEl.hidden = !(core.indexOf('zemljiste') !== -1 || inFeed || isActive);
@@ -421,6 +431,21 @@ window.PV = window.PV || {};
       (icon ? '<i class="bi ' + icon + '" aria-hidden="true"></i>' : '') + esc(label) + '</button>';
   }
 
+  // A value no listing of the tab has at all is not shown (it comes back by itself
+  // once a listing has it); 0 only because of the other selections = dimmed.
+  // Before the first answer (or if it failed) everything is shown.
+  function isAvailable(countsKey, key) {
+    var list = optionsLoaded && options.available ? options.available[countsKey] : null;
+    return !list || list.indexOf(key) !== -1;
+  }
+
+  // A chip group left with no chips hides with its title
+  function hideIfEmpty(box) {
+    var groupEl = box.closest('.filter-group');
+    if (!groupEl) return;
+    groupEl.hidden = !scopeVisible(groupEl.dataset.scope || 'all') || !box.children.length;
+  }
+
   function renderMoreChips() {
     var counts = options.counts || {};
     Object.keys(CHIP_GROUPS).forEach(function (name) {
@@ -431,20 +456,27 @@ window.PV = window.PV || {};
       var keys = group.keys.slice();
       // Heating values RELPER sends that have no key yet still get a chip (in Serbian)
       if (group.extraFromCounts) {
-        Object.keys(groupCounts).forEach(function (k) { if (keys.indexOf(k) === -1) keys.push(k); });
+        var extra = Object.keys(groupCounts).concat((options.available || {})[group.counts] || []);
+        extra.forEach(function (k) { if (keys.indexOf(k) === -1) keys.push(k); });
       }
       if (name === 'heating' || name === 'furnished') {
         filters[group.state].forEach(function (k) { if (keys.indexOf(k) === -1) keys.push(k); });
       }
-      box.innerHTML = keys.map(function (k) {
+      box.innerHTML = keys.filter(function (k) {
+        return isAvailable(group.counts, k) || filters[group.state].indexOf(k) !== -1;
+      }).map(function (k) {
         var selected = filters[group.state].indexOf(k) !== -1;
         return chipHtml(name, k, group.labels[k] || k, group.icons && group.icons[k], selected, optionsLoaded && !groupCounts[k] && !selected);
       }).join('');
+      hideIfEmpty(box);
     });
 
     var registeredCount = (counts.registration || {}).registered;
-    moreWrap.querySelector('.filter-chips[data-group="registered"]').innerHTML =
-      chipHtml('registered', 'registered', t('list.onlyRegistered'), 'bi-patch-check', filters.registered, optionsLoaded && !registeredCount && !filters.registered);
+    var registeredBox = moreWrap.querySelector('.filter-chips[data-group="registered"]');
+    registeredBox.innerHTML = isAvailable('registration', 'registered') || filters.registered
+      ? chipHtml('registered', 'registered', t('list.onlyRegistered'), 'bi-patch-check', filters.registered, optionsLoaded && !registeredCount && !filters.registered)
+      : '';
+    hideIfEmpty(registeredBox);
 
     document.getElementById('floorChips').innerHTML =
       chipHtml('floor', 'notGroundFloor', t('list.notGroundFloor'), '', filters.notGroundFloor, false) +

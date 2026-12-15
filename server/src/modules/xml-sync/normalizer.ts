@@ -93,10 +93,18 @@ const HEATING: Record<string, string> = {
   "Etažno": "individual_central",
   "Toplotne pumpe": "heat_pump",
   "Toplotna pumpa": "heat_pump",
+  // Seen in the feed on 2026-12-15
+  "Električno": "electric",
+  Kombinovano: "combined",
 };
 
 function mapHeating(values: string[]): string[] {
   return values.map((v) => HEATING[v] ?? v);
+}
+
+/** True if a <heating> value has a key (unknown ones show in Serbian). */
+export function isKnownHeatingValue(value: string): boolean {
+  return value in HEATING;
 }
 
 // ---------------------------------------------------------------------------
@@ -133,6 +141,12 @@ const FEATURES: Record<string, string> = {
   renoviran: "renovated",
   "odmah useljiv": "move_in_ready",
   "može na kredit": "mortgage_eligible",
+  // Seen in the feed on 2026-12-15
+  lođa: "loggia",
+  "može zamena": "exchange_possible",
+  "na magistralnom putu": "main_road", // chip on the listing, not a filter
+  makadam: "gravel_road",
+  "ima svoj izvor": "own_water_source",
 };
 
 // <other> values that are known but deliberately not feature chips
@@ -184,7 +198,13 @@ const EQUIPMENT: Record<string, string> = {
   interfon: "intercom",
   "video interfon": "video_intercom",
   "video nadzor": "video_surveillance",
+  telefon: "phone", // seen in the feed on 2026-12-15
 };
+
+/** True if an <equipment> value has a key (unknown ones are dropped). */
+export function isKnownEquipmentValue(value: string): boolean {
+  return value.toLowerCase() in EQUIPMENT;
+}
 
 /** All equipment keys the normalizer can produce. */
 export const EQUIPMENT_KEYS: ReadonlySet<string> = new Set(Object.values(EQUIPMENT));
@@ -235,10 +255,20 @@ function normalizeFloor(raw: string | null): string | null {
 //   "ŠIFRA NEKRETNINE: 100009 SREMSKA KAMENICA, ..."
 //   "ŠIFRA OGLASA: 100021, NOVI SAD, ..."
 //   "ŠIFRA NEKRETNINE: 592 , IZDAJEMO ..."
+//   "ŠIFRA NEKRETNINE 100204, ..."          (no colon)
+//   "ŠIFRA NERETNINE: 100154 , ..."         (typo in the word)
 // Some titles have no code at all. The code is split off so the title is clean.
+// So the pattern is loose on purpose: "ŠIFRA", any one word (or none), an
+// optional colon, then the number.
 // ---------------------------------------------------------------------------
 
-const CODE_PREFIX = /^\s*[ŠS]IFRA\s+(?:NEKRETNINE|OGLASA)\s*:\s*(\d+)\s*[,.:;\-–]?\s*/i;
+const CODE_PREFIX = /^\s*[ŠS]IFRA(?:\s+\p{L}+)?\s*:?\s*(\d+)\s*[,.:;\-–—]?\s*/iu;
+
+// The client wants no long dashes (– —) anywhere on the site, and agents type
+// them in RELPER titles and descriptions — shown as a plain hyphen.
+function plainDashes(text: string): string {
+  return text.replace(/[–—]/g, "-");
+}
 
 function splitCodeFromTitle(name: string): { code: string | null; title: string } {
   const match = name.match(CODE_PREFIX);
@@ -381,7 +411,9 @@ export function normalizeProperty(raw: RawXmlListing): Property | null {
   // --- Title / code ---
   // If the title is nothing but the code, fall back to "<type>, <location>".
   const { code, title: cleanTitle } = splitCodeFromTitle(rawTitle);
-  const title = cleanTitle || `${propertyTypeLabel}, ${locationLabel}`;
+  const title = plainDashes(cleanTitle) || `${propertyTypeLabel}, ${locationLabel}`;
+  const rawDescription = normalizeString(raw.property_description);
+  const description = rawDescription ? plainDashes(rawDescription) : null;
 
   // --- Numeric fields ---
   // surface is the building area in m², landSurface is the plot area in ares.
@@ -447,7 +479,7 @@ export function normalizeProperty(raw: RawXmlListing): Property | null {
     propertyTypeKey,
     propertyTypeLabel,
     title,
-    description: normalizeString(raw.property_description) ?? null,
+    description,
     city,
     hood,
     hoodPart,

@@ -13,6 +13,12 @@ Radimo redom, jedan po jedan zadatak, provera posle svakog. Posle #6 staje se i 
 | — | **Detaljno testiranje (Relja)** | | |
 | 7 | Hosting za produkciju (+ `TRUST_PROXY`, disk za snapshot) | poslednje | Bitno, uraditi pažljivo; prvo dogovor kako. Uz to: canonical/og:url su u obliku `/agenti` (bez .html), server to ne služi — lepi URL-ovi ili canonical sa .html. Root + www domena sada vode na Netlify (coming soon) |
 
+## Održavanje (na ~2 nedelje)
+U Claude Code-u otkucaj **`/odrzavanje`** — ceo postupak je u `.claude/skills/odrzavanje/SKILL.md`. Ukratko, gleda se `<adresa sajta>/api/status` (npr. https://provizija-nekretnine-n12j.onrender.com/api/status):
+- `status` = "ok" i `lastSyncError` = null → XML sync radi.
+- `translations.missing` / `outdated` > 0 → novi ili izmenjeni oglasi za prevod (`tools/translations/README.md`).
+- `unmapped` → vrednosti iz RELPER-a koje sajt još ne zna (tipovi, osobine, grejanje, oprema) sa brojem oglasa. Svaka dobija ključ + sr/en/ru + filter (Reljino pravilo, 15.12). Prazno = sve poznato.
+
 ## Render test (14.12)
 - Novi servis na Reljinom nalogu: **https://provizija-nekretnine-n12j.onrender.com** (stari na Đorđevom nalogu se ne koristi). Deploy posle push-a: Deploy Hook (`RENDER_DEPLOY_HOOK` u `server/.env`) ili Manual Deploy.
 

@@ -1,5 +1,6 @@
 import { describe, it, expect, vi } from "vitest";
-import { validateAndNormalize } from "../validator.js";
+import { validateAndNormalize, findUnmappedValues } from "../validator.js";
+import type { UnmappedValues } from "../validator.js";
 import { makeRawListing } from "./fixtures.js";
 import { logger } from "../../shared/logger.js";
 
@@ -182,16 +183,47 @@ describe("validateAndNormalize", () => {
     expect(result.properties.map((p) => p.propertyTypeKey)).toEqual(["farmland", "industrial_land", "plot"]);
   });
 
-  it("logs property types without a key once per sync", () => {
+  it("logs RELPER values without a key once per sync", () => {
     const info = vi.spyOn(logger, "info").mockImplementation(() => undefined);
     validateAndNormalize([
       makeRawListing({ property_id: "1", property_type: "Šupa" }),
       makeRawListing({ property_id: "2", property_type: "Šupa" }),
       makeRawListing({ property_id: "3", property_type: "Lokal" }),
     ]);
-    const call = info.mock.calls.find((c) => String(c[1]).includes("unmapped property types"));
-    expect(call?.[0]).toEqual({ values: ["Šupa"] });
+    const call = info.mock.calls.find((c) => String(c[1]).includes("no key for yet"));
+    expect((call?.[0] as { unmapped: UnmappedValues }).unmapped.propertyTypes).toEqual([{ value: "Šupa", count: 2 }]);
     info.mockRestore();
+  });
+
+  it("does not log when every value has a key", () => {
+    const info = vi.spyOn(logger, "info").mockImplementation(() => undefined);
+    validateAndNormalize([makeRawListing({ property_id: "1", equipment: ["Klima"] })]);
+    expect(info.mock.calls.some((c) => String(c[1]).includes("no key for yet"))).toBe(false);
+    info.mockRestore();
+  });
+
+  it("findUnmappedValues lists unknown types, features, heating and equipment with counts", () => {
+    const { properties } = validateAndNormalize([
+      makeRawListing({
+        property_id: "1",
+        property_type: "Šupa",
+        otherFeatures: ["Lift", "Pogled na reku"],
+        heating: ["Centralno", "Kamin"],
+        equipment: ["Klima", "Veš mašina"],
+      }),
+      makeRawListing({
+        property_id: "2",
+        otherFeatures: ["Pogled na reku", "Lođa", "Makadam"],
+        heating: ["Kamin", "Električno"],
+        equipment: ["Veš mašina", "Telefon"],
+      }),
+    ]);
+    expect(findUnmappedValues(properties)).toEqual({
+      propertyTypes: [{ value: "Šupa", count: 1 }],
+      features: [{ value: "Pogled na reku", count: 2 }],
+      heating: [{ value: "Kamin", count: 2 }],
+      equipment: [{ value: "Veš mašina", count: 2 }],
+    });
   });
 
   // -----------------------------------------------------------------------

@@ -185,7 +185,7 @@ It represents a valid property record that has passed mapping and validation and
   - generated from the **cleaned** title (code prefix removed)
 
 - `code: string | null`
-  - agency property code ("šifra"), parsed from the `ŠIFRA NEKRETNINE: <code>` / `ŠIFRA OGLASA: <code>` prefix that agents type into `property_name`
+  - agency property code ("šifra"), parsed from the `ŠIFRA NEKRETNINE: <code>` / `ŠIFRA OGLASA: <code>` prefix that agents type into `property_name`. The match is loose on purpose (agents type it by hand): `ŠIFRA` at the start, any one word or none, an optional colon, then the number (`ŠIFRA NEKRETNINE 100204,` and the typo `ŠIFRA NERETNINE: 100154` are both codes)
   - `null` when the title has no such prefix
   - display-only; never used for identity or lookup
 
@@ -200,7 +200,9 @@ It represents a valid property record that has passed mapping and validation and
 - `title: string`
   - `property_name` with the code prefix removed
   - if nothing remains after removing the code, falls back to `"<propertyTypeLabel>, <locationLabel>"`
+  - long dashes (`–`, `—`) become a plain hyphen `-` (the client allows no long dashes on the site)
 - `description: string | null`
+  - same long-dash rule as the title; otherwise the agent's text as written
 
 ### Location
 
@@ -233,12 +235,12 @@ It represents a valid property record that has passed mapping and validation and
 - `furnishedKey: string | null` — unknown XML values pass through as their own key
 - `furnishedLabel: string | null`
 - `heating: string[]` — raw XML labels
-- `heatingKeys: string[]` — stable keys for translation (`Centralno` → `central`, `Gas` → `gas`, `Podno` → `underfloor`, `Čvrsta goriva` → `solid_fuel`, `Norveški radijatori` → `norwegian_radiators`, `TA` → `storage_heater`, `EG` / `Etažno` → `individual_central`, `Toplotne pumpe` / `Toplotna pumpa` → `heat_pump`); unknown values pass through unchanged
+- `heatingKeys: string[]` — stable keys for translation (`Centralno` → `central`, `Gas` → `gas`, `Podno` → `underfloor`, `Čvrsta goriva` → `solid_fuel`, `Norveški radijatori` → `norwegian_radiators`, `TA` → `storage_heater`, `EG` / `Etažno` → `individual_central`, `Toplotne pumpe` / `Toplotna pumpa` → `heat_pump`, `Električno` → `electric`, `Kombinovano` → `combined`); unknown values pass through unchanged
 - `equipment: string[]`
-- `equipmentKeys: string[]` — stable keys mapped from `equipment` (case-insensitive): `Klima` → `air_conditioning`, `Internet` → `internet`, `Kablovska` → `cable_tv`, `Interfon` → `intercom`, `Video interfon` → `video_intercom`, `Video nadzor` → `video_surveillance`; unmapped values are dropped (they stay in `equipment`). Used by the `equipment` filter (#16)
+- `equipmentKeys: string[]` — stable keys mapped from `equipment` (case-insensitive): `Klima` → `air_conditioning`, `Internet` → `internet`, `Kablovska` → `cable_tv`, `Interfon` → `intercom`, `Video interfon` → `video_intercom`, `Video nadzor` → `video_surveillance`, `Telefon` → `phone`; unmapped values are dropped (they stay in `equipment`). Used by the `equipment` filter (#16)
 - `otherFeatures: string[]`
 
-- `featureKeys: string[]` — feature-chip keys mapped from `otherFeatures` (case-insensitive), e.g. `Lift` → `elevator`, `Gradska` → `city_water`, `Garažno mesto` → `garage_space`. Values that aren't features (registration, "Nije prizemlje", "Stara gradnja"…) are dropped. Unmapped `<other>` values are logged once per sync, so new RELPER checkboxes or unexpected spellings show up in the logs. Display order and type rules live in the API layer (see `features` in `api-contract.md`).
+- `featureKeys: string[]` — feature-chip keys mapped from `otherFeatures` (case-insensitive), e.g. `Lift` → `elevator`, `Gradska` → `city_water`, `Garažno mesto` → `garage_space`. Values that aren't features (registration, "Nije prizemlje", "Stara gradnja"…) are dropped. Unmapped `<other>` values (and heating / equipment / property types without a key) are logged once per sync and listed in `GET /api/status` → `unmapped`, so new RELPER checkboxes or unexpected spellings get noticed. Display order and type rules live in the API layer (see `features` in `api-contract.md`).
 
 ### Derived boolean flags
 

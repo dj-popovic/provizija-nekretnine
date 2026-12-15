@@ -33,6 +33,22 @@ export interface SendEmailParams {
   subject: string;
   html: string;
   replyTo?: string;
+  // The visitor's name, shown as the sender in the inbox: "Petar Petrović (sa sajta)".
+  // The address stays ours (EMAIL_FROM): mail "from" a visitor's own address
+  // would fail the mail providers' checks. Replies go to replyTo.
+  senderName?: string;
+}
+
+/**
+ * The From header: the visitor's name with our sending address, or EMAIL_FROM
+ * as configured when there is no name. Characters that could break the header
+ * (quotes, angle brackets, line breaks…) are removed from the name.
+ */
+export function buildFrom(senderName: string | undefined, emailFrom: string = config.emailFrom): string {
+  const name = (senderName ?? "").replace(/["<>\\\r\n\t,;]/g, " ").replace(/\s+/g, " ").trim().slice(0, 60);
+  if (!name) return emailFrom;
+  const address = emailFrom.match(/<([^>]+)>/)?.[1] ?? emailFrom.trim();
+  return `"${name} (sa sajta)" <${address}>`;
 }
 
 export interface SendEmailResult {
@@ -50,7 +66,7 @@ export async function sendEmail(params: SendEmailParams): Promise<SendEmailResul
     const client = getClient();
 
     const { error } = await client.emails.send({
-      from: config.emailFrom,
+      from: buildFrom(params.senderName),
       to: params.to,
       subject: params.subject,
       html: params.html,

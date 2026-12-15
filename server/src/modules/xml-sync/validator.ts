@@ -1,7 +1,13 @@
 import { logger } from "../shared/logger.js";
 import { normalizeString, parsePositiveNumber } from "../shared/utils.js";
 import type { RawXmlListing } from "./raw-listing.js";
-import { normalizeProperty, isKnownOtherValue, mapPropertyType } from "./normalizer.js";
+import {
+  normalizeProperty,
+  isKnownOtherValue,
+  isKnownHeatingValue,
+  isKnownEquipmentValue,
+  mapPropertyType,
+} from "./normalizer.js";
 import { LAND_TYPE_KEYS } from "../shared/models.js";
 import type { Property } from "../shared/models.js";
 
@@ -67,51 +73,55 @@ export function validateAndNormalize(
     "xml-sync: property validation complete",
   );
 
-  logUnknownOtherValues(properties);
-  logUnknownPropertyTypes(properties);
+  const unmapped = findUnmappedValues(properties);
+  if (Object.values(unmapped).some((list) => list.length > 0)) {
+    logger.info({ unmapped }, "xml-sync: RELPER values the site has no key for yet");
+  }
 
   return { properties, rejectedCount };
 }
 
 // ---------------------------------------------------------------------------
-// Unknown property types
+// Values the site doesn't know yet
 //
-// A RELPER type without a key (or spelled differently than expected) shows
-// as "Druga nekretnina". Log it once per sync so a key can be added.
+// New RELPER options (or unexpected spellings) would otherwise go unnoticed:
+// - property types → shown as "Druga nekretnina"
+// - <other> values → never shown as feature chips
+// - heating → shown in Serbian in every language
+// - equipment → dropped
+// Logged once per sync and listed in GET /api/status, so a key + translations
+// can be added at the next maintenance check.
 // ---------------------------------------------------------------------------
 
-function logUnknownPropertyTypes(properties: Property[]): void {
-  const unknown = new Set(
-    properties.filter((p) => p.propertyTypeKey === "other").map((p) => p.propertyTypeLabel),
-  );
-  if (unknown.size > 0) {
-    logger.info(
-      { values: [...unknown] },
-      "xml-sync: unmapped property types (shown as 'other')",
-    );
-  }
+export interface UnmappedValue {
+  value: string;
+  count: number; // listings that have it
 }
 
-// ---------------------------------------------------------------------------
-// Unknown <other> values
-//
-// New RELPER checkboxes (or unexpected spellings, e.g. of "Pet friendly")
-// would silently never show as feature chips. Log them once per sync.
-// ---------------------------------------------------------------------------
+export interface UnmappedValues {
+  propertyTypes: UnmappedValue[];
+  features: UnmappedValue[];
+  heating: UnmappedValue[];
+  equipment: UnmappedValue[];
+}
 
-function logUnknownOtherValues(properties: Property[]): void {
-  const unknown = new Set<string>();
+function tally(properties: Property[], valuesOf: (p: Property) => string[]): UnmappedValue[] {
+  const counts = new Map<string, number>();
   for (const p of properties) {
-    for (const value of p.otherFeatures) {
-      if (!isKnownOtherValue(value)) unknown.add(value);
-    }
+    new Set(valuesOf(p)).forEach((v) => counts.set(v, (counts.get(v) ?? 0) + 1));
   }
-  if (unknown.size > 0) {
-    logger.info(
-      { values: [...unknown] },
-      "xml-sync: unmapped <other> values (not shown as feature chips)",
-    );
-  }
+  return [...counts.entries()]
+    .map(([value, count]) => ({ value, count }))
+    .sort((a, b) => b.count - a.count || a.value.localeCompare(b.value));
+}
+
+export function findUnmappedValues(properties: Property[]): UnmappedValues {
+  return {
+    propertyTypes: tally(properties, (p) => (p.propertyTypeKey === "other" ? [p.propertyTypeLabel] : [])),
+    features: tally(properties, (p) => p.otherFeatures.filter((v) => !isKnownOtherValue(v))),
+    heating: tally(properties, (p) => p.heating.filter((v) => !isKnownHeatingValue(v))),
+    equipment: tally(properties, (p) => p.equipment.filter((v) => !isKnownEquipmentValue(v))),
+  };
 }
 
 // ---------------------------------------------------------------------------

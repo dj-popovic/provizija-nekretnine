@@ -126,7 +126,7 @@ export function composePropertyInquiryEmail(
       </tr>
       <tr>
         <td style="padding: 8px 12px; font-weight: bold; border-bottom: 1px solid #eee;">Link</td>
-        <td style="padding: 8px 12px; border-bottom: 1px solid #eee;">${escapeHtml(property.url)}</td>
+        <td style="padding: 8px 12px; border-bottom: 1px solid #eee;"><a href="${escapeHtml(property.url)}">${escapeHtml(property.url)}</a></td>
       </tr>
     </table>
     <h3 style="font-family: sans-serif; color: #333; margin-top: 24px;">Podaci o pošiljaocu</h3>
@@ -158,7 +158,11 @@ export function composePropertyInquiryEmail(
 // Handler
 // ---------------------------------------------------------------------------
 
-export async function handlePropertyInquiryForm(body: unknown): Promise<{
+/**
+ * siteOrigin: the public origin the visitor used ("https://pro-vizija.rs"),
+ * so the e-mail links to the listing page on the same site.
+ */
+export async function handlePropertyInquiryForm(body: unknown, siteOrigin: string): Promise<{
   status: number;
   response: unknown;
 }> {
@@ -198,7 +202,8 @@ export async function handlePropertyInquiryForm(body: unknown): Promise<{
   const agent = agents.find((a) => a.id === property.agentId);
   const recipientEmail = agent?.email || config.agencyEmail;
 
-  const propertyUrl = `/nekretnine/${property.slug}-${property.id}`;
+  // The listing page the agent can open with one click
+  const propertyUrl = `${siteOrigin}/nekretnina-detalj.html?id=${encodeURIComponent(`${property.slug}-${property.id}`)}`;
   const email = composePropertyInquiryEmail(data, {
     code: property.code,
     title: property.title,
@@ -212,6 +217,7 @@ export async function handlePropertyInquiryForm(body: unknown): Promise<{
     subject: email.subject,
     html: email.html,
     replyTo: data.email,
+    senderName: data.fullName,
   });
 
   if (!result.success) {

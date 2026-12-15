@@ -253,7 +253,7 @@ Supported MVP query params:
 | `condition` | yes | **any of**: `original` (Izvorno stanje), `renovated` (Renoviran), `needs_renovation` (Za adaptaciju) |
 | `registered` | no | `true` = only `registration: "registered"` (Uknjižen) |
 | `feature` | yes | **all of** the feature-chip keys (see the Features table); only features the site shows for that type count (no `elevator` for houses) |
-| `equipment` | yes | **all of**: `air_conditioning` (Klima), `internet`, `cable_tv` (Kablovska), `intercom` (Interfon), `video_intercom` (Video interfon), `video_surveillance` (Video nadzor) |
+| `equipment` | yes | **all of**: `air_conditioning` (Klima), `internet`, `cable_tv` (Kablovska), `intercom` (Interfon), `video_intercom` (Video interfon), `video_surveillance` (Video nadzor), `phone` (Telefon) |
 
 Switches (`newBuild`, `notGroundFloor`, `notTopFloor`, `registered`) accept `true` / `1` / `false` / `0`; anything else → `400`. Unknown `feature`, `equipment`, `construction`, `condition` keys → `400`.
 
@@ -460,6 +460,7 @@ If the slug does not match the ID:
       "constructionYear": 2010
     },
     "features": ["penthouse", "elevator", "terrace", "parking"],
+    "equipment": ["air_conditioning", "internet", "intercom"],
     "area": 52,
     "rooms": 2,
     "bathrooms": 1,
@@ -518,6 +519,7 @@ If the slug does not match the ID:
 - `location`
 - `specs`
 - `features`
+- `equipment` (added 2026-12-15) — equipment keys (same keys as the `equipment` filter), in the filter order: `air_conditioning`, `internet`, `cable_tv`, `phone`, `intercom`, `video_intercom`, `video_surveillance`. Shown as chips after the features; `[]` when none
 - `area`
 - `rooms`
 - `bathrooms`
@@ -585,7 +587,7 @@ The following may be `null` or omitted if not available or not reliably mapped f
 | `floor` | string \| null | `"ground"` (prizemlje) or a floor number as string. Apartments and commercial space only |
 | `totalFloors` | number \| null | Apartments and commercial space only |
 | `furnished` | string \| null | key: `furnished`, `semi_furnished`, `empty` |
-| `heating` | string[] | keys: `central`, `gas`, `underfloor`, `solid_fuel`, `norwegian_radiators`, `storage_heater`, `individual_central` (etažno), `heat_pump`; unknown values pass through |
+| `heating` | string[] | keys: `central`, `gas`, `underfloor`, `solid_fuel`, `norwegian_radiators`, `storage_heater`, `individual_central` (etažno), `heat_pump`, `electric`, `combined`; unknown values pass through |
 | `registration` | string | `registered`, `in_progress`, `unregisterable`, `not_registered`. **Never null:** a missing value means `not_registered` |
 | `constructionYear` | number \| null | |
 
@@ -621,10 +623,10 @@ Priority order and keys:
 |---|---|
 | Standout | `penthouse` (Penthouse), `villa` (Vila), `duplex` (Duplex), `luxury` (Lux), `pool` (Bazen) |
 | Notable | `pet_friendly` (Pet friendly), `new_build` (Novogradnja), `under_construction` (U izgradnji), `salon` (Salonski) |
-| Amenities | `elevator` (Lift), `terrace` (Terasa), `garage_space` (Garažno mesto), `parking` (Parking), `basement` (Podrum), `storage` (Ostava) |
-| Infrastructure | `paved_road` (Asfaltni put), `city_water` (Gradska), `city_sewage` (Gradska kanalizacija) |
+| Amenities | `elevator` (Lift), `terrace` (Terasa), `garage_space` (Garažno mesto), `parking` (Parking), `basement` (Podrum), `storage` (Ostava), `loggia` (Lođa) |
+| Infrastructure | `paved_road` (Asfaltni put), `gravel_road` (Makadam), `city_water` (Gradska), `own_water_source` (Ima svoj izvor), `city_sewage` (Gradska kanalizacija), `main_road` (Na magistralnom putu; a chip on the listing, not a filter, and shown for every type) |
 | Permits | `building_permit` (Građevinska), `location_permit` (Lokacijska), `occupancy_permit` (Upotrebna) |
-| Condition / buying | `renovated` (Renoviran), `move_in_ready` (Odmah useljiv), `mortgage_eligible` (Može na kredit) |
+| Condition / buying | `renovated` (Renoviran), `move_in_ready` (Odmah useljiv), `mortgage_eligible` (Može na kredit), `exchange_possible` (Može zamena) |
 
 Type rules applied by the backend:
 - infrastructure keys only for the types marked in the type table above (house, hospitality, hall, land types — an apartment always has them, so they're noise there)
@@ -686,7 +688,7 @@ RELPER requires a price, so agents enter a symbolic **1 €** for "cena na upit"
 
 ### Purpose
 
-Returns the choices the listing filters offer, built from the runtime dataset: every city with its districts (`property_hood`, exactly as RELPER sends them; `hood_part` is not used), with counts, and the property types present.
+Returns the choices the listing filters offer, built from the runtime dataset: every city with its districts (`property_hood`, exactly as RELPER sends them; `hood_part` is not used), with counts, the property types present, and the "Više filtera" values with counts plus which of them exist in the tab at all.
 
 ### Used by page(s)
 
@@ -728,6 +730,15 @@ What is **listed** depends only on the tab: `transactionType` (`sale` / `rent`) 
       "construction": { "new": 9, "old": 10 },
       "condition": { "original": 3, "renovated": 4 },
       "registration": { "registered": 11, "in_progress": 1 }
+    },
+    "available": {
+      "feature": ["elevator", "parking", "pool", "terrace"],
+      "equipment": ["air_conditioning", "intercom", "internet"],
+      "heating": ["central", "gas", "Kombinovano"],
+      "furnished": ["empty", "furnished", "semi_furnished"],
+      "construction": ["new", "old"],
+      "condition": ["original", "renovated"],
+      "registration": ["in_progress", "registered"]
     }
   }
 }
@@ -745,6 +756,7 @@ What is **listed** depends only on the tab: `transactionType` (`sale` / `rent`) 
   - "any of" groups (`heating`, `furnished`, `construction`, `condition`, `registration`) are counted **without their own choice**: choosing Centralno doesn't dim Gas.
   - "all of" groups (`feature`, `equipment`) are counted **with every choice**: after Lift, a feature no listing with a lift has is 0.
   - `feature` counts only features the site shows for the listing's type.
+- `available` (added 2026-12-15): for each group of `counts`, the values **at least one listing of the tab** has, sorted, whatever the rest of the panel. The frontend **hides** a chip whose value is not here (no listing has it at all; it comes back by itself once one does) and only **dims** a chip that is here but has `0` in `counts` (nothing with the current selection). A value from the URL stays shown even when missing here. Unmapped RELPER heating values (e.g. `"Kombinovano"`) appear as-is, like in `counts`.
 
 ### Error responses
 
@@ -1006,7 +1018,13 @@ None.
     "lastSuccessfulSync": "2026-03-14T11:20:00.000Z",
     "numberOfLoadedProperties": 487,
     "lastSyncError": null,
-    "translations": { "translated": 480, "missing": 5, "outdated": 2 }
+    "translations": { "translated": 480, "missing": 5, "outdated": 2 },
+    "unmapped": {
+      "propertyTypes": [],
+      "features": [{ "value": "Pogled na reku", "count": 3 }],
+      "heating": [{ "value": "Kamin", "count": 1 }],
+      "equipment": []
+    }
   }
 }
 ```
@@ -1022,6 +1040,7 @@ Recommended MVP fields:
 - `numberOfLoadedProperties`
 - `lastSyncError`
 - `translations` — en / ru machine translations of the loaded properties: `translated` (up to date), `missing` (never translated), `outdated` (the Serbian text changed since; not shown until re-translated)
+- `unmapped` (added 2026-12-15) — RELPER values the site has no key for yet, with the number of loaded listings that have each, most common first: `propertyTypes` (shown as "Druga nekretnina"), `features` (`<other>` values, not shown as chips), `heating` (shown in Serbian in every language), `equipment` (dropped). The maintenance check: every value here needs a key, sr/en/ru labels and a filter chip. Values that are known but deliberately not chips ("Uknjižen", "Nije prizemlje"…) are never listed.
 
 ### Error responses
 

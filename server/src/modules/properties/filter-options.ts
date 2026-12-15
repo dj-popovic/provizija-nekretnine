@@ -64,10 +64,16 @@ export interface FilterCounts {
   registration: KeyCounts;
 }
 
+// The values at least one listing of the tab has — no matter the rest of the
+// panel. The frontend hides choices missing here (nobody has them at all) and
+// only dims the ones that are 0 because of the other selections.
+export type FilterAvailable = Record<keyof FilterCounts, string[]>;
+
 export interface FilterOptions {
   propertyTypes: TypeOption[];
   cities: CityOption[];
   counts: FilterCounts;
+  available: FilterAvailable;
 }
 
 // ---------------------------------------------------------------------------
@@ -187,20 +193,41 @@ export function buildFilterOptions(
     }));
 
   // --- "Više filtera" values ---
-  const all = matching({});
-  const counts: FilterCounts = {
-    feature: countBy(all, (p) => p.featureKeys.filter((k) => hasPublicFeature(p, k))),
-    equipment: countBy(all, (p) => p.equipmentKeys),
-    heating: countBy(matching({ heating: [] }), (p) => publicHeating(p)),
-    furnished: countBy(matching({ furnished: [] }), (p) => [publicFurnished(p)]),
-    construction: countBy(matching({ construction: [] }), (p) =>
-      CONSTRUCTION_KEYS.filter((k) => matchesConstruction(p, k)),
-    ),
-    condition: countBy(matching({ condition: [] }), (p) => [p.conditionKey]),
-    registration: countBy(matching({ registered: false }), (p) => [p.registrationStatus]),
+  // The same key extractors count the panel's matches and list the tab's values
+  const keysOf = {
+    feature: (p: Property) => p.featureKeys.filter((k) => hasPublicFeature(p, k)),
+    equipment: (p: Property) => p.equipmentKeys,
+    heating: (p: Property) => publicHeating(p),
+    furnished: (p: Property) => [publicFurnished(p)],
+    construction: (p: Property) => CONSTRUCTION_KEYS.filter((k) => matchesConstruction(p, k)),
+    condition: (p: Property) => [p.conditionKey],
+    registration: (p: Property) => [p.registrationStatus],
   };
 
-  return { propertyTypes, cities: cityList, counts };
+  const all = matching({});
+  const counts: FilterCounts = {
+    feature: countBy(all, keysOf.feature),
+    equipment: countBy(all, keysOf.equipment),
+    heating: countBy(matching({ heating: [] }), keysOf.heating),
+    furnished: countBy(matching({ furnished: [] }), keysOf.furnished),
+    construction: countBy(matching({ construction: [] }), keysOf.construction),
+    condition: countBy(matching({ condition: [] }), keysOf.condition),
+    registration: countBy(matching({ registered: false }), keysOf.registration),
+  };
+
+  const present = (extract: (p: Property) => (string | null)[]): string[] =>
+    Object.keys(countBy(tab, extract)).sort();
+  const available: FilterAvailable = {
+    feature: present(keysOf.feature),
+    equipment: present(keysOf.equipment),
+    heating: present(keysOf.heating),
+    furnished: present(keysOf.furnished),
+    construction: present(keysOf.construction),
+    condition: present(keysOf.condition),
+    registration: present(keysOf.registration),
+  };
+
+  return { propertyTypes, cities: cityList, counts, available };
 }
 
 export function getFilterOptions(query: PropertyListingQuery): FilterOptions {

@@ -171,6 +171,30 @@ describe("buildFilterOptions — counts for a combination", () => {
     const { counts } = buildFilterOptions(panel, { ...sale, priceMax: 120000 }); // only #1 (others cost 150 000+)
     expect(counts.condition).toEqual({ renovated: 1 });
   });
+
+  it("available lists the tab's values, whatever the rest of the panel", () => {
+    const narrow = { ...sale, priceMax: 120000, features: ["terrace"] };
+    const { counts, available } = buildFilterOptions(panel, narrow);
+    // Counted with the panel: only #1 is left…
+    expect(counts.condition).toEqual({ renovated: 1 });
+    // …but every value some sale listing has stays available (only dimmed)
+    const wide = buildFilterOptions(panel, sale);
+    expect(available).toEqual(wide.available);
+    expect(available.condition).toEqual(Object.keys(wide.counts.condition).sort());
+    expect(available.feature).toEqual(Object.keys(wide.counts.feature).sort());
+  });
+
+  it("available leaves out values no listing of the tab has", () => {
+    const tabData = [
+      makeProperty({ id: "1", featureKeys: ["elevator"], equipmentKeys: [], conditionKey: null, registrationStatus: "in_progress" }),
+      makeProperty({ id: "2", transactionType: "rent", featureKeys: ["terrace"], equipmentKeys: ["internet"] }),
+    ];
+    const { available } = buildFilterOptions(tabData, { ...all, transactionType: "sale" });
+    expect(available.feature).toEqual(["elevator"]);
+    expect(available.equipment).toEqual([]);
+    expect(available.condition).toEqual([]);
+    expect(available.registration).toEqual(["in_progress"]); // no "registered" → "Samo uknjižene" is hidden
+  });
 });
 
 // ---------------------------------------------------------------------------

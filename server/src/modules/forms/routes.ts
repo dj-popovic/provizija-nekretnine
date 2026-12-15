@@ -43,7 +43,9 @@ export async function formsRoutes(app: FastifyInstance): Promise<void> {
     if (isHoneypotFilled(request.body)) {
       return reply.status(honeypotResponse.status).send(honeypotResponse.response);
     }
-    const { status, response } = await handlePropertyInquiryForm(request.body);
+    // Behind the hosting proxy (trustProxy) protocol + host are the public ones
+    const siteOrigin = `${request.protocol}://${request.host}`;
+    const { status, response } = await handlePropertyInquiryForm(request.body, siteOrigin);
     return reply.status(status).send(response);
   });
 

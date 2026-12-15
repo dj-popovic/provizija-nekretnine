@@ -15,7 +15,7 @@
       }
     },
     "13": {
-      "sourceHash": "71dfb02303a7e336",
+      "sourceHash": "a525e1f91373c0d7",
       "model": "claude-opus-5-5",
       "translatedAt": "2026-11-03",
       "en": {
@@ -28,7 +28,7 @@
       }
     },
     "18": {
-      "sourceHash": "feebf038053c8cd3",
+      "sourceHash": "866041ee7757e31f",
       "model": "claude-opus-5-5",
       "translatedAt": "2026-11-03",
       "en": {
@@ -54,7 +54,7 @@
       }
     },
     "20": {
-      "sourceHash": "d8bf154f4de60f3f",
+      "sourceHash": "bf682114b7d573e6",
       "model": "claude-opus-5-5",
       "translatedAt": "2026-12-14",
       "en": {
@@ -67,7 +67,7 @@
       }
     },
     "21": {
-      "sourceHash": "9334c4c012bd3b63",
+      "sourceHash": "946eb68f69d18764",
       "model": "claude-opus-5-5",
       "translatedAt": "2026-11-03",
       "en": {
@@ -119,7 +119,7 @@
       }
     },
     "32": {
-      "sourceHash": "3c06d1c33ae371b5",
+      "sourceHash": "21189c0a3f691de4",
       "model": "claude-opus-5-5",
       "translatedAt": "2026-11-03",
       "en": {
@@ -132,7 +132,7 @@
       }
     },
     "33": {
-      "sourceHash": "649d356970367ab6",
+      "sourceHash": "2a1f1aecb73e8002",
       "model": "claude-opus-5-5",
       "translatedAt": "2026-12-14",
       "en": {
@@ -145,7 +145,7 @@
       }
     },
     "34": {
-      "sourceHash": "c08d902184833fce",
+      "sourceHash": "2a5d2c3b8fc84861",
       "model": "claude-opus-5-5",
       "translatedAt": "2026-12-14",
       "en": {
@@ -158,7 +158,7 @@
       }
     },
     "35": {
-      "sourceHash": "853c2ab44db85120",
+      "sourceHash": "46ede239266a207d",
       "model": "claude-opus-5-5",
       "translatedAt": "2026-12-14",
       "en": {
@@ -223,7 +223,7 @@
       }
     },
     "43": {
-      "sourceHash": "786c8f72629987d1",
+      "sourceHash": "8766e5f4b8057595",
       "model": "claude-opus-5-5",
       "translatedAt": "2026-11-03",
       "en": {
@@ -236,7 +236,7 @@
       }
     },
     "44": {
-      "sourceHash": "325dbb8c4a02b3d9",
+      "sourceHash": "d532a6942972e1d2",
       "model": "claude-opus-5-5",
       "translatedAt": "2026-12-14",
       "en": {
@@ -249,7 +249,7 @@
       }
     },
     "46": {
-      "sourceHash": "2b839a522cce99df",
+      "sourceHash": "9e59196b0a72e729",
       "model": "claude-opus-5-5",
       "translatedAt": "2026-11-03",
       "en": {
@@ -262,7 +262,7 @@
       }
     },
     "48": {
-      "sourceHash": "6c85cba7a6a9e3c9",
+      "sourceHash": "1247576df420df0e",
       "model": "claude-opus-5-5",
       "translatedAt": "2026-12-14",
       "en": {
@@ -301,7 +301,7 @@
       }
     },
     "56": {
-      "sourceHash": "fd47f01b8c8cd2e2",
+      "sourceHash": "b3445f8f63146992",
       "model": "claude-opus-5-5",
       "translatedAt": "2026-11-03",
       "en": {
@@ -314,7 +314,7 @@
       }
     },
     "57": {
-      "sourceHash": "792deb54c33701e3",
+      "sourceHash": "fa7802c7c8a63ea8",
       "model": "claude-opus-5-5",
       "translatedAt": "2026-11-03",
       "en": {
@@ -340,7 +340,7 @@
       }
     },
     "62": {
-      "sourceHash": "b83af7a54f190788",
+      "sourceHash": "a5b6c415a33b59ae",
       "model": "claude-opus-5-5",
       "translatedAt": "2026-11-03",
       "en": {
@@ -392,7 +392,7 @@
       }
     },
     "68": {
-      "sourceHash": "639478ab0a17de11",
+      "sourceHash": "4dc3d1f705b5c986",
       "model": "claude-opus-5-5",
       "translatedAt": "2026-11-03",
       "en": {
@@ -405,7 +405,7 @@
       }
     },
     "69": {
-      "sourceHash": "72a2f72f51ec03df",
+      "sourceHash": "2e165e156c854a94",
       "model": "claude-opus-5-5",
       "translatedAt": "2026-11-03",
       "en": {
@@ -431,7 +431,7 @@
       }
     },
     "72": {
-      "sourceHash": "4a5cbfc35dcb7a3e",
+      "sourceHash": "8284f362c8137d82",
       "model": "claude-opus-5-5",
       "translatedAt": "2026-11-03",
       "en": {
@@ -509,7 +509,7 @@
       }
     },
     "82": {
-      "sourceHash": "d8995f5ab9965235",
+      "sourceHash": "14119f9eddd60277",
       "model": "claude-opus-5-5",
       "translatedAt": "2026-11-03",
       "en": {
@@ -522,7 +522,7 @@
       }
     },
     "83": {
-      "sourceHash": "a0241a5f66b797a1",
+      "sourceHash": "7d6e5b1f61062528",
       "model": "claude-opus-5-5",
       "translatedAt": "2026-11-03",
       "en": {
@@ -535,7 +535,7 @@
       }
     },
     "85": {
-      "sourceHash": "85249bdf035069d5",
+      "sourceHash": "3a05aa0e1f01b392",
       "model": "claude-opus-5-5",
       "translatedAt": "2026-11-03",
       "en": {
@@ -548,7 +548,7 @@
       }
     },
     "88": {
-      "sourceHash": "76c3a16b98e34624",
+      "sourceHash": "8c234d2059b3bac2",
       "model": "claude-opus-5-5",
       "translatedAt": "2026-11-03",
       "en": {
@@ -561,7 +561,7 @@
       }
     },
     "91": {
-      "sourceHash": "847f1ff083574da2",
+      "sourceHash": "691fb29592fcbaab",
       "model": "claude-opus-5-5",
       "translatedAt": "2026-11-03",
       "en": {
@@ -587,7 +587,7 @@
       }
     },
     "94": {
-      "sourceHash": "0c751d091a48efa9",
+      "sourceHash": "450e01e45703db00",
       "model": "claude-opus-5-5",
       "translatedAt": "2026-11-03",
       "en": {
@@ -600,7 +600,7 @@
       }
     },
     "96": {
-      "sourceHash": "2f04c03a98f676de",
+      "sourceHash": "5f19da95c390a819",
       "model": "claude-opus-5-5",
       "translatedAt": "2026-12-14",
       "en": {
@@ -613,7 +613,7 @@
       }
     },
     "97": {
-      "sourceHash": "214893f689e62c4f",
+      "sourceHash": "94f3e9dc81f1d261",
       "model": "claude-opus-5-5",
       "translatedAt": "2026-12-14",
       "en": {
@@ -626,7 +626,7 @@
       }
     },
     "98": {
-      "sourceHash": "041b6eb5d850e4c7",
+      "sourceHash": "c6248c4017d2c3b0",
       "model": "claude-opus-5-5",
       "translatedAt": "2026-11-03",
       "en": {
@@ -639,7 +639,7 @@
       }
     },
     "99": {
-      "sourceHash": "e27f5ef56b1cea47",
+      "sourceHash": "bab40ec58d79a2b8",
       "model": "claude-opus-5-5",
       "translatedAt": "2026-11-03",
       "en": {
@@ -652,7 +652,7 @@
       }
     },
     "100": {
-      "sourceHash": "b3d5c92b430c20cc",
+      "sourceHash": "8127564ce3050149",
       "model": "claude-opus-5-5",
       "translatedAt": "2026-11-03",
       "en": {
@@ -665,7 +665,7 @@
       }
     },
     "103": {
-      "sourceHash": "1342e7196f8a720b",
+      "sourceHash": "84eabc8458e303e4",
       "model": "claude-opus-5-5",
       "translatedAt": "2026-12-14",
       "en": {
@@ -678,7 +678,7 @@
       }
     },
     "105": {
-      "sourceHash": "3ccdb1ddceff89d9",
+      "sourceHash": "87b915140f410eaa",
       "model": "claude-opus-5-5",
       "translatedAt": "2026-12-14",
       "en": {
@@ -691,7 +691,7 @@
       }
     },
     "109": {
-      "sourceHash": "c9e24d5bd892639b",
+      "sourceHash": "7794f820774a20ad",
       "model": "claude-opus-5-5",
       "translatedAt": "2026-12-14",
       "en": {
@@ -717,7 +717,7 @@
       }
     },
     "113": {
-      "sourceHash": "99385afd4a450b0c",
+      "sourceHash": "6724470df820e163",
       "model": "claude-opus-5-5",
       "translatedAt": "2026-11-03",
       "en": {
@@ -730,7 +730,7 @@
       }
     },
     "114": {
-      "sourceHash": "a2c2bbe49a830d0a",
+      "sourceHash": "d04f1ebae9e2fd9c",
       "model": "claude-opus-5-5",
       "translatedAt": "2026-12-14",
       "en": {
@@ -743,7 +743,7 @@
       }
     },
     "115": {
-      "sourceHash": "a56aabd3b39cda67",
+      "sourceHash": "62e52a9ad1f0e459",
       "model": "claude-opus-5-5",
       "translatedAt": "2026-12-14",
       "en": {
@@ -756,7 +756,7 @@
       }
     },
     "116": {
-      "sourceHash": "673b5b8f2ec17d6e",
+      "sourceHash": "565bdc6bba8121fb",
       "model": "claude-opus-5-5",
       "translatedAt": "2026-11-03",
       "en": {
@@ -769,7 +769,7 @@
       }
     },
     "121": {
-      "sourceHash": "e3ff23a2a364e474",
+      "sourceHash": "240405d0e7864889",
       "model": "claude-opus-5-5",
       "translatedAt": "2026-12-14",
       "en": {
@@ -795,7 +795,7 @@
       }
     },
     "129": {
-      "sourceHash": "890ae9e45ad5c063",
+      "sourceHash": "f29710f05b05b58e",
       "model": "claude-opus-5-5",
       "translatedAt": "2026-12-14",
       "en": {
@@ -808,7 +808,7 @@
       }
     },
     "130": {
-      "sourceHash": "a3700ec8918c9a30",
+      "sourceHash": "f3645ba497307f14",
       "model": "claude-opus-5-5",
       "translatedAt": "2026-12-14",
       "en": {
@@ -821,7 +821,7 @@
       }
     },
     "131": {
-      "sourceHash": "20f1ec28caba00f3",
+      "sourceHash": "24cf842e1dd6e6ce",
       "model": "claude-opus-5-5",
       "translatedAt": "2026-12-14",
       "en": {
@@ -834,7 +834,7 @@
       }
     },
     "132": {
-      "sourceHash": "d93120e259cb36a7",
+      "sourceHash": "a02609c827b12df7",
       "model": "claude-opus-5-5",
       "translatedAt": "2026-12-14",
       "en": {
@@ -873,7 +873,7 @@
       }
     },
     "144": {
-      "sourceHash": "60bb9fc4f20f709f",
+      "sourceHash": "8a38c5d106982130",
       "model": "claude-opus-5-5",
       "translatedAt": "2026-12-14",
       "en": {
@@ -886,7 +886,7 @@
       }
     },
     "145": {
-      "sourceHash": "39b3a0be9c5bbc38",
+      "sourceHash": "916a267eb7bc35de",
       "model": "claude-opus-5-5",
       "translatedAt": "2026-12-14",
       "en": {
@@ -899,7 +899,7 @@
       }
     },
     "146": {
-      "sourceHash": "8e26107fc7ba272d",
+      "sourceHash": "7f7c543830c6fa19",
       "model": "claude-opus-5-5",
       "translatedAt": "2026-12-14",
       "en": {
@@ -912,7 +912,7 @@
       }
     },
     "149": {
-      "sourceHash": "11d7a6df33354c3a",
+      "sourceHash": "15a47b3149b8d5ca",
       "model": "claude-opus-5-5",
       "translatedAt": "2026-12-14",
       "en": {
@@ -925,7 +925,7 @@
       }
     },
     "150": {
-      "sourceHash": "74ababf08f6cbee4",
+      "sourceHash": "06249608eca0167f",
       "model": "claude-opus-5-5",
       "translatedAt": "2026-12-14",
       "en": {
@@ -938,7 +938,7 @@
       }
     },
     "151": {
-      "sourceHash": "fc378507b930f5be",
+      "sourceHash": "d7a2126af7807afc",
       "model": "claude-opus-5-5",
       "translatedAt": "2026-12-14",
       "en": {
@@ -951,15 +951,15 @@
       }
     },
     "154": {
-      "sourceHash": "76946a92a069b2aa",
+      "sourceHash": "ed4695c545098b0e",
       "model": "claude-opus-5-5",
       "translatedAt": "2026-12-14",
       "en": {
-        "title": "PROPERTY CODE: 100154, HOUSE - FRUŠKA GORA; SREMSKI KARLOVCI - PLOT 4290 M² - URGENT SALE",
+        "title": "HOUSE - FRUŠKA GORA; SREMSKI KARLOVCI - PLOT 4290 M² - URGENT SALE",
         "description": "A house with character in the heart of nature - on a beautiful, private 4.290 m² plot just outside Sremski Karlovci\nUrgent sale - your opportunity\n\nJust a few minutes' drive from Sremski Karlovci, surrounded by forest, peace and unspoilt nature, stands a unique weekend house offering complete privacy and an authentic feel of life away from the hustle and bustle of the city.\n\nThe property extends over as much as **4.290 m²**, i.e. **42,9 ares**, and consists of three parcels with an asphalt access road, making it suitable both for family enjoyment and for tourism or investment purposes.\n\nThe main house of **144 m²**, along with a **separate 35 m² apartment**, is built of solid brick, with a natural stone façade that gives it timeless rustic charm and blends it perfectly into its natural surroundings.\n\nThe ground floor features an impressive living room of around **50 m²**, where quality construction meets a carefully designed interior of wood and ceramics. The warmth of natural materials, elegant details and a pleasant atmosphere make this space ideal for family gatherings and moments of relaxation. The separate kitchen opens onto a covered porch, the perfect spot for morning coffee or evenings spent in nature.\n\nThe bedrooms are on the upper floor, some of which have been successfully rented out, giving the future owner the opportunity for additional income or for accommodating guests.\n\nThe ground floor has quality ceramic tile flooring, while the upper floor has ship-deck flooring that gives the space special warmth and authenticity.\n\nHeating is individual central heating, with the option of using electricity or solid fuel, ensuring comfort all year round.\n\nA particular asset of this property is the landscaped yard, surrounded by greenery and forest, with a beautiful panoramic view that offers a sense of peace, privacy and complete harmony with nature.\n\nThis property is the ideal choice for those looking for a weekend house with character, a family home in nature or an investment with potential for rural tourism and rentals.\n\n**For more information and to arrange a viewing, contact us.**"
       },
       "ru": {
-        "title": "КОД ОБЪЕКТА: 100154, ДОМ - ФРУШКА-ГОРА; SREMSKI KARLOVCI - УЧАСТОК 4290 М² - СРОЧНАЯ ПРОДАЖА",
+        "title": "ДОМ - ФРУШКА-ГОРА; SREMSKI KARLOVCI - УЧАСТОК 4290 М² - СРОЧНАЯ ПРОДАЖА",
         "description": "Дом с характером в самом сердце природы - на прекрасном уединённом участке площадью 4.290 м² совсем рядом с Sremski Karlovci\nСрочная продажа - ваш шанс\n\nВсего в нескольких минутах езды от Sremski Karlovci, в окружении леса, тишины и нетронутой природы, находится уникальный загородный дом, который обеспечивает полную приватность и подлинную атмосферу жизни вдали от городской суеты.\n\nВладение занимает целых **4.290 м²**, то есть **42,9 сот.**, и состоит из трёх участков с асфальтированным подъездом, что делает его подходящим как для семейного отдыха, так и для туристических или инвестиционных целей.\n\nОсновной дом площадью **144 м²**, а также **отдельные апартаменты площадью 35 м²** построены из полнотелого кирпича, с фасадом из натурального камня, который придаёт дому вневременное деревенское очарование и идеально вписывает его в природное окружение.\n\nВ партере находится впечатляющая гостиная площадью около **50 м²**, где качественное строительство сочетается с продуманным интерьером из дерева и керамики. Тепло натуральных материалов, элегантные детали и приятная атмосфера делают это пространство идеальным для семейных встреч и отдыха. Отдельная кухня имеет выход на крытую веранду - идеальное место для утреннего кофе или вечеров на природе.\n\nНа верхнем этаже расположены спальни, часть из которых успешно сдавалась в аренду, что даёт будущему владельцу возможность дополнительного дохода или размещения гостей.\n\nВ партере полы выложены качественной керамической плиткой, а на верхнем этаже - палубная доска, которая придаёт пространству особое тепло и аутентичность.\n\nОтопление автономное, с возможностью использования электроэнергии или твёрдого топлива, что обеспечивает комфорт круглый год.\n\nОсобую ценность этой недвижимости представляет ухоженный двор в окружении зелени и леса, с прекрасным панорамным видом, дарящим ощущение покоя, приватности и полной гармонии с природой.\n\nЭта недвижимость - идеальный выбор для тех, кто ищет загородный дом с характером, семейный дом на природе или инвестицию с потенциалом для сельского туризма и сдачи в аренду.\n\n**Для получения дополнительной информации и записи на просмотр свяжитесь с нами.**"
       }
     },
@@ -977,7 +977,7 @@
       }
     },
     "158": {
-      "sourceHash": "e2e68d9927008538",
+      "sourceHash": "b8a99404eaae46b8",
       "model": "claude-opus-5-5",
       "translatedAt": "2026-12-14",
       "en": {
@@ -990,7 +990,7 @@
       }
     },
     "162": {
-      "sourceHash": "06f560a00c082e5f",
+      "sourceHash": "0a31c7309394177b",
       "model": "claude-opus-5-5",
       "translatedAt": "2026-12-14",
       "en": {
@@ -1003,7 +1003,7 @@
       }
     },
     "163": {
-      "sourceHash": "fee2d8a475daeeb6",
+      "sourceHash": "b2da2dd4f9302640",
       "model": "claude-opus-5-5",
       "translatedAt": "2026-12-14",
       "en": {
@@ -1016,7 +1016,7 @@
       }
     },
     "173": {
-      "sourceHash": "1628d00c00a6f43d",
+      "sourceHash": "312b88debaa14394",
       "model": "claude-opus-5-5",
       "translatedAt": "2026-12-14",
       "en": {
@@ -1029,7 +1029,7 @@
       }
     },
     "179": {
-      "sourceHash": "6d92a422f4065883",
+      "sourceHash": "ba964c62339bd0f4",
       "model": "claude-opus-5-5",
       "translatedAt": "2026-12-14",
       "en": {
@@ -1107,15 +1107,15 @@
       }
     },
     "204": {
-      "sourceHash": "39a18afacfdbdf96",
+      "sourceHash": "c0ca98c6faee9c90",
       "model": "claude-opus-5-5",
       "translatedAt": "2026-12-14",
       "en": {
-        "title": "PROPERTY CODE 100204, FOUR-ROOM DUPLEX - 75 M² - BANATIĆ",
+        "title": "FOUR-ROOM DUPLEX - 75 M² - BANATIĆ",
         "description": "For sale: an exceptionally functional two-level apartment - a duplex designed to give the feeling of living in a house, with all the advantages of city living.\n\nThe lower level is a spacious living area made up of a large living room, a kitchen with dining area, a **large terrace** and a toilet. The space is pleasant, well organised and ideal for everyday family life and socialising.\n\nA masonry staircase leads to the upper level, which houses a completely separate sleeping area with **three bedrooms and a bathroom**. One room is about 12 m², while the other two are about 10 m² each, which allows an excellent arrangement of a parents' bedroom and two children's rooms.\n\nThe apartment faces the courtyard, which gives it more peace and privacy. The property is tidy and functional, and with parquet sanding and repainting it can very easily be refreshed and adapted to the new owners' taste.\n\nA particular advantage is the location - a **supermarket, a market and all the amenities needed for everyday life** are in the immediate vicinity, while good public transport links provide quick and easy access to all parts of the city.\n\n**An excellent choice for a family with two children who want three proper bedrooms, clearly separated day and night areas and the feeling of a house within an apartment."
       },
       "ru": {
-        "title": "КОД ОБЪЕКТА 100204, ЧЕТЫРЁХКОМНАТНЫЙ ДУПЛЕКС - 75 М² - BANATIĆ",
+        "title": "ЧЕТЫРЁХКОМНАТНЫЙ ДУПЛЕКС - 75 М² - BANATIĆ",
         "description": "Продаётся исключительно функциональная двухуровневая квартира - дуплекс, спланированная так, чтобы дарить ощущение жизни в доме при всех преимуществах городской жизни.\n\nНижний уровень - это просторная дневная зона, которую образуют большая гостиная, кухня со столовой, **большая терраса** и туалет. Пространство приятное, хорошо организованное и идеально подходит для повседневной семейной жизни и встреч с друзьями.\n\nНа верхний уровень ведёт капитальная лестница; здесь находится полностью отдельная спальная зона с **тремя спальнями и ванной комнатой**. Одна комната площадью около 12 м², две другие - около 10 м² каждая, что позволяет отлично организовать родительскую спальню и две детские.\n\nОкна квартиры выходят во двор, что обеспечивает больше тишины и уединённости. Объект ухоженный и функциональный, а после циклёвки паркета и покраски стен его очень легко освежить и адаптировать под вкус новых владельцев.\n\nОсобое преимущество - расположение: в непосредственной близости находятся **супермаркет, рынок и всё необходимое для повседневной жизни**, а хорошее транспортное сообщение обеспечивает быстрый и удобный доступ во все части города.\n\n**Отличный выбор для семьи с двумя детьми, которой нужны три полноценные спальни, чётко разделённые дневная и ночная зоны и ощущение дома в квартире."
       }
     },
@@ -1185,7 +1185,7 @@
       }
     },
     "222": {
-      "sourceHash": "c9804faffef9f497",
+      "sourceHash": "c9f085bfe0ec69a0",
       "model": "claude-opus-5-5",
       "translatedAt": "2026-12-14",
       "en": {
@@ -1250,7 +1250,7 @@
       }
     },
     "321": {
-      "sourceHash": "86ef2a75f940d1c2",
+      "sourceHash": "69bda588eadfbfb2",
       "model": "claude-opus-5-5",
       "translatedAt": "2026-12-14",
       "en": {
@@ -1263,7 +1263,7 @@
       }
     },
     "322": {
-      "sourceHash": "f3f555b78f2d8e04",
+      "sourceHash": "d71420e4c9fd31e0",
       "model": "claude-opus-5-5",
       "translatedAt": "2026-12-14",
       "en": {
@@ -1315,7 +1315,7 @@
       }
     },
     "404": {
-      "sourceHash": "62ae5baf1deacb17",
+      "sourceHash": "9ba67177f7d29004",
       "model": "claude-opus-5-5",
       "translatedAt": "2026-12-14",
       "en": {
@@ -1328,7 +1328,7 @@
       }
     },
     "408": {
-      "sourceHash": "50fbe5400a539386",
+      "sourceHash": "c4dc89593487ada3",
       "model": "claude-opus-5-5",
       "translatedAt": "2026-12-14",
       "en": {
@@ -1341,7 +1341,7 @@
       }
     },
     "409": {
-      "sourceHash": "15c2105fad8a6990",
+      "sourceHash": "6fabb95d4c1606e6",
       "model": "claude-opus-5-5",
       "translatedAt": "2026-12-14",
       "en": {
@@ -1354,7 +1354,7 @@
       }
     },
     "410": {
-      "sourceHash": "a949b26ced2436d9",
+      "sourceHash": "c4257dbf6fd659f9",
       "model": "claude-opus-5-5",
       "translatedAt": "2026-12-14",
       "en": {
@@ -1367,7 +1367,7 @@
       }
     },
     "411": {
-      "sourceHash": "a3440d082ff431ba",
+      "sourceHash": "525a3dd56f332872",
       "model": "claude-opus-5-5",
       "translatedAt": "2026-12-14",
       "en": {
@@ -1380,7 +1380,7 @@
       }
     },
     "412": {
-      "sourceHash": "efebfe0d499c949b",
+      "sourceHash": "70d9b3ba7f81f228",
       "model": "claude-opus-5-5",
       "translatedAt": "2026-12-14",
       "en": {
@@ -1393,7 +1393,7 @@
       }
     },
     "413": {
-      "sourceHash": "fc40fc048ff2bc58",
+      "sourceHash": "79063b0a71571016",
       "model": "claude-opus-5-5",
       "translatedAt": "2026-12-14",
       "en": {
@@ -1406,7 +1406,7 @@
       }
     },
     "414": {
-      "sourceHash": "f7deb80f24bf5147",
+      "sourceHash": "7e607ad085cb307a",
       "model": "claude-opus-5-5",
       "translatedAt": "2026-12-14",
       "en": {
@@ -1419,7 +1419,7 @@
       }
     },
     "415": {
-      "sourceHash": "331aeb97c3fdf3c9",
+      "sourceHash": "13d34542e5b66a16",
       "model": "claude-opus-5-5",
       "translatedAt": "2026-12-14",
       "en": {
@@ -1432,7 +1432,7 @@
       }
     },
     "427": {
-      "sourceHash": "c2945a35f6a9bd68",
+      "sourceHash": "d8ebc521df4d713b",
       "model": "claude-opus-5-5",
       "translatedAt": "2026-12-14",
       "en": {
@@ -1497,7 +1497,7 @@
       }
     },
     "451": {
-      "sourceHash": "57d263cd23c7c2bf",
+      "sourceHash": "ee67355cac6a2a55",
       "model": "claude-opus-5-5",
       "translatedAt": "2026-12-14",
       "en": {
@@ -1627,7 +1627,7 @@
       }
     },
     "549": {
-      "sourceHash": "539f6a65119bd463",
+      "sourceHash": "b53a4e72a8fd30ca",
       "model": "claude-opus-5-5",
       "translatedAt": "2026-12-14",
       "en": {
@@ -1653,7 +1653,7 @@
       }
     },
     "554": {
-      "sourceHash": "c3785074e1059153",
+      "sourceHash": "297ab27515039144",
       "model": "claude-opus-5-5",
       "translatedAt": "2026-12-14",
       "en": {
@@ -1666,7 +1666,7 @@
       }
     },
     "555": {
-      "sourceHash": "ccae5e3d8d67850b",
+      "sourceHash": "08a0fd8de51f72a4",
       "model": "claude-opus-5-5",
       "translatedAt": "2026-11-03",
       "en": {
@@ -1679,20 +1679,20 @@
       }
     },
     "557": {
-      "sourceHash": "41fc8d8caaaeec75",
+      "sourceHash": "04e3005916358d5e",
       "model": "claude-opus-5-5",
       "translatedAt": "2026-12-14",
       "en": {
-        "title": "PROPERTY CODE 100557, NOVI SAD, STARI GRAD - CENTAR, ONE-AND-A-HALF-ROOM APARTMENT, 43 M²",
+        "title": "NOVI SAD, STARI GRAD - CENTAR, ONE-AND-A-HALF-ROOM APARTMENT, 43 M²",
         "description": "Apartment with a view of the Cathedral, in the very heart of Novi Sad\n\nFor rent: a modern-concept apartment right by the pedestrian zone, for someone who wants to live in the centre and enjoy a space with character.\n\nHigh ceilings, wooden beams and plenty of daylight make it especially pleasant. The apartment is designed as an open-plan space, with clearly defined areas for living, cooking, dining and sleeping. It is modern and fully furnished.\n\nA special feature is the view of the Cathedral. Heating is provided by an inverter air conditioner, so running costs are low for most of the year.\n\nThe monthly rent is 750 € plus utilities. Deposit and agency commission are required."
       },
       "ru": {
-        "title": "КОД ОБЪЕКТА 100557, NOVI SAD, STARI GRAD - CENTAR, ПОЛУТОРАКОМНАТНАЯ КВАРТИРА, 43 М²",
+        "title": "NOVI SAD, STARI GRAD - CENTAR, ПОЛУТОРАКОМНАТНАЯ КВАРТИРА, 43 М²",
         "description": "Квартира с видом на Кафедральный собор, в самом сердце Novi Sad\n\nСдается современно оформленная квартира рядом с пешеходной зоной - для того, кто хочет жить в центре и наслаждаться пространством с характером.\n\nВысокие потолки, деревянные балки и обилие дневного света делают ее особенно уютной. Квартира спроектирована как открытое пространство с четко определенными зонами для гостиной, кухни, столовой и спальни. Квартира полностью меблирована в современном стиле.\n\nОсобая деталь - вид на Кафедральный собор. Отопление - инверторный кондиционер, поэтому расходы большую часть года невысокие.\n\nЕжемесячная арендная плата - 750 € плюс коммунальные расходы. Депозит и агентская комиссия обязательны."
       }
     },
     "564": {
-      "sourceHash": "1f7df8780babf8a4",
+      "sourceHash": "ef1c6c37066289e6",
       "model": "claude-opus-5-5",
       "translatedAt": "2026-12-14",
       "en": {
@@ -1705,7 +1705,7 @@
       }
     },
     "567": {
-      "sourceHash": "396a2c18d0438fba",
+      "sourceHash": "e74effd9311dde59",
       "model": "claude-opus-5-5",
       "translatedAt": "2026-12-14",
       "en": {
@@ -1718,7 +1718,7 @@
       }
     },
     "568": {
-      "sourceHash": "f6ad8c0a547299eb",
+      "sourceHash": "d0e36978b0434216",
       "model": "claude-opus-5-5",
       "translatedAt": "2026-12-14",
       "en": {
@@ -1744,7 +1744,7 @@
       }
     },
     "590": {
-      "sourceHash": "dba9d5e8aef41568",
+      "sourceHash": "70d58c1c4c36e94d",
       "model": "claude-opus-5-5",
       "translatedAt": "2026-12-14",
       "en": {
@@ -1770,7 +1770,7 @@
       }
     },
     "593": {
-      "sourceHash": "e4b4967dd49117f9",
+      "sourceHash": "64ba2c7bce62b6ff",
       "model": "claude-opus-5-5",
       "translatedAt": "2026-12-14",
       "en": {
@@ -1783,7 +1783,7 @@
       }
     },
     "594": {
-      "sourceHash": "ac158c6036957677",
+      "sourceHash": "ef34ada35683812c",
       "model": "claude-opus-5-5",
       "translatedAt": "2026-12-14",
       "en": {
@@ -1796,7 +1796,7 @@
       }
     },
     "595": {
-      "sourceHash": "5dc97268661c9126",
+      "sourceHash": "9e8e6f507012cd3e",
       "model": "claude-opus-5-5",
       "translatedAt": "2026-11-03",
       "en": {
@@ -1809,7 +1809,7 @@
       }
     },
     "600": {
-      "sourceHash": "0f7852d5f1ab6347",
+      "sourceHash": "77ef58314f66dc52",
       "model": "claude-opus-5-5",
       "translatedAt": "2026-12-14",
       "en": {
@@ -1822,7 +1822,7 @@
       }
     },
     "601": {
-      "sourceHash": "113588ed8b5d06db",
+      "sourceHash": "94b089fd0b199f53",
       "model": "claude-opus-5-5",
       "translatedAt": "2026-12-14",
       "en": {
@@ -1835,7 +1835,7 @@
       }
     },
     "603": {
-      "sourceHash": "e42cb0cb66481496",
+      "sourceHash": "aaaedb7fed9c215d",
       "model": "claude-opus-5-5",
       "translatedAt": "2026-12-14",
       "en": {
@@ -1848,7 +1848,7 @@
       }
     },
     "605": {
-      "sourceHash": "71bc5bed4c0c4cff",
+      "sourceHash": "a9d663362892e71a",
       "model": "claude-opus-5-5",
       "translatedAt": "2026-12-14",
       "en": {
@@ -1861,7 +1861,7 @@
       }
     },
     "606": {
-      "sourceHash": "59e9dac892244150",
+      "sourceHash": "083785fb32af1253",
       "model": "claude-opus-5-5",
       "translatedAt": "2026-11-03",
       "en": {
@@ -1874,7 +1874,7 @@
       }
     },
     "607": {
-      "sourceHash": "dc71bbd7c4adbc9e",
+      "sourceHash": "394c39839a7f798a",
       "model": "claude-opus-5-5",
       "translatedAt": "2026-12-14",
       "en": {
@@ -1887,7 +1887,7 @@
       }
     },
     "608": {
-      "sourceHash": "1af9c1e83f5cb49e",
+      "sourceHash": "a3909d359a879a98",
       "model": "claude-opus-5-5",
       "translatedAt": "2026-12-14",
       "en": {
@@ -1900,7 +1900,7 @@
       }
     },
     "609": {
-      "sourceHash": "24e228f88ee68266",
+      "sourceHash": "05cdd3d012498901",
       "model": "claude-opus-5-5",
       "translatedAt": "2026-12-14",
       "en": {
@@ -1913,7 +1913,7 @@
       }
     },
     "612": {
-      "sourceHash": "9e490ca3e0ada271",
+      "sourceHash": "9d06ef144241e03d",
       "model": "claude-opus-5-5",
       "translatedAt": "2026-12-14",
       "en": {
@@ -2017,7 +2017,7 @@
       }
     },
     "633": {
-      "sourceHash": "2c56b1815f86c8b2",
+      "sourceHash": "27bd5ed7ed135ccb",
       "model": "claude-opus-5-5",
       "translatedAt": "2026-12-14",
       "en": {
@@ -2082,7 +2082,7 @@
       }
     },
     "639": {
-      "sourceHash": "c391992e89e3588e",
+      "sourceHash": "a6036ea021c4c99b",
       "model": "claude-opus-5-5",
       "translatedAt": "2026-12-14",
       "en": {
@@ -2134,7 +2134,7 @@
       }
     },
     "648": {
-      "sourceHash": "9add9794584c8dc6",
+      "sourceHash": "75d2642656c267fe",
       "model": "claude-opus-5-5",
       "translatedAt": "2026-12-15",
       "en": {
@@ -2147,7 +2147,7 @@
       }
     },
     "649": {
-      "sourceHash": "9ce32af9c781917d",
+      "sourceHash": "3c19cdb695d1843f",
       "model": "claude-opus-5-5",
       "translatedAt": "2026-12-15",
       "en": {

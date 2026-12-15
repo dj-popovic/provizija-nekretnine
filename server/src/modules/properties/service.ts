@@ -393,10 +393,14 @@ const FEATURE_PRIORITY: readonly string[] = [
   "parking",
   "basement",
   "storage",
+  "loggia",
   // Land / house infrastructure
   "paved_road",
+  "gravel_road",
   "city_water",
+  "own_water_source",
   "city_sewage",
+  "main_road",
   // Permits (plots / farmland)
   "building_permit",
   "location_permit",
@@ -405,13 +409,21 @@ const FEATURE_PRIORITY: readonly string[] = [
   "renovated",
   "move_in_ready",
   "mortgage_eligible",
+  "exchange_possible",
 ];
 
 const MAX_FEATURES = 12;
 
+// Equipment chips on the detail page, in the same order as the "Oprema" filter
+const EQUIPMENT_ORDER: readonly string[] = [
+  "air_conditioning", "internet", "cable_tv", "phone", "intercom", "video_intercom", "video_surveillance",
+];
+
 // Infrastructure only says something for houses, halls… and land (an apartment
 // always has it); permits only for land; no elevator for a house, a garage…
-const INFRASTRUCTURE_FEATURES: ReadonlySet<string> = new Set(["paved_road", "city_water", "city_sewage"]);
+const INFRASTRUCTURE_FEATURES: ReadonlySet<string> = new Set([
+  "paved_road", "gravel_road", "city_water", "own_water_source", "city_sewage",
+]);
 const PERMIT_FEATURES: ReadonlySet<string> = new Set(["building_permit", "location_permit", "occupancy_permit"]);
 
 function featureApplies(key: string, propertyTypeKey: string): boolean {
@@ -441,6 +453,7 @@ export interface PropertyDetail {
   location: string;
   specs: PropertySpecs;
   features: string[];
+  equipment: string[]; // equipment keys, shown as chips after the features (Relja, 2026-12-15)
   area: number | null;
   rooms: number | null;
   bathrooms: number | null;
@@ -578,6 +591,7 @@ export function getPropertyDetail(propertyId: string): PropertyDetail | null {
     location: property.locationLabel,
     specs: buildSpecs(property),
     features: buildFeatureList(property),
+    equipment: EQUIPMENT_ORDER.filter((key) => property.equipmentKeys.includes(key)),
     area: property.surface,
     rooms: publicRooms(property),
     bathrooms: publicBathrooms(property),

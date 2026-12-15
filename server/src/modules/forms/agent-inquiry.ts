@@ -155,6 +155,7 @@ export async function handleAgentInquiryForm(body: unknown): Promise<{
     subject: email.subject,
     html: email.html,
     replyTo: data.email,
+    senderName: data.fullName,
   });
 
   if (!result.success) {

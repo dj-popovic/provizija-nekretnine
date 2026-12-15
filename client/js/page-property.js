@@ -219,12 +219,16 @@ window.PV = window.PV || {};
 
   function buildFeatures(p) {
     var keys = p.features || [];
+    var equipment = p.equipment || [];
     var dealText = maps.transactionType.toUi[p.transactionType] || '';
-    if (keys.length === 0 && !dealText) return '';
+    if (keys.length === 0 && equipment.length === 0 && !dealText) return '';
 
+    // Features first, then the equipment (Klima, Internet…)
     var chips = keys.map(function (key) {
       return featureChip(maps.feature.icon[key] || 'bi-check-circle', ui(maps.feature, key));
-    }).join('');
+    }).concat(equipment.map(function (key) {
+      return featureChip(maps.equipment.icon[key] || 'bi-check-circle', ui(maps.equipment, key));
+    })).join('');
 
     // Sale / rent chip - pinned at the right end; feature chips scroll "behind" it
     var isRent = p.transactionType === 'rent';

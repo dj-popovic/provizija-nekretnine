@@ -152,6 +152,7 @@ export async function handleContactForm(body: unknown): Promise<{
     subject: email.subject,
     html: email.html,
     replyTo: data.email,
+    senderName: `${data.firstName} ${data.lastName}`,
   });
 
   if (!result.success) {
