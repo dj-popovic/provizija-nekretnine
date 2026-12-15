@@ -36,7 +36,7 @@
                 <img src="images/pro-vizija-logo-white.svg" alt="ProVizija Nekretnine" class="navbar-logo navbar-logo--light" width="83" height="54">
                 <img src="images/pro-vizija-logo.svg" alt="" class="navbar-logo navbar-logo--dark" width="83" height="54">
             </a>
-            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Otvori navigaciju" data-i18n-attr="aria-label:nav.toggle"><span class="navbar-toggler-icon"></span></button>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Otvori navigaciju" data-i18n-attr="aria-label:nav.toggle"><span class="navbar-toggler-icon" aria-hidden="true"><span class="navbar-toggler-bar"></span></span></button>
             <div class="collapse navbar-collapse" id="navbarNav">
                 <ul class="navbar-nav ms-auto align-items-center">
                     <li class="nav-item"><a class="nav-link" href="nekretnine.html" data-i18n="nav.properties">Nekretnine</a></li>
@@ -77,16 +77,34 @@
     <section class="about-section" aria-label="Naša priča" data-i18n-attr="aria-label:about.story.aria">
         <div class="container">
             <div class="row">
-                <div class="col-lg-6">
+                <div class="col-xl-5 about-media">
                     <div class="about-img-wrap">
-                        <img src="images/about/kancelarija-1200.webp" srcset="images/about/kancelarija-800.webp 800w, images/about/kancelarija-1200.webp 1200w" sizes="(min-width: 992px) 50vw, 100vw" alt="Sala za sastanke u kancelariji agencije ProVizija Nekretnine u Novom Sadu" data-i18n-attr="alt:about.story.imgAlt" loading="lazy" width="1200" height="800">
+                        <img src="images/about/kancelarija-1200.webp" srcset="images/about/kancelarija-800.webp 800w, images/about/kancelarija-1200.webp 1200w, images/about/kancelarija-2000.webp 2000w" sizes="(min-width: 1200px) 1140px, 100vw" alt="Sala za sastanke u kancelariji agencije ProVizija Nekretnine u Novom Sadu" data-i18n-attr="alt:about.story.imgAlt" loading="lazy" width="1200" height="800">
                         <div class="about-img-badge">
                             <span class="badge-number">10+</span>
                             <span class="badge-text" data-i18n="stats.years">Godina iskustva</span>
                         </div>
                     </div>
+                    <div class="about-values">
+                        <div class="value-item">
+                            <div class="value-icon"><i class="bi bi-shield-check" aria-hidden="true"></i></div>
+                            <div class="value-text"><h6 data-i18n="about.values.v1Title">Transparentnost</h6><p data-i18n="about.values.v1Text">Bez skrivenih troškova i iznenađenja</p></div>
+                        </div>
+                        <div class="value-item">
+                            <div class="value-icon"><i class="bi bi-people" aria-hidden="true"></i></div>
+                            <div class="value-text"><h6 data-i18n="about.values.v2Title">Klijent na prvom mestu</h6><p data-i18n="about.values.v2Text">Vaše potrebe su naš prioritet</p></div>
+                        </div>
+                        <div class="value-item">
+                            <div class="value-icon"><i class="bi bi-graph-up" aria-hidden="true"></i></div>
+                            <div class="value-text"><h6 data-i18n="about.values.v3Title">Stručnost</h6><p data-i18n="about.values.v3Text">Duboko poznavanje tržišta</p></div>
+                        </div>
+                        <div class="value-item">
+                            <div class="value-icon"><i class="bi bi-clock-history" aria-hidden="true"></i></div>
+                            <div class="value-text"><h6 data-i18n="about.values.v4Title">Brzina</h6><p data-i18n="about.values.v4Text">Efikasno i bez nepotrebnog čekanja</p></div>
+                        </div>
+                    </div>
                 </div>
-                <div class="col-lg-6">
+                <div class="col-xl-7">
                     <div class="about-content">
                         <div class="section-tag" data-i18n="about.story.tag">Naša priča</div>
                         <h2 class="section-title" data-i18n-html="about.story.title">Vaš pouzdan<br>partner u nekretninama</h2>
@@ -97,26 +115,7 @@
                         <p data-i18n="about.story.p5">Spajanjem ove dve reči nastao je naziv Pro-vizija, ali i simpatična igra reči sa pojmom koji je dobro poznat u našem poslu: provizijom.</p>
                         <p data-i18n="about.story.p6">Uz dozu humora, došle smo i do poruke koja najbolje opisuje suštinu našeg poslovanja:</p>
                         <blockquote class="about-motto"><p data-i18n="about.story.motto">U Pro-viziji, vaša vizija je na prvom mestu.</p></blockquote>
-                        <p data-i18n="about.story.p7">Ono što je počelo kao duhovita igra reči, preraslo je u filozofiju našeg poslovanja. Pro-vizija danas predstavlja spoj iskustva, znanja i zajedničke ideje da u središtu svakog posredovanja treba da bude klijent i njegova vizija.</p>
-                        <div class="about-values">
-                            <div class="value-item">
-                                <div class="value-icon"><i class="bi bi-shield-check" aria-hidden="true"></i></div>
-                                <div class="value-text"><h6 data-i18n="about.values.v1Title">Transparentnost</h6><p data-i18n="about.values.v1Text">Bez skrivenih troškova i iznenađenja</p></div>
-                            </div>
-                            <div class="value-item">
-                                <div class="value-icon"><i class="bi bi-people" aria-hidden="true"></i></div>
-                                <div class="value-text"><h6 data-i18n="about.values.v2Title">Klijent na prvom mestu</h6><p data-i18n="about.values.v2Text">Vaše potrebe su naš prioritet</p></div>
-                            </div>
-                            <div class="value-item">
-                                <div class="value-icon"><i class="bi bi-graph-up" aria-hidden="true"></i></div>
-                                <div class="value-text"><h6 data-i18n="about.values.v3Title">Stručnost</h6><p data-i18n="about.values.v3Text">Duboko poznavanje tržišta</p></div>
-                            </div>
-                            <div class="value-item">
-                                <div class="value-icon"><i class="bi bi-clock-history" aria-hidden="true"></i></div>
-                                <div class="value-text"><h6 data-i18n="about.values.v4Title">Brzina</h6><p data-i18n="about.values.v4Text">Efikasno i bez nepotrebnog čekanja</p></div>
-                            </div>
-                        </div>
-                    </div>
+                        <p data-i18n="about.story.p7">Ono što je počelo kao duhovita igra reči, preraslo je u filozofiju našeg poslovanja. Pro-vizija danas predstavlja spoj iskustva, znanja i zajedničke ideje da u središtu svakog posredovanja treba da bude klijent i njegova vizija.</p>                    </div>
                 </div>
             </div>
         </div>

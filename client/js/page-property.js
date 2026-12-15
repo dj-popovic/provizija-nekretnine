@@ -383,6 +383,8 @@ window.PV = window.PV || {};
     agent = PV.render.withProfile(agent);
 
     var profileLink = PV.render.agentHref(agent);
+    // WhatsApp / Viber next to the phone: the agent's own numbers, else the phone
+    var chat = PV.render.agentMessengers(agent);
 
     var html =
       '<div class="agent-contact-card">' +
@@ -409,6 +411,8 @@ window.PV = window.PV || {};
         '</form>' +
         '<div class="agent-contact-phones">' +
           (agent.phone ? '<a href="tel:' + esc(agent.phone) + '"><i class="bi bi-telephone" aria-hidden="true"></i> ' + esc(agent.phone) + '</a>' : '') +
+          (chat.whatsapp ? '<a class="agent-contact-wa" href="' + esc(chat.whatsapp) + '" target="_blank" rel="noopener" aria-label="' + esc(t('agent.whatsapp', { name: agent.fullName })) + '"><i class="bi bi-whatsapp" aria-hidden="true"></i> WhatsApp</a>' : '') +
+          (chat.viber ? '<a class="agent-contact-viber" href="' + esc(chat.viber) + '" aria-label="' + esc(t('agent.viber', { name: agent.fullName })) + '">' + PV.render.viberIcon(16) + ' Viber</a>' : '') +
         '</div>' +
       '</div>';
 

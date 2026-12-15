@@ -36,3 +36,9 @@ Piše Đorđe (frontend); Relja odlučuje kako i kada.
 - **Nova strana** `uslovi-poslovanja.html` (Opšti uslovi poslovanja + cenovnik), link u
   footeru svih strana. Statična je; ako postoji sitemap ili mapiranje lepih URL-ova
   (canonical je `https://pro-vizija.rs/uslovi-poslovanja`), treba je dodati.
+
+## Tekstovi (decembar 2026)
+
+- **Bez dugih crta** (— i –) bilo gde na sajtu, i u EN/RU prevodima: klijent traži samo
+  običnu crticu (-), a gde ne treba crtica, zarez ili dvotačku. Iz novih EN/RU ključeva
+  su uklonjene (15.12); `tools/i18n-check.js` i dalje prolazi.

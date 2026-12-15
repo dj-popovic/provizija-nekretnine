@@ -23,8 +23,13 @@
     return header ? header.offsetHeight : 0;
   }
 
+  // The header gets slimmer once it scrolls (white bar): measured again on scroll
+  var lastTop = -1;
   function setTop() {
-    root.style.setProperty('--terms-top', headerHeight() + 'px');
+    var h = headerHeight();
+    if (h === lastTop) return;
+    lastTop = h;
+    root.style.setProperty('--terms-top', h + 'px');
   }
 
   // A section counts as "being read" once its top passes this line
@@ -79,7 +84,7 @@
   function queue() {
     if (queued) return;
     queued = true;
-    requestAnimationFrame(function () { queued = false; onScroll(); });
+    requestAnimationFrame(function () { queued = false; setTop(); onScroll(); });
   }
 
   function jumpTo(section, index) {
