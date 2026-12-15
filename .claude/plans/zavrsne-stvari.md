@@ -13,6 +13,9 @@ Radimo redom, jedan po jedan zadatak, provera posle svakog. Posle #6 staje se i 
 | — | **Detaljno testiranje (Relja)** | | |
 | 7 | Hosting za produkciju (+ `TRUST_PROXY`, disk za snapshot) | poslednje | Bitno, uraditi pažljivo; prvo dogovor kako. Uz to: canonical/og:url su u obliku `/agenti` (bez .html), server to ne služi — lepi URL-ovi ili canonical sa .html. Root + www domena sada vode na Netlify (coming soon) |
 
+## Render test (14.12)
+- Novi servis na Reljinom nalogu: **https://provizija-nekretnine-n12j.onrender.com** (stari na Đorđevom nalogu se ne koristi). Deploy posle push-a: Deploy Hook (`RENDER_DEPLOY_HOOK` u `server/.env`) ili Manual Deploy.
+
 ## Domen (14.12)
 - Pravi domen je **`pro-vizija.rs`** (sa crticom). Registrar Loopia, DNS na **Cloudflare-u** (pristup ima samo Relja). HTML je imao `provizija.rs` — zamenjeno svuda (canonical, og:url, JSON-LD na 7 strana + docs).
 - Resend zapisi su na Cloudflare-u; CNAME `rsend` / `send` moraju biti "DNS only" (ne Proxied) — prebačeno. Cloudflare-ova poruka "Proxying is required…" se ignoriše za ove zapise.

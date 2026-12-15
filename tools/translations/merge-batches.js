@@ -49,6 +49,9 @@ fs.readdirSync(runDir).filter((f) => /^batch-\d+\.json$/.test(f)).sort().forEach
         if (!tr || typeof tr.title !== 'string' || !tr.title) { issues.push(`${lang}: no title`); return; }
         if (src.description && typeof tr.description !== 'string') { issues.push(`${lang}: no description`); return; }
         if (!src.description) tr.description = null;
+        // Client's rule: no long dashes on the site, only a plain hyphen
+        tr.title = tr.title.replace(/[–—]/g, '-');
+        if (tr.description) tr.description = tr.description.replace(/[–—]/g, '-');
         if (tr.title !== tr.title.toUpperCase()) issues.push(`${lang}: title not ALL CAPS`);
         const miss = missing(numbers(srcText), numbers(tr.title + '\n' + (tr.description || '')));
         if (miss.length) issues.push(`${lang}: numbers ${miss.join(',')}`);

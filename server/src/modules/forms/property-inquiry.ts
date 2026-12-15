@@ -97,7 +97,7 @@ export function composePropertyInquiryEmail(
   data: PropertyInquiryPayload,
   property: PropertyContext,
 ): { subject: string; html: string } {
-  const codePrefix = property.code ? `${property.code} – ` : "";
+  const codePrefix = property.code ? `${property.code} - ` : "";
   const subject = `Upit za nekretninu: ${codePrefix}${property.title}`;
 
   const codeRow = property.code

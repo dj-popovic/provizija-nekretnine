@@ -64,7 +64,7 @@ describe("advertise-property e-mail", () => {
     );
     const email = composeAdvertisePropertyEmail(data!);
 
-    expect(email.subject).toBe("Novi oglas za nekretninu: Stan — Novi Sad");
+    expect(email.subject).toBe("Novi oglas za nekretninu: Stan - Novi Sad");
     for (const text of ["Prodaja", "Po dogovoru", "Terasa, Klima", "Garsonjera", "3. sprat", "Jezik posetioca", "ruski"]) {
       expect(email.html).toContain(text);
     }
@@ -85,7 +85,7 @@ describe("advertise-property e-mail", () => {
     for (const [key, label] of Object.entries(labels)) {
       const { data, errors } = validateAdvertisePropertyPayload(advertiseBody({ propertyType: key }));
       expect(errors).toEqual([]);
-      expect(composeAdvertisePropertyEmail(data!).subject).toBe(`Novi oglas za nekretninu: ${label} — Novi Sad`);
+      expect(composeAdvertisePropertyEmail(data!).subject).toBe(`Novi oglas za nekretninu: ${label} - Novi Sad`);
     }
     expect(fieldsOf(validateAdvertisePropertyPayload(advertiseBody({ propertyType: "land" })).errors)).toEqual(["propertyType"]);
   });

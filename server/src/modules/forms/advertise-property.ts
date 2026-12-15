@@ -199,7 +199,7 @@ function formatPrice(price: number): string {
 
 export function composeAdvertisePropertyEmail(data: AdvertisePropertyPayload): { subject: string; html: string } {
   const propertyType = PROPERTY_TYPES[data.propertyType];
-  const subject = `Novi oglas za nekretninu: ${propertyType} — ${data.city}`;
+  const subject = `Novi oglas za nekretninu: ${propertyType} - ${data.city}`;
 
   // Build optional rows only when values exist
   const optionalRows: string[] = [];
