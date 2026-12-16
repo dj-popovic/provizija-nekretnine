@@ -3740,10 +3740,16 @@ textarea.field-input { resize: none; }
     opacity: 1;
 }
 
+/* Agent profile (page-agent.js): the same "Učitaj još" under the agent's listings */
+.agent-load-more {
+    margin-top: 32px;
+}
+
 /* Long lists: cards far off-screen are not laid out or painted until they come near.
    On the card itself (not its column): containment clips only what is inside the
    element, so the card's own hover shadow and focus ring stay whole. */
-#propertiesGrid .property-card {
+#propertiesGrid .property-card,
+#agentPortfolio .property-card {
     content-visibility: auto;
     contain-intrinsic-size: auto 480px;
 }

@@ -107,27 +107,132 @@ window.PV = window.PV || {};
   }
 
   // --- Build portfolio ---
+  // The profile call brings all of the agent's listings at once (docs/api-contract.md),
+  // but only the first FIRST_SHOWN cards are drawn, then MORE_SHOWN per "Učitaj još":
+  // with dozens of listings the page used to be tens of screens long and slow on phones.
+  var FIRST_SHOWN = 6;
+  var MORE_SHOWN = 12;
+  var portfolio = []; // all of the agent's listings
+  var shown = 0;      // how many of them have a card on the page
 
-  function buildPortfolio(agent, properties) {
-    if (!properties || properties.length === 0) return '';
-
-    var cards = properties.map(function (item) {
+  function cardsHtml(items) {
+    return items.map(function (item) {
       return '<div class="col-md-6">' + PV.render.propertyCard(item) + '</div>';
     }).join('');
+  }
+
+  function loadMoreHtml() {
+    if (shown >= portfolio.length) return '';
+    return (
+      '<div class="load-more agent-load-more">' +
+        '<p class="load-more-status" role="status">' + t('list.shownOf', { shown: shown, total: portfolio.length }) + '</p>' +
+        '<button type="button" class="btn-load-more" id="agentLoadMore">' +
+          '<span class="btn-load-more-label">' + t('list.loadMore') + '<i class="bi bi-chevron-down" aria-hidden="true"></i></span>' +
+        '</button>' +
+      '</div>'
+    );
+  }
+
+  function buildPortfolio(agent) {
+    if (portfolio.length === 0) return '';
 
     return (
       '<div>' +
         '<div class="section-tag">' + t('agent.portfolioTag') + '</div>' +
         '<h2 class="section-title" style="font-size:30px;text-align:left;">' + esc(t('agent.portfolioTitle', { name: agent.fullName })) + '</h2>' +
         '<p style="color:var(--text-light);margin-bottom:28px;">' + t('agent.activeListings') + '</p>' +
-        '<div class="row g-4">' + cards + '</div>' +
+        '<div class="row g-4" id="agentPortfolio">' + cardsHtml(portfolio.slice(0, shown)) + '</div>' +
+        loadMoreHtml() +
       '</div>'
     );
   }
 
+  // The data is already here, so the next cards appear at once (no spinner)
+  function showMore() {
+    var grid = document.getElementById('agentPortfolio');
+    var btn = document.getElementById('agentLoadMore');
+    if (!grid || !btn) return;
+    var from = shown;
+    shown = Math.min(portfolio.length, shown + MORE_SHOWN);
+    grid.insertAdjacentHTML('beforeend', cardsHtml(portfolio.slice(from, shown)));
+
+    var wrap = btn.closest('.load-more');
+    if (shown < portfolio.length) {
+      wrap.querySelector('.load-more-status').textContent = t('list.shownOf', { shown: shown, total: portfolio.length });
+      return;
+    }
+    // All shown: the button goes; a keyboard user lands on the first new card
+    var hadFocus = document.activeElement === btn;
+    wrap.remove();
+    if (hadFocus) {
+      var link = grid.children[from] && grid.children[from].querySelector('.property-title a');
+      if (link) link.focus();
+    }
+  }
+
+  // --- Back from a listing: same cards, same spot ---
+  // Before leaving, remember how many cards were open and where the clicked one sat.
+  // On "back" (when the browser did not keep the page in memory) draw that many cards
+  // again and put the card back at the same height on screen.
+  var RETURN_KEY = 'pv-agent-return';
+
+  function saveReturnPoint(link) {
+    var card = link.closest('.property-card');
+    try {
+      sessionStorage.setItem(RETURN_KEY, JSON.stringify({
+        slug: getSlug(),
+        shown: shown,
+        href: link.getAttribute('href'),
+        top: card ? Math.round(card.getBoundingClientRect().top) : null,
+        y: Math.round(window.scrollY),
+      }));
+    } catch (e) { /* private mode: nothing to restore later */ }
+  }
+
+  function readReturnPoint(slug) {
+    var nav = performance.getEntriesByType && performance.getEntriesByType('navigation')[0];
+    if (!nav || nav.type !== 'back_forward') return null;
+    try {
+      var saved = JSON.parse(sessionStorage.getItem(RETURN_KEY) || 'null');
+      return saved && saved.slug === slug ? saved : null;
+    } catch (e) { return null; }
+  }
+
+  function applyReturnPoint(r) {
+    if (!r) return;
+    var grid = document.getElementById('agentPortfolio');
+    var link = r.href && grid && grid.querySelector('a.stretched-link[href="' + CSS.escape(r.href) + '"]');
+    var card = link && link.closest('.property-card');
+    if (!card || r.top == null) {
+      window.scrollTo({ top: r.y, behavior: 'instant' });
+      return;
+    }
+    // Cards above are only estimated until they are painted (content-visibility),
+    // so correct the position for a few frames as they settle
+    var tries = 0;
+    (function settle() {
+      var off = card.getBoundingClientRect().top - r.top;
+      if (Math.abs(off) > 1) window.scrollBy({ top: off, behavior: 'instant' });
+      if (++tries < 6) requestAnimationFrame(settle);
+    })();
+  }
+
+  function setupPortfolio() {
+    var grid = document.getElementById('agentPortfolio');
+    if (!grid) return;
+    grid.addEventListener('click', function (e) {
+      var link = e.target.closest && e.target.closest('a[href]');
+      if (!link) return;
+      var title = link.closest('.property-card').querySelector('.stretched-link');
+      saveReturnPoint(title || link);
+    });
+    var btn = document.getElementById('agentLoadMore');
+    if (btn) btn.addEventListener('click', showMore);
+  }
+
   // --- Build full page ---
 
-  function buildPage(agent, properties) {
+  function buildPage(agent) {
     // g-5 below lg is wider than the container padding and causes a sideways scroll on phones
     var html = '<div class="row g-4 g-lg-5">';
 
@@ -147,7 +252,7 @@ window.PV = window.PV || {};
       html += '</div>';
     }
 
-    html += buildPortfolio(agent, properties);
+    html += buildPortfolio(agent);
     html += '</div>';
 
     // Right sidebar
@@ -193,10 +298,16 @@ window.PV = window.PV || {};
 
     contentWrap.innerHTML = PV.render.spinner();
 
+    var restore = readReturnPoint(slug);
+    // The browser would jump before the cards exist; applyReturnPoint scrolls instead
+    if (restore && 'scrollRestoration' in history) history.scrollRestoration = 'manual';
+
     try {
       var res = await PV.api.get('/api/agents/' + encodeURIComponent(slug));
       var agent = PV.render.withProfile(res.data.agent);
-      var properties = res.data.properties || [];
+      portfolio = res.data.properties || [];
+      // After "back": as many cards as were open when the listing was clicked
+      shown = Math.min(portfolio.length, Math.max(FIRST_SHOWN, restore ? restore.shown || 0 : 0));
 
       // Update page title and search description
       document.title = agent.fullName + ' | ProVizija Nekretnine';
@@ -207,7 +318,9 @@ window.PV = window.PV || {};
       heroWrap.innerHTML = buildHero(agent);
 
       // Render content
-      contentWrap.innerHTML = buildPage(agent, properties);
+      contentWrap.innerHTML = buildPage(agent);
+      setupPortfolio();
+      applyReturnPoint(restore);
 
     } catch (err) {
       if (err.status === 404) {
