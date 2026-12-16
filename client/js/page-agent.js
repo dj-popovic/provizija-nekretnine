@@ -65,8 +65,16 @@ window.PV = window.PV || {};
       html += '</div>';
     }
     if (agent.email) {
-      // Long addresses wrap inside the button instead of running past its border
-      html += '<a href="mailto:' + esc(agent.email) + '" class="btn-agent-mail"><i class="bi bi-envelope" aria-hidden="true"></i> <span class="btn-agent-mail-text">' + esc(agent.email) + '</span></a>';
+      // A long address that does not fit breaks right before the @
+      // ("ime.prezime" / "@gmail.com"), and if the name is still too long,
+      // after one of its dots; never in the middle of a word
+      var at = agent.email.lastIndexOf('@');
+      var mailText = at > 0
+        ? agent.email.slice(0, at).split('.').map(esc).join('.<wbr>') + '<wbr>' + esc(agent.email.slice(at))
+        : esc(agent.email);
+      // The icon is part of the text, so on two lines it stays next to the address
+      // and the whole block is centered (no space after it: it never sits alone on a line)
+      html += '<a href="mailto:' + esc(agent.email) + '" class="btn-agent-mail"><span class="btn-agent-mail-text"><i class="bi bi-envelope" aria-hidden="true"></i>' + mailText + '</span></a>';
     }
 
     html +=
