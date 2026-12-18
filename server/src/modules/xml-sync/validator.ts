@@ -9,7 +9,7 @@ import {
   mapPropertyType,
 } from "./normalizer.js";
 import { LAND_TYPE_KEYS } from "../shared/models.js";
-import type { Property } from "../shared/models.js";
+import type { Property, RejectedListing } from "../shared/models.js";
 
 // ---------------------------------------------------------------------------
 // Result type
@@ -18,6 +18,7 @@ import type { Property } from "../shared/models.js";
 export interface NormalizationResult {
   properties: Property[];
   rejectedCount: number;
+  rejected: RejectedListing[]; // which records were skipped and why
 }
 
 // ---------------------------------------------------------------------------
@@ -37,10 +38,12 @@ export function validateAndNormalize(
   raws: RawXmlListing[],
 ): NormalizationResult {
   const properties: Property[] = [];
+  const rejected: RejectedListing[] = [];
   let rejectedCount = 0;
 
   for (const raw of raws) {
     const propertyId = String(raw.property_id ?? "unknown");
+    const title = normalizeString(raw.property_name) ?? null;
 
     // Deleted records are excluded. This is an expected condition —
     // the feed includes deleted listings with deleted=1.
@@ -49,6 +52,7 @@ export function validateAndNormalize(
         { property_id: propertyId },
         "xml-sync: property skipped — marked as deleted",
       );
+      rejected.push({ propertyId, title, reason: "deleted" });
       rejectedCount++;
       continue;
     }
@@ -61,6 +65,7 @@ export function validateAndNormalize(
         { property_id: propertyId, reason },
         "xml-sync: property rejected — failed normalization",
       );
+      rejected.push({ propertyId, title, reason });
       rejectedCount++;
       continue;
     }
@@ -78,7 +83,7 @@ export function validateAndNormalize(
     logger.info({ unmapped }, "xml-sync: RELPER values the site has no key for yet");
   }
 
-  return { properties, rejectedCount };
+  return { properties, rejectedCount, rejected };
 }
 
 // ---------------------------------------------------------------------------

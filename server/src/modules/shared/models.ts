@@ -211,6 +211,14 @@ export const DATASET_SCHEMA_VERSION = 6;
 // sync. Read by the status endpoint (Phase 7) for observability.
 // ---------------------------------------------------------------------------
 
+// A feed record that did not enter the runtime dataset (deleted or invalid),
+// listed in GET /api/status so maintenance can report it.
+export interface RejectedListing {
+  propertyId: string;
+  title: string | null;
+  reason: string;
+}
+
 export interface SyncStatus {
   status: "ok" | "error" | "pending";
   lastSuccessfulSyncAt: string | null;
@@ -218,5 +226,6 @@ export interface SyncStatus {
   loadedPropertiesCount: number;
   loadedAgentsCount: number;
   invalidPropertiesCount: number;
+  rejectedListings: RejectedListing[];
   lastError: string | null;
 }

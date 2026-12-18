@@ -1,6 +1,6 @@
 ---
 name: odrzavanje
-description: Redovno održavanje sajta ProVizija (Relja ga pokreće jednom-dva puta mesečno sa /odrzavanje) — proveri /api/status (sync, prevodi oglasa, nove RELPER vrednosti bez ključa), odradi sve mehaničke izmene i javi šta čeka Reljinu odluku. Use when Relja types /odrzavanje or asks for "održavanje", "pogledaj status", "ima li nešto novo u feedu".
+description: Redovno održavanje sajta ProVizija (Relja ga pokreće jednom-dva puta mesečno sa /odrzavanje) — proveri /api/status (sync, prevodi oglasa, nove RELPER vrednosti bez ključa, oglasi koji se ne prikazuju i zašto), odradi sve mehaničke izmene i javi šta čeka Reljinu odluku. Use when Relja types /odrzavanje or asks for "održavanje", "pogledaj status", "ima li nešto novo u feedu".
 ---
 
 # Održavanje sajta (svakih ~2 nedelje)
@@ -21,9 +21,30 @@ Pogledaj `http://localhost:3001/api/status` (i isti endpoint na živom sajtu).
 | Polje | Dobro | Ako nije |
 |---|---|---|
 | `status`, `lastSyncError` | `"ok"`, `null` | `ENOTFOUND globator.relper.com` lokalno = mreža/DNS na Reljinom računaru (sleep), nije do koda; ponovi sync restartom. Ostale greške = istraži XML / fetch. |
-| `numberOfLoadedProperties` | sličan broj kao prošli put (~160 u dec. 2026) | Nagli pad: pogledaj u logu sync-a koliko je oglasa odbijeno i zašto (najčešće "missing id_agent"). |
+| `numberOfLoadedProperties` | sličan broj kao prošli put (~160 u dec. 2026) | Nagli pad: pogledaj `rejected` (korak 1a). |
+| `rejected` | `count: 0` | Korak 1a: **uvek** se ispisuje u izveštaju, i kad je 0. |
 | `translations.missing` / `outdated` | `0` / `0` | Korak 2. |
 | `unmapped` (sve 4 liste) | prazne | Korak 3. |
+
+## 1a. Oglasi koji se ne prikazuju (`rejected`)
+
+Ovo **uvek** ide u izveštaj (Reljino pravilo, 17.12.2026): broj oglasa iz RELPER feeda koji nisu na sajtu i, za svaki, ID, naslov i razlog. Gledaj `rejected` na **živom** sajtu (to vide posetioci), a lokalno samo ako se razlikuje.
+
+Razlog prevedi Relji na srpski i reci šta treba da se uradi u RELPER-u:
+
+| `reason` | Značenje | Ko rešava |
+|---|---|---|
+| `missing id_agent` | oglasu nije dodeljen agent | agencija u RELPER-u dodeli agenta; oglas se sam pojavi pri sledećem sync-u |
+| `deleted` | oglas je obrisan u RELPER-u | niko, očekivano |
+| `missing city` / `missing property_name` | nema grad / naslov | agencija dopuni u RELPER-u |
+| `invalid or missing price: …` | nema cenu ili nije broj | agencija upiše cenu (1 € se prikazuje kao "na upit", ne odbija se) |
+| `invalid or missing surface: …` | nema kvadraturu (placevi smeju samo površinu placa) | agencija upiše kvadraturu |
+| `unknown purpose_id: …` | ni prodaja ni izdavanje | proveri XML; ako je nova vrsta, javi Relji |
+| `missing property_id` / `normalization failed (unknown reason)` | pokvaren zapis | istraži XML zapis, javi Relji |
+
+Kod se ne menja zbog odbijenih oglasa, osim ako Relja tako odluči. Pravilo "bez agenta = ne prikazuje se" je namerno.
+
+Primer za izveštaj (tabela): ID · naslov (skraćen) · razlog na srpskom.
 
 ## 2. Prevodi oglasa (EN/RU)
 
@@ -59,7 +80,7 @@ Uz svaku izmenu:
 
 ## 5. Izveštaj Relji
 
-Kratko, na srpskom: šta je bilo, šta je urađeno, šta čeka njegovu odluku (filteri, novi tipovi), predlog commit poruke. Commit / push / deploy tek na njegovu komandu:
+Kratko, na srpskom: šta je bilo, **oglasi koji se ne prikazuju (broj + tabela ID / naslov / razlog, iz koraka 1a, uvek)**, šta je urađeno, šta čeka njegovu odluku (filteri, novi tipovi), predlog commit poruke. Commit / push / deploy tek na njegovu komandu:
 
 - commit: `git -c user.name="Relja Opacic" -c user.email="opacicrelja@gmail.com" commit -F <fajl>`, poruka srpski ASCII + `Co-Authored-By` red
 - deploy na Render (posle push-a): `curl -X POST "$RENDER_DEPLOY_HOOK"` (vrednost je u `server/.env`, ne ide u git)

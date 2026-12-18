@@ -50,7 +50,7 @@ export async function runSync(): Promise<boolean> {
     const rawListings = rawRecords.map(toRawXmlListing);
 
     // 4. Validate + normalize properties
-    const { properties, rejectedCount } = validateAndNormalize(rawListings);
+    const { properties, rejectedCount, rejected } = validateAndNormalize(rawListings);
 
     // 5. Extract agents from all raw listings (including those whose
     //    properties were rejected — agent data may still be valid)
@@ -78,6 +78,7 @@ export async function runSync(): Promise<boolean> {
       properties: dataset.properties.length,
       agents: dataset.agents.length,
       invalid: rejectedCount,
+      rejected,
     });
 
     log.info(

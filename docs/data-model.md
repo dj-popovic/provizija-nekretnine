@@ -707,6 +707,7 @@ At minimum, the model should remain open for fields such as:
 - `lastAttemptAt: string | null`
 - `loadedPropertiesCount: number`
 - `invalidPropertiesCount: number`
+- `rejectedListings: { propertyId, title, reason }[]` — feed records the latest successful sync skipped (deleted in RELPER or failed an acceptance rule), for the maintenance report via `/api/status` (added 2026-12-17)
 - `lastError: string | null`
 
 ### Notes

@@ -18,6 +18,8 @@ export async function statusRoutes(app: FastifyInstance): Promise<void> {
         translations: translationStats(properties),
         // RELPER values with no key yet (maintenance check: add key + sr/en/ru + filter)
         unmapped: findUnmappedValues(properties),
+        // feed records not shown on the site (latest sync): id, title, reason
+        rejected: { count: s.rejectedListings.length, listings: s.rejectedListings },
       },
     });
   });

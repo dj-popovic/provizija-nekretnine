@@ -5,7 +5,7 @@
 // Updated by the sync orchestrator, read by the status endpoint (Phase 7).
 // ---------------------------------------------------------------------------
 
-import type { SyncStatus } from "../shared/models.js";
+import type { SyncStatus, RejectedListing } from "../shared/models.js";
 
 // ---------------------------------------------------------------------------
 // Internal state
@@ -18,6 +18,7 @@ let current: SyncStatus = {
   loadedPropertiesCount: 0,
   loadedAgentsCount: 0,
   invalidPropertiesCount: 0,
+  rejectedListings: [],
   lastError: null,
 };
 
@@ -37,6 +38,7 @@ export function recordSuccess(counts: {
   properties: number;
   agents: number;
   invalid: number;
+  rejected: RejectedListing[];
 }): void {
   const now = new Date().toISOString();
   current = {
@@ -46,6 +48,7 @@ export function recordSuccess(counts: {
     loadedPropertiesCount: counts.properties,
     loadedAgentsCount: counts.agents,
     invalidPropertiesCount: counts.invalid,
+    rejectedListings: counts.rejected,
     lastError: null,
   };
 }

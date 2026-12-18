@@ -1024,6 +1024,12 @@ None.
       "features": [{ "value": "Pogled na reku", "count": 3 }],
       "heating": [{ "value": "Kamin", "count": 1 }],
       "equipment": []
+    },
+    "rejected": {
+      "count": 1,
+      "listings": [
+        { "propertyId": "127", "title": "Prodaja, Stan, Novi Sad, Grbavica", "reason": "missing id_agent" }
+      ]
     }
   }
 }
@@ -1041,6 +1047,7 @@ Recommended MVP fields:
 - `lastSyncError`
 - `translations` — en / ru machine translations of the loaded properties: `translated` (up to date), `missing` (never translated), `outdated` (the Serbian text changed since; not shown until re-translated)
 - `unmapped` (added 2026-12-15) — RELPER values the site has no key for yet, with the number of loaded listings that have each, most common first: `propertyTypes` (shown as "Druga nekretnina"), `features` (`<other>` values, not shown as chips), `heating` (shown in Serbian in every language), `equipment` (dropped). The maintenance check: every value here needs a key, sr/en/ru labels and a filter chip. Values that are known but deliberately not chips ("Uknjižen", "Nije prizemlje"…) are never listed.
+- `rejected` (added 2026-12-17) — feed records the latest successful sync did not put on the site: `count` and `listings` (`propertyId`, `title` = raw XML `property_name` or `null`, `reason`). `reason` is `deleted` (marked deleted in RELPER) or the first failed acceptance rule, e.g. `missing id_agent`, `missing city`, `invalid or missing price: …`. Empty before the first sync of a process (data loaded from the JSON fallback).
 
 ### Error responses
 

@@ -52,6 +52,25 @@ describe("validateAndNormalize", () => {
     expect(result.rejectedCount).toBe(2);
   });
 
+  it("lists every skipped record with id, title and reason", () => {
+    const result = validateAndNormalize([
+      makeRawListing({ property_id: "1" }),
+      makeRawListing({ property_id: "2", property_name: "Stan, Grbavica", id_agent: undefined }),
+      makeRawListing({ property_id: "3", property_name: "Kuća, Čenej", deleted: "1" }),
+    ]);
+
+    expect(result.properties).toHaveLength(1);
+    expect(result.rejected).toEqual([
+      { propertyId: "2", title: "Stan, Grbavica", reason: "missing id_agent" },
+      { propertyId: "3", title: "Kuća, Čenej", reason: "deleted" },
+    ]);
+  });
+
+  it("lists a skipped record without a title as title null", () => {
+    const result = validateAndNormalize([makeRawListing({ property_id: "5", property_name: undefined })]);
+    expect(result.rejected).toEqual([{ propertyId: "5", title: null, reason: "missing property_name" }]);
+  });
+
   // -----------------------------------------------------------------------
   // Required field rejection
   // -----------------------------------------------------------------------

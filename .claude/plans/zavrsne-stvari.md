@@ -13,6 +13,32 @@ Radimo redom, jedan po jedan zadatak, provera posle svakog. Posle #6 staje se i 
 | — | **Detaljno testiranje (Relja)** | | |
 | 7 | Hosting za produkciju (+ `TRUST_PROXY`, disk za snapshot) | poslednje | Bitno, uraditi pažljivo; prvo dogovor kako. Uz to: canonical/og:url su u obliku `/agenti` (bez .html), server to ne služi — lepi URL-ovi ili canonical sa .html. Root + www domena sada vode na Netlify (coming soon) |
 
+## Spisak pre produkcije (dogovoreno 2026-12-17)
+
+Stanje 17.12: Relja je završio svoje testiranje, link za Render ide klijentkinjama da prođu kroz sajt 1-2 dana. Posle njihovog "ok" (ili ispravki) kreće ovo.
+Procena: **~2-3 radna dana posla**, realno **~nedelju dana** od njihovog "ok" (čekanje DNS-a, provere, eventualne ispravke).
+
+| # | Šta | Procena | Status |
+|---|-----|---------|--------|
+| 1 | Ispravke koje klijentkinje pošalju | zavisi | čeka njih |
+| 2 | Izbor hostinga + podešavanje (nalog, build, env vars, `TRUST_PROXY`) | pola dana | todo |
+| 3 | **Faza 7b: modul za automatski prevod** (posle svakog sync-a prevodi nove/izmenjene oglase preko Claude API-ja, Opus 5.5, Reljin ključ `ANTHROPIC_API_KEY`; slobodan tekst iz formi → srpski u mejlu agencije; smoke test na 1-2 oglasa). Detalji: `i18n-plan.md` sekcija 7. **Nije samo povezivanje ključa: modul još ne postoji.** | ~1 dan | todo |
+| 4 | Domen: Cloudflare `pro-vizija.rs` + `www` sa Netlify-a na novi hosting, HTTPS | 1-2 sata | todo |
+| 5 | Lepi URL-ovi: `canonical`/`og:url` su `/agenti` (bez .html), server to ne služi → lepi URL-ovi na serveru ili `.html` u linkovima | ~1 sat | todo |
+| 6 | Mejl: na novom hostingu env vars (`RESEND_API_KEY`, `EMAIL_FROM`, `AGENCY_EMAIL`) + test sve 4 forme. Resend domen je već Verified, ništa se ne prespaja. Relja proverava da inbox prikazuje "Ime (sa sajta)" kao pošiljaoca | 30 min | todo |
+| 7 | Završni test na pravom domenu: sve strane SR/EN/RU, telefon, forme, link preview (WhatsApp) | 2-3 sata | todo |
+| 8 | Izdvojene nekretnine na početnoj | 15 min | čeka ID-jeve od klijentkinja |
+
+### Šta hosting mora da ima
+- **Radi stalno, ne zaspi** (kao Render free): sync svakog sata i prevodilac rade unutar servera.
+- **Disk koji se ne briše pri deploy-u**: snapshot oglasa (fallback) i prevodi koje API napravi posle puštanja. Bez toga se novi prevodi gube sa svakim deploy-om i plaćaju ponovo.
+- Proveriti da li je iza proxy-ja (`TRUST_PROXY=true`, inače rate limit vidi sve kao jednu IP adresu).
+
+### Opciono (nije obavezno za puštanje, ~pola sata svako; Relja odlučuje)
+- `robots.txt` + `sitemap.xml` (sada ne postoje), za Google.
+- Google Search Console.
+- Uptime monitor (obaveštenje ako sajt padne).
+
 ## Održavanje (na ~2 nedelje)
 U Claude Code-u otkucaj **`/odrzavanje`** — ceo postupak je u `.claude/skills/odrzavanje/SKILL.md`. Ukratko, gleda se `<adresa sajta>/api/status` (npr. https://provizija-nekretnine-n12j.onrender.com/api/status):
 - `status` = "ok" i `lastSyncError` = null → XML sync radi.
