@@ -1665,9 +1665,13 @@ p, li,
     box-shadow: none;
 }
 
+/* No Bootstrap line under an open question (an inset shadow across the whole card):
+   it was hidden only while the question had focus, so it showed up as soon as the
+   answer text was clicked. The hairline above the answer (.accordion-body) is the split. */
 .accordion-button:not(.collapsed) {
     background: transparent;
     color: var(--primary);
+    box-shadow: none;
 }
 
 .accordion-button:focus {

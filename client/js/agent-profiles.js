@@ -13,8 +13,9 @@ window.PV = window.PV || {};
   var PROFILES = [
     {
       name: 'Nada Atanasković',
-      photo: 'images/agents/nada-atanaskovic.webp',
-      avatar: 'images/agents/nada-atanaskovic-avatar.webp',
+      // ?v=2: new photo (December 2026), so a browser that kept the old one loads it again
+      photo: 'images/agents/nada-atanaskovic.webp?v=2',
+      avatar: 'images/agents/nada-atanaskovic-avatar.webp?v=2',
       license: '2805',
       bio: [
         'U svetu nekretnina od 2017. godine. Nada je svoje bogato profesionalno iskustvo gradila kroz neprekidan rad sa klijentima, kao i na poziciji direktora prodaje.',

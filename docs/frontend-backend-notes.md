@@ -42,3 +42,7 @@ Piše Đorđe (frontend); Relja odlučuje kako i kada.
 - **Bez dugih crta** (— i –) bilo gde na sajtu, i u EN/RU prevodima: klijent traži samo
   običnu crticu (-), a gde ne treba crtica, zarez ili dvotačku. Iz novih EN/RU ključeva
   su uklonjene (15.12); `tools/i18n-check.js` i dalje prolazi.
+- **Ime agencije je svuda „ProVizija“** (klijentkinje traže jedno ime, 19.12): na sajtu
+  više ne piše „Pro-vizija“ (strana O nama i EN/RU prevodi su usklađeni). Logo ostaje
+  „PRO-VIZIJA“, a domen `pro-vizija.rs`. Ako se ime agencije pojavljuje i u mejlovima
+  sa servera ili u drugim tekstovima koje šalje backend, treba ga uskladiti.

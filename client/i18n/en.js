@@ -328,7 +328,7 @@ PV.i18n.add('en', {
     hero: {
       aria: 'About us introduction',
       tag: 'Who we are',
-      title: 'Meet Pro-vizija',
+      title: 'Meet ProVizija',
       subtitle: 'A new agency. Experienced agents.',
     },
     story: {
@@ -336,14 +336,14 @@ PV.i18n.add('en', {
       imgAlt: 'Meeting room in the ProVizija Nekretnine office in Novi Sad',
       tag: 'Our story',
       title: 'Your trusted<br>real estate partner',
-      p1: 'The idea of founding Pro-vizija came from the wish to create a real estate agency built on trust, professionalism and a genuine understanding of our clients\' needs.',
+      p1: 'The idea of founding ProVizija came from the wish to create a real estate agency built on trust, professionalism and a genuine understanding of our clients\' needs.',
       p2: 'Interestingly, our name came about quite spontaneously. While we were searching for a name that would be different, authentic and in our own language, our attention was caught by an advertisement for a product called “Vizija” (Serbian for “vision”).',
       p3: 'Vision was exactly the word that best described our idea of doing business. We believe that understanding the client\'s vision is the starting point of every successful deal. When we understand what a client wants and what they are aiming for, it is easier to find the right solution.',
       p4: 'To the word “Vizija” we added the prefix “Pro”, a symbol of the professionalism and quality we strive for.',
-      p5: 'Putting the two words together gave us the name Pro-vizija, and also a playful pun on a word everyone in our business knows well: provizija, which is Serbian for “commission”.',
+      p5: 'Putting the two words together gave us the name ProVizija, and also a playful pun on a word everyone in our business knows well: provizija, which is Serbian for “commission”.',
       p6: 'With a touch of humour, we also arrived at the message that best sums up what we do:',
-      motto: 'At Pro-vizija, your vision comes first.',
-      p7: 'What started as a witty play on words has grown into our business philosophy. Today Pro-vizija brings together experience, knowledge and a shared belief that every deal should be centred on the client and their vision.',
+      motto: 'At ProVizija, your vision comes first.',
+      p7: 'What started as a witty play on words has grown into our business philosophy. Today ProVizija brings together experience, knowledge and a shared belief that every deal should be centred on the client and their vision.',
     },
     values: {
       v1Title: 'Transparency',
